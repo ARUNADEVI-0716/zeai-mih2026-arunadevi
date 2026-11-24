@@ -1,0 +1,13 @@
+filename,type,pages,words,lines
+guide_01.pdf,Guide,3,620,55
+guide_02.pdf,Guide,7,1600,122
+guide_03.pdf,Guide,6,1410,114
+guide_04.pdf,Guide,4,900,79
+invoice_01.pdf,Invoice,2,320,32
+invoice_02.pdf,Invoice,1,190,20
+invoice_03.pdf,Invoice,3,450,41
+invoice_04.pdf,Invoice,2,350,35
+policy_01.pdf,Policy,,1800,108
+policy_02.pdf,Policy,5,1150,90
+policy_03.pdf,Policy,8,2000,150
+policy_04.pdf,Policy,,950,82
