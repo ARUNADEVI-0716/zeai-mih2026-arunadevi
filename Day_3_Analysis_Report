@@ -1,0 +1,77 @@
+# Day 3 – Machine Learning and Evaluation
+
+## What I learned today
+
+Today I learned how to prepare a dataset, train a basic machine learning model and evaluate its performance.
+
+### Dataset splitting
+
+I understood why we need three separate datasets instead of using the entire dataset for training.
+
+- Train – used to train the model.
+- Dev – used to compare and evaluate models.
+- Final – kept separately for final evaluation.
+
+I worked with 360 handwritten digit samples and split them into 216 training, 72 development and 72 final samples using random state 7.
+
+I also learned that stratified splitting helps maintain the class distribution across different splits.
+
+### Model training
+
+Today I worked with two classifiers:
+
+- Majority Classifier – predicts the most frequently occurring class.
+- Logistic Regression – learns from the input features to make predictions.
+
+I used two features, `left_ink` and `right_ink`, for predicting the digit class.
+
+I also understood how SimpleImputer, StandardScaler and Logistic Regression can be combined using a pipeline. Preprocessing should be fitted only on the training data to avoid data leakage.
+
+### Model evaluation
+
+I learned how to compare models using accuracy, Macro-F1 and a confusion matrix.
+
+These are the results I obtained:
+
+| Model | Accuracy | Macro-F1 |
+|---|---:|---:|
+| Majority Classifier | 51.39% | 0.3394 |
+| Logistic Regression | 59.72% | 0.5908 |
+
+Logistic Regression performed better, but it still made 29 incorrect predictions out of 72 development samples.
+
+### Error analysis
+
+I checked one incorrect prediction with sample ID 214.
+
+- Actual class: 1
+- Predicted class: 0
+- left_ink: 169
+- right_ink: 138
+
+When I compared these values with the training class averages, I noticed that both values were closer to class 0. This could be the reason for the incorrect prediction.
+
+From this, I understood that using only two features may not be enough to capture the complete shape of a digit.
+
+### Saving and reloading the model
+
+I learned how to save a trained model using joblib and reload it without training it again.
+
+I verified the predictions for three samples after reloading the model, and all three matched.
+
+### Errors I faced
+
+- Initially, I got a ModuleNotFoundError because joblib was not installed. I installed the required packages in the existing Python environment.
+- After restarting the kernel, I got a NameError because the setup cell was not executed. Running the cells in the correct order resolved it.
+
+### Applying this to our project
+
+For our document classification project, we can use word count and line count as input features and document type as the target.
+
+Since we currently have only 12 document records, we need to collect more independently verified labelled documents before training a reliable model.
+
+I also understood why filenames should not be used as features, as they might directly reveal the document category.
+
+### Completion status
+
+Completed all four tasks, including the exercises and project transfer. Restarted the kernel and ran all cells successfully. Generated the required output files and preserved the final dataset IDs for Day 4.
