@@ -1,146 +1,146 @@
 # Day 4 – Deep Learning and Generative AI
 
-## Objective
+Today I worked on neural networks and learned how they differ
+from traditional machine learning models. I also explored
+prompt engineering and how to verify answers using source
+evidence.
 
-To understand neural network training, model evaluation,
-learning rates, prompt engineering and evidence-based
-answer verification.
+## Neural Networks
 
-## Task 1 – Neural Network Training
+I learned about the Multilayer Perceptron (MLP) classifier.
+The neural network we used had two input features, two hidden
+layers with 8 and 4 neurons, and an output layer for
+classification.
 
-- Reused the Day 3 dataset, data splits and preprocessing pipeline.
-- Trained two MLP classifiers with hidden layers of 8 and 4 neurons.
-- Compared two learning rates using development Macro-F1 scores.
+Instead of preparing the dataset again, I reused the Day 3
+dataset, splits and preprocessing pipeline.
+
+I understood that the learning rate determines how much the
+model updates its weights during training.
+
+I tried two learning rates:
 
 | Learning Rate | Iterations | Development Macro-F1 |
 |---|---:|---:|
 | 0.001 | 200 | 0.6473 |
 | 0.01 | 116 | 0.6664 |
 
-### Observations
+Initially, I thought the convergence warning was an error.
+Later, I understood that it occurred because the model
+reached the maximum limit of 200 iterations before
+convergence.
 
-- The learning rate of 0.001 resulted in gradual loss reduction.
-- A convergence warning occurred after reaching 200 iterations.
-- The learning rate of 0.01 reduced training loss faster and
-  completed training in 116 iterations without a warning.
-- The model with learning rate 0.01 was selected based on its
-  higher development Macro-F1 score.
+From the loss graph, I noticed that the model with a learning
+rate of 0.001 was learning slowly, whereas the model with
+0.01 reduced its loss much faster.
 
-The selected model was saved as `neural.joblib`.
+I selected 0.01 because it gave a better development
+Macro-F1 score.
 
-## Task 2 – Baseline and Neural Network Comparison
+## Comparing Logistic Regression and Neural Network
 
-Evaluated both models using the same 72 final test records.
+I compared yesterday's Logistic Regression model with
+today's neural network using the same 72 final test records.
 
 | Model | Accuracy | Macro-F1 |
 |---|---:|---:|
 | Logistic Regression | 66.67% | 0.6656 |
 | Neural Network | 80.56% | 0.8050 |
 
-The neural network correctly classified 58 records, whereas
-Logistic Regression correctly classified 48 records.
+The neural network correctly predicted 58 records, while
+Logistic Regression correctly predicted 48 records.
 
-The neural network improved accuracy by 13.89 percentage points.
+I understood why both models should be tested using the
+same records. Otherwise, the comparison would not be fair.
 
-### Disagreement Analysis
+One interesting observation was record ID 21.
 
-Record ID: 21
-
-- left_ink: 144.0
-- right_ink: 160.0
 - Actual label: 1
-- Logistic prediction: 1
-- Neural prediction: 0
+- Logistic Regression prediction: 1
+- Neural Network prediction: 0
+- Logistic prediction probability: 55.10%
+- Neural prediction probability: 70.31%
 
-Logistic Regression correctly predicted class 1 with a
-probability of 55.10%, while the neural network incorrectly
-predicted class 0 with a probability of 70.31%.
+Even though the neural network had a higher prediction
+probability, its answer was wrong.
 
-This demonstrated that higher prediction confidence does
-not always guarantee correctness.
+From this, I understood that a model being more confident
+does not necessarily mean its prediction is correct.
 
-The neural network performed better overall, although
-Logistic Regression remains simpler and more interpretable.
+I also learned that two models can agree on a prediction
+and still be wrong.
 
-## Task 3 – Prompt Engineering
+## Generative AI and Prompt Engineering
 
-Compared two prompt instructions using the same evidence
-cards and reviewed three supplied candidate responses.
+I learned that a prompt can contain three main parts:
 
-| Trial | Response | Judgment |
-|---|---|---|
-| A | Wednesday [P01] | Wrong field |
-| B | Friday [P01] | Supported |
-| B-unsupported | Insufficient evidence | Correct abstention |
+- Instruction
+- Context
+- Question
 
-Prompt A confused the invoice issue date with the due date,
-despite citing the correct evidence card.
+We used two evidence cards containing invoice details and
+compared two different prompt instructions.
 
-Prompt B correctly identified the requested due date.
+The first prompt asked for an answer with a citation.
+The second prompt was more specific and asked for the
+exact value, along with an instruction to return
+"Insufficient evidence" if the information was unavailable.
 
-The unsupported question demonstrated the importance of
-abstaining when the required information is unavailable.
+The candidate responses were:
 
-The exercise was conducted in offline candidate review mode.
-No live language model was executed.
+- Prompt A: Wednesday [P01]
+- Prompt B: Friday [P01]
+- Unsupported question: Insufficient evidence
 
-## Task 4 – Evidence Review and Prompt Selection
+Wednesday was the invoice issue date, not the due date.
+Even though Prompt A cited the correct card, its answer
+was incorrect.
 
-Manually verified the candidate responses against their
-original evidence cards and source locators.
+This helped me understand that having a citation alone
+does not make an answer reliable.
 
-Learned that an answer should be accepted only when:
+The exercise was done in offline mode using provided
+candidate responses rather than running a live language
+model.
 
-- The requested information is available in the evidence.
-- The answer matches the exact requested field.
-- The cited card ID is correct.
-- The original source locator is verified.
-- Exact supporting words can be identified.
+## Evidence Review
 
-Prompt B was selected based on its supplied candidate responses.
+I manually checked each response against the evidence
+cards and their source locations.
 
-A reusable answer review rule was created for future tasks.
+While reviewing an answer, I should check whether:
 
-## Key Learnings
+- It answers the actual question.
+- The information is present in the source.
+- The cited card is correct.
+- The exact supporting words can be found.
 
-- Multilayer Perceptron architecture.
-- Neural network training and optimization.
-- Impact of learning rates on training performance.
-- Interpretation of loss curves and convergence warnings.
-- Reusing fitted preprocessing pipelines.
-- Preventing data leakage during model evaluation.
-- Accuracy and Macro-F1 evaluation metrics.
-- Fair model comparison using identical test records.
-- Prediction probabilities and disagreement analysis.
-- Prompt engineering and context construction.
-- Evidence-grounded answers and source citations.
-- Abstention when sufficient evidence is unavailable.
-- Importance of factual verification in Generative AI.
+If the information is not available, it is better to
+return "Insufficient evidence" instead of guessing.
 
-## Generated Outputs
+I selected Prompt B based on the reviewed responses and
+created a review rule that can be reused in upcoming tasks.
 
-- `neural.joblib`
-- `paired_predictions.csv`
-- `cards.csv`
-- `prompts.csv`
-- `chosen_prompt.txt`
-- `review_rule.md`
+## Other Things I Learned
 
-## Completion Status
+- How to reuse preprocessing from an existing trained model.
+- How to interpret neural network loss curves.
+- Difference between training, development and final data.
+- How predict_proba() gives class probabilities.
+- How to compare individual predictions from two models.
+- How to save and reuse trained models using joblib.
+- How to construct prompts using source evidence.
+- Why factual verification is important in Generative AI.
 
-- [x] Task 1 – Neural network training
-- [x] Task 2 – Paired prediction analysis
-- [x] Task 3 – Prompt experimentation
-- [x] Task 4 – Evidence review
-- [x] Notebook restart and complete execution
+## Overall Understanding
 
-## Conclusion
+Today's tasks helped me understand that evaluating a model
+is not just about checking its accuracy. We also need to
+look at individual errors and understand its predictions.
 
-Day 4 provided practical experience in deep learning and
-evidence-based answer review. The neural network achieved
-better performance than the baseline model on the final
-test dataset.
+Similarly, in Generative AI, an answer that looks correct
+or contains a citation may still be wrong. It is important
+to verify the answer against the actual source.
 
-The Generative AI exercise demonstrated the importance of
-precise instructions, source verification and avoiding
-unsupported answers.
+I completed all four tasks, restarted the notebook kernel
+and executed all the cells successfully.
