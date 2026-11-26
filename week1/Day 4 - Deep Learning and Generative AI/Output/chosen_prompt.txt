@@ -1,0 +1,1 @@
+Answer with the exact value and its card ID in brackets. If the cards lack it, say Insufficient evidence.

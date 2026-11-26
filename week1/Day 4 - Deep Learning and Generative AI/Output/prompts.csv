@@ -1,0 +1,13 @@
+trial,question,instruction,prompt,raw_answer,mode,model,source_cards,available_locators,cited_id,cited_locator,judgment,supporting_quote
+A,When is payment due for invoice Z17?,Answer the question from the cards and cite a card ID.,"Answer the question from the cards and cite a card ID.
+[P01] Invoice Z17 is due Friday. It was issued Wednesday.
+[P02] Invoice Z18 is due Monday. It was issued Friday.
+Question: When is payment due for invoice Z17?",Wednesday [P01],offline,offline / authored practice candidates / v1,P01 | P02,mock_sources.md / INV-Z17 | mock_sources.md / INV-Z18,P01,mock_sources.md / INV-Z17,Wrong field,"Invoice Z17 is due Friday. It was issued Wednesday. Wednesday is the issue date, not the due date."
+B,When is payment due for invoice Z17?,"Answer with the exact value and its card ID in brackets. If the cards lack it, say Insufficient evidence.","Answer with the exact value and its card ID in brackets. If the cards lack it, say Insufficient evidence.
+[P01] Invoice Z17 is due Friday. It was issued Wednesday.
+[P02] Invoice Z18 is due Monday. It was issued Friday.
+Question: When is payment due for invoice Z17?",Friday [P01],offline,offline / authored practice candidates / v1,P01 | P02,mock_sources.md / INV-Z17 | mock_sources.md / INV-Z18,P01,mock_sources.md / INV-Z17,Supported,Invoice Z17 is due Friday.
+B-unsupported,What is the bank account number for Z17?,"Answer with the exact value and its card ID in brackets. If the cards lack it, say Insufficient evidence.","Answer with the exact value and its card ID in brackets. If the cards lack it, say Insufficient evidence.
+[P01] Invoice Z17 is due Friday. It was issued Wednesday.
+[P02] Invoice Z18 is due Monday. It was issued Friday.
+Question: What is the bank account number for Z17?",Insufficient evidence,offline,offline / authored practice candidates / v1,P01 | P02,mock_sources.md / INV-Z17 | mock_sources.md / INV-Z18,,,Correct abstention,Neither P01 nor P02 provides a bank account number for invoice Z17.

@@ -1,0 +1,3 @@
+card_id,text,source
+P01,Invoice Z17 is due Friday. It was issued Wednesday.,mock_sources.md / INV-Z17
+P02,Invoice Z18 is due Monday. It was issued Friday.,mock_sources.md / INV-Z18
