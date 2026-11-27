@@ -1,0 +1,160 @@
+{
+  "unknown_id": [
+    {
+      "tool": "read_card",
+      "argument": "P99",
+      "result": null,
+      "status": "unknown_id"
+    },
+    {
+      "stop": "unknown_id"
+    }
+  ],
+  "direct": [
+    {
+      "tool": "search_cards",
+      "argument": "When is invoice Z17 due?",
+      "result": [
+        {
+          "card_id": "P01",
+          "score": 0.7071067811865477
+        },
+        {
+          "card_id": "P05",
+          "score": 0.6666666666666669
+        },
+        {
+          "card_id": "P02",
+          "score": 0.4714045207910318
+        }
+      ]
+    },
+    {
+      "tool": "read_card",
+      "argument": "P01",
+      "result": "Invoice Z17 is due Friday. It was issued Wednesday.",
+      "status": "found"
+    },
+    {
+      "tool": "read_card",
+      "argument": "P05",
+      "result": "Copy an invoice issue date from the Issued field. Save the due date separately.",
+      "status": "found"
+    },
+    {
+      "tool": "read_card",
+      "argument": "P02",
+      "result": "Invoice Z18 is due Monday. It was issued Friday.",
+      "status": "found"
+    },
+    {
+      "stop": "supported"
+    }
+  ],
+  "unsupported": [
+    {
+      "tool": "search_cards",
+      "argument": "What is the bank account number for Z17?",
+      "result": [
+        {
+          "card_id": "P01",
+          "score": 0.2886751345948129
+        },
+        {
+          "card_id": "P02",
+          "score": 0.0
+        },
+        {
+          "card_id": "P03",
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "tool": "read_card",
+      "argument": "P01",
+      "result": "Invoice Z17 is due Friday. It was issued Wednesday.",
+      "status": "found"
+    },
+    {
+      "tool": "read_card",
+      "argument": "P02",
+      "result": "Invoice Z18 is due Monday. It was issued Friday.",
+      "status": "found"
+    },
+    {
+      "tool": "read_card",
+      "argument": "P03",
+      "result": "Invoice Z19 is due Thursday. It was issued Monday.",
+      "status": "found"
+    },
+    {
+      "stop": "insufficient_evidence"
+    }
+  ],
+  "paraphrase": [
+    {
+      "tool": "search_cards",
+      "argument": "Invoice Z17 payment due day",
+      "result": [
+        {
+          "card_id": "P01",
+          "score": 0.7071067811865477
+        },
+        {
+          "card_id": "P05",
+          "score": 0.6666666666666669
+        },
+        {
+          "card_id": "P02",
+          "score": 0.4714045207910318
+        }
+      ]
+    },
+    {
+      "tool": "read_card",
+      "argument": "P01",
+      "result": "Invoice Z17 is due Friday. It was issued Wednesday.",
+      "status": "found"
+    },
+    {
+      "tool": "read_card",
+      "argument": "P05",
+      "result": "Copy an invoice issue date from the Issued field. Save the due date separately.",
+      "status": "found"
+    },
+    {
+      "tool": "read_card",
+      "argument": "P02",
+      "result": "Invoice Z18 is due Monday. It was issued Friday.",
+      "status": "found"
+    },
+    {
+      "stop": "supported"
+    }
+  ],
+  "failure_retest": {
+    "changed_component": "Lookup argument",
+    "original_argument": "P99",
+    "new_argument": "P01",
+    "original_trace": [
+      {
+        "tool": "read_card",
+        "argument": "P99",
+        "result": null,
+        "status": "unknown_id"
+      },
+      {
+        "stop": "unknown_id"
+      }
+    ],
+    "retest_trace": [
+      {
+        "tool": "read_card",
+        "argument": "P01",
+        "result": "Invoice Z17 is due Friday. It was issued Wednesday.",
+        "status": "found"
+      }
+    ]
+  }
+}

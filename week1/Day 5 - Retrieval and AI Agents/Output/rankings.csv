@@ -1,0 +1,16 @@
+case,question,method,mode,rank,expected,encoder_revision,card_id,score
+direct,When is invoice Z17 due?,keyword,offline,1,P01,offline / manual concept vocabulary / v1,P01,0.5451185511912381
+direct,When is invoice Z17 due?,keyword,offline,2,P01,offline / manual concept vocabulary / v1,P02,0.3253619613924009
+direct,When is invoice Z17 due?,keyword,offline,3,P01,offline / manual concept vocabulary / v1,P03,0.31609132598441336
+direct,When is invoice Z17 due?,offline concept match,offline,1,P01,offline / manual concept vocabulary / v1,P01,0.7071067811865477
+direct,When is invoice Z17 due?,offline concept match,offline,2,P01,offline / manual concept vocabulary / v1,P05,0.6666666666666669
+direct,When is invoice Z17 due?,offline concept match,offline,3,P01,offline / manual concept vocabulary / v1,P02,0.4714045207910318
+paraphrase,By which day must Z17 be paid?,keyword,offline,1,P01,offline / manual concept vocabulary / v1,P01,0.30212799528269585
+paraphrase,By which day must Z17 be paid?,keyword,offline,2,P01,offline / manual concept vocabulary / v1,P08,0.22685879718252072
+paraphrase,By which day must Z17 be paid?,keyword,offline,3,P01,offline / manual concept vocabulary / v1,P02,0.0
+paraphrase,By which day must Z17 be paid?,offline concept match,offline,1,P01,offline / manual concept vocabulary / v1,P01,0.5773502691896258
+paraphrase,By which day must Z17 be paid?,offline concept match,offline,2,P01,offline / manual concept vocabulary / v1,P05,0.408248290463863
+paraphrase,By which day must Z17 be paid?,offline concept match,offline,3,P01,offline / manual concept vocabulary / v1,P02,0.2886751345948129
+rewrite,Invoice Z17 payment due day,offline concept match,offline,1,P01,offline / manual concept vocabulary / v1,P01,0.7071067811865477
+rewrite,Invoice Z17 payment due day,offline concept match,offline,2,P01,offline / manual concept vocabulary / v1,P05,0.6666666666666669
+rewrite,Invoice Z17 payment due day,offline concept match,offline,3,P01,offline / manual concept vocabulary / v1,P02,0.4714045207910318
