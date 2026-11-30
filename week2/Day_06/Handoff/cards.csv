@@ -1,0 +1,9 @@
+card_id,text,source
+P01,Invoice Z17 is due Friday. It was issued Wednesday.,mock_sources.md / INV-Z17
+P02,Invoice Z18 is due Monday. It was issued Friday.,mock_sources.md / INV-Z18
+P03,Invoice Z19 is due Thursday. It was issued Monday.,mock_sources.md / INV-Z19
+P04,The practice office opens on Monday.,mock_sources.md / OFFICE
+P05,Copy an invoice issue date from the Issued field. Save the due date separately.,mock_sources.md / DATES
+P06,Keep one copy when every field in two source rows matches.,mock_sources.md / DUPLICATES
+P07,Leave a missing page count blank and record the document ID.,mock_sources.md / PAGES
+P08,A source citation must identify the file and the paragraph or record.,mock_sources.md / CITATIONS

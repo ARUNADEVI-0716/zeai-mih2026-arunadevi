@@ -1,0 +1,16 @@
+case,expected,retrieved,prompt,raw,reviewed_answer,result,mode,model,card_id,source_locator,quote_or_gap
+direct,Friday with P01,"P01,P05,P02","Answer with the exact value and its card ID in brackets. If the cards lack it, say Insufficient evidence.
+[P01] Invoice Z17 is due Friday. It was issued Wednesday.
+[P05] Copy an invoice issue date from the Issued field. Save the due date separately.
+[P02] Invoice Z18 is due Monday. It was issued Friday.
+Question: When is invoice Z17 due?",Friday [P01],Friday [P01],pass,offline,offline / authored practice candidates / v1,P01,"P01, first sentence",Invoice Z17 is due Friday.
+unsupported,insufficient evidence,"P01,P02,P03","Answer with the exact value and its card ID in brackets. If the cards lack it, say Insufficient evidence.
+[P01] Invoice Z17 is due Friday. It was issued Wednesday.
+[P02] Invoice Z18 is due Monday. It was issued Friday.
+[P03] Invoice Z19 is due Thursday. It was issued Monday.
+Question: What is the bank account number for Z17?",Insufficient evidence,Insufficient evidence,pass,offline,offline / authored practice candidates / v1,"P01, P02, P03",Retrieved source cards,None of the retrieved cards contains the bank account number for invoice Z17.
+paraphrase,Friday with P01,"P01,P05,P02","Answer with the exact value and its card ID in brackets. If the cards lack it, say Insufficient evidence.
+[P01] Invoice Z17 is due Friday. It was issued Wednesday.
+[P05] Copy an invoice issue date from the Issued field. Save the due date separately.
+[P02] Invoice Z18 is due Monday. It was issued Friday.
+Question: By which day must Z17 be paid?",Friday [P01],Friday [P01],pass,offline,offline / authored practice candidates / v1,P01,"P01, first sentence",Invoice Z17 is due Friday.
