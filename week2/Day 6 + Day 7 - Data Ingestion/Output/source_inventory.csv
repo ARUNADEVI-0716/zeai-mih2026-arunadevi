@@ -1,0 +1,4 @@
+source_id,family_id,mission,origin,source_url,expected_fields,verification_status,notes,inventory_version
+S01,F01,Chandrayaan-3,ISRO,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,spacecraft; instrument; observable,Verified,Official ISRO page confirms ChaSTE as a lander payload measuring temperature and thermal conductivity.,1.0
+S02,F01,Chandrayaan-3,ISRO,https://www.isro.gov.in/ISRO_EN/chandrayaan3_science.html,instrument; observable,Verified,Official ISRO page confirms ChaSTE as a lander payload measuring temperature and thermal conductivity.,1.0
+S03,F01,Chandrayaan-3,ISRO,https://www.isro.gov.in/ISRO_EN/Release_of_Chandrayaan-3_science_data_to_the_Scientific_Community.html,mission; spacecraft; scientific data,Pending review,Identifies the Vikram Lander and Pragyan Rover.,1.0

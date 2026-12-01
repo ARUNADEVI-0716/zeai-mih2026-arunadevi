@@ -1,0 +1,6 @@
+card_id,family_id,source_id,source_url,sentence,evidence_found
+C001,F01,S01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature,True
+C007,F02,S08,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,"As Webb’s primary camera, NIRCam looks at near-infrared wavelengths",True
+C010,F03,S14,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,Hubble currently utilizes several spectrographs including the Cosmic Origins Spectrograph (COS) and the Space Telescope Imaging Spectrograph (STIS),True
+C023,F04,S13,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,The Mastcam-Z is the name of the mast-mounted camera system that is equipped with a zoom function on the Perseverance rover,True
+C029,F05,S07,https://www.isro.gov.in/Aditya_L1.html,Visible Emission Line Coronagraph(VELC) Corona/Imaging & Spectroscopy,True

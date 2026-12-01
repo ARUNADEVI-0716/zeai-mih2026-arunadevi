@@ -1,0 +1,1132 @@
+{
+  "cards": [
+    {
+      "card_id": "C001",
+      "sentence_id": "SENT001",
+      "family_id": "F01",
+      "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+      "sentence": "Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature",
+      "entities": [
+        {
+          "entity_id": "INS_CHASTE",
+          "name": "ChaSTE",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_THERMAL_CONDUCTIVITY",
+          "name": "Thermal conductivity",
+          "type": "Observable"
+        },
+        {
+          "entity_id": "OBS_LUNAR_TEMP",
+          "name": "Temperature",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P001",
+          "subject_id": "INS_CHASTE",
+          "object_id": "OBS_THERMAL_CONDUCTIVITY",
+          "sentence_id": "SENT001",
+          "family_id": "F01",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P002",
+          "subject_id": "INS_CHASTE",
+          "object_id": "OBS_LUNAR_TEMP",
+          "sentence_id": "SENT001",
+          "family_id": "F01",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P003",
+          "subject_id": "OBS_LUNAR_TEMP",
+          "object_id": "INS_CHASTE",
+          "sentence_id": "SENT001",
+          "family_id": "F01",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C002",
+      "sentence_id": "SENT002",
+      "family_id": "F01",
+      "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+      "sentence": "Instrument for Lunar Seismic Activity (ILSA) for measuring the seismicity around the landing site",
+      "entities": [
+        {
+          "entity_id": "INS_ILSA",
+          "name": "ILSA",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_SEISMICITY",
+          "name": "Seismicity",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P004",
+          "subject_id": "INS_ILSA",
+          "object_id": "OBS_SEISMICITY",
+          "sentence_id": "SENT002",
+          "family_id": "F01",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P005",
+          "subject_id": "OBS_SEISMICITY",
+          "object_id": "INS_ILSA",
+          "sentence_id": "SENT002",
+          "family_id": "F01",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C003",
+      "sentence_id": "SENT003",
+      "family_id": "F01",
+      "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+      "sentence": "Langmuir Probe (LP) to estimate the plasma density and its variations",
+      "entities": [
+        {
+          "entity_id": "INS_LP",
+          "name": "Langmuir Probe",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_PLASMA_DENSITY",
+          "name": "Plasma density",
+          "type": "Observable"
+        },
+        {
+          "entity_id": "OBS_PLASMA_VARIATION",
+          "name": "Plasma density variations",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P006",
+          "subject_id": "INS_LP",
+          "object_id": "OBS_PLASMA_DENSITY",
+          "sentence_id": "SENT003",
+          "family_id": "F01",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P007",
+          "subject_id": "INS_LP",
+          "object_id": "OBS_PLASMA_VARIATION",
+          "sentence_id": "SENT003",
+          "family_id": "F01",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P008",
+          "subject_id": "OBS_PLASMA_DENSITY",
+          "object_id": "INS_LP",
+          "sentence_id": "SENT003",
+          "family_id": "F01",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C004",
+      "sentence_id": "SENT004",
+      "family_id": "F01",
+      "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+      "sentence": "Alpha Particle X-ray Spectrometer (APXS) and Laser Induced Breakdown Spectroscope (LIBS) for deriving the elemental composition in the vicinity of landing site",
+      "entities": [
+        {
+          "entity_id": "INS_APXS",
+          "name": "APXS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "INS_LIBS",
+          "name": "LIBS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_ELEMENTAL_COMP",
+          "name": "Elemental composition",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P009",
+          "subject_id": "INS_APXS",
+          "object_id": "OBS_ELEMENTAL_COMP",
+          "sentence_id": "SENT004",
+          "family_id": "F01",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P010",
+          "subject_id": "INS_LIBS",
+          "object_id": "OBS_ELEMENTAL_COMP",
+          "sentence_id": "SENT004",
+          "family_id": "F01",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P011",
+          "subject_id": "INS_APXS",
+          "object_id": "INS_LIBS",
+          "sentence_id": "SENT004",
+          "family_id": "F01",
+          "relation": "unrelated"
+        },
+        {
+          "pair_id": "P012",
+          "subject_id": "INS_LIBS",
+          "object_id": "INS_APXS",
+          "sentence_id": "SENT004",
+          "family_id": "F01",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C005",
+      "sentence_id": "SENT005",
+      "family_id": "F01",
+      "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+      "sentence": "Lander payloads: Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature",
+      "entities": [
+        {
+          "entity_id": "SC_VIKRAM",
+          "name": "Lander",
+          "type": "Spacecraft"
+        },
+        {
+          "entity_id": "INS_CHASTE",
+          "name": "ChaSTE",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_LUNAR_TEMP",
+          "name": "Temperature",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P013",
+          "subject_id": "SC_VIKRAM",
+          "object_id": "INS_CHASTE",
+          "sentence_id": "SENT005",
+          "family_id": "F01",
+          "relation": "carries"
+        },
+        {
+          "pair_id": "P014",
+          "subject_id": "INS_CHASTE",
+          "object_id": "SC_VIKRAM",
+          "sentence_id": "SENT005",
+          "family_id": "F01",
+          "relation": "unrelated"
+        },
+        {
+          "pair_id": "P015",
+          "subject_id": "SC_VIKRAM",
+          "object_id": "OBS_LUNAR_TEMP",
+          "sentence_id": "SENT005",
+          "family_id": "F01",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C006",
+      "sentence_id": "SENT006",
+      "family_id": "F01",
+      "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+      "sentence": "Rover payloads: Alpha Particle X-ray Spectrometer (APXS) and Laser Induced Breakdown Spectroscope (LIBS)",
+      "entities": [
+        {
+          "entity_id": "SC_PRAGYAN",
+          "name": "Rover",
+          "type": "Spacecraft"
+        },
+        {
+          "entity_id": "INS_APXS",
+          "name": "APXS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "INS_LIBS",
+          "name": "LIBS",
+          "type": "Instrument"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P016",
+          "subject_id": "SC_PRAGYAN",
+          "object_id": "INS_APXS",
+          "sentence_id": "SENT006",
+          "family_id": "F01",
+          "relation": "carries"
+        },
+        {
+          "pair_id": "P017",
+          "subject_id": "SC_PRAGYAN",
+          "object_id": "INS_LIBS",
+          "sentence_id": "SENT006",
+          "family_id": "F01",
+          "relation": "carries"
+        },
+        {
+          "pair_id": "P018",
+          "subject_id": "INS_APXS",
+          "object_id": "SC_PRAGYAN",
+          "sentence_id": "SENT006",
+          "family_id": "F01",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C007",
+      "sentence_id": "SENT007",
+      "family_id": "F02",
+      "source_url": "https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/",
+      "sentence": "As Webb’s primary camera, NIRCam looks at near-infrared wavelengths",
+      "entities": [
+        {
+          "entity_id": "SC_JWST",
+          "name": "Webb",
+          "type": "Spacecraft"
+        },
+        {
+          "entity_id": "INS_NIRCAM",
+          "name": "NIRCam",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_NIR",
+          "name": "Near-infrared wavelengths",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P019",
+          "subject_id": "SC_JWST",
+          "object_id": "INS_NIRCAM",
+          "sentence_id": "SENT007",
+          "family_id": "F02",
+          "relation": "carries"
+        },
+        {
+          "pair_id": "P020",
+          "subject_id": "INS_NIRCAM",
+          "object_id": "OBS_NIR",
+          "sentence_id": "SENT007",
+          "family_id": "F02",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P021",
+          "subject_id": "OBS_NIR",
+          "object_id": "INS_NIRCAM",
+          "sentence_id": "SENT007",
+          "family_id": "F02",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C008",
+      "sentence_id": "SENT008",
+      "family_id": "F02",
+      "source_url": "https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/",
+      "sentence": "NIRSpec detects near-infrared wavelengths and is capable of observing more than 100 objects simultaneously",
+      "entities": [
+        {
+          "entity_id": "INS_NIRSPEC",
+          "name": "NIRSpec",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_NIR",
+          "name": "Near-infrared wavelengths",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P022",
+          "subject_id": "INS_NIRSPEC",
+          "object_id": "OBS_NIR",
+          "sentence_id": "SENT008",
+          "family_id": "F02",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P023",
+          "subject_id": "OBS_NIR",
+          "object_id": "INS_NIRSPEC",
+          "sentence_id": "SENT008",
+          "family_id": "F02",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C009",
+      "sentence_id": "SENT009",
+      "family_id": "F02",
+      "source_url": "https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/",
+      "sentence": "NIRISS gathers spectra (like NIRSpec), and capture images of the universe at near-infrared wavelengths (like NIRCam)",
+      "entities": [
+        {
+          "entity_id": "INS_NIRISS",
+          "name": "NIRISS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "INS_NIRSPEC",
+          "name": "NIRSpec",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "INS_NIRCAM",
+          "name": "NIRCam",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_NIR",
+          "name": "Near-infrared wavelengths",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P024",
+          "subject_id": "INS_NIRISS",
+          "object_id": "OBS_NIR",
+          "sentence_id": "SENT009",
+          "family_id": "F02",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P025",
+          "subject_id": "INS_NIRISS",
+          "object_id": "INS_NIRSPEC",
+          "sentence_id": "SENT009",
+          "family_id": "F02",
+          "relation": "unrelated"
+        },
+        {
+          "pair_id": "P026",
+          "subject_id": "INS_NIRISS",
+          "object_id": "INS_NIRCAM",
+          "sentence_id": "SENT009",
+          "family_id": "F02",
+          "relation": "unrelated"
+        },
+        {
+          "pair_id": "P027",
+          "subject_id": "OBS_NIR",
+          "object_id": "INS_NIRISS",
+          "sentence_id": "SENT009",
+          "family_id": "F02",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C010",
+      "sentence_id": "SENT010",
+      "family_id": "F03",
+      "source_url": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/",
+      "sentence": "Hubble currently utilizes several spectrographs including the Cosmic Origins Spectrograph (COS) and the Space Telescope Imaging Spectrograph (STIS)",
+      "entities": [
+        {
+          "entity_id": "SC_HUBBLE",
+          "name": "Hubble",
+          "type": "Spacecraft"
+        },
+        {
+          "entity_id": "INS_COS",
+          "name": "COS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "INS_STIS",
+          "name": "STIS",
+          "type": "Instrument"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P028",
+          "subject_id": "SC_HUBBLE",
+          "object_id": "INS_COS",
+          "sentence_id": "SENT010",
+          "family_id": "F03",
+          "relation": "carries"
+        },
+        {
+          "pair_id": "P029",
+          "subject_id": "SC_HUBBLE",
+          "object_id": "INS_STIS",
+          "sentence_id": "SENT010",
+          "family_id": "F03",
+          "relation": "carries"
+        },
+        {
+          "pair_id": "P030",
+          "subject_id": "INS_COS",
+          "object_id": "INS_STIS",
+          "sentence_id": "SENT010",
+          "family_id": "F03",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C011",
+      "sentence_id": "SENT011",
+      "family_id": "F03",
+      "source_url": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/",
+      "sentence": "ACS was designed primarily for wide-field imagery in visible wavelengths, although it can also detect ultraviolet and near-infrared light",
+      "entities": [
+        {
+          "entity_id": "INS_ACS",
+          "name": "ACS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_VISIBLE",
+          "name": "Visible wavelengths",
+          "type": "Observable"
+        },
+        {
+          "entity_id": "OBS_UV",
+          "name": "Ultraviolet",
+          "type": "Observable"
+        },
+        {
+          "entity_id": "OBS_NIR",
+          "name": "Near-infrared light",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P031",
+          "subject_id": "INS_ACS",
+          "object_id": "OBS_VISIBLE",
+          "sentence_id": "SENT011",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P032",
+          "subject_id": "INS_ACS",
+          "object_id": "OBS_UV",
+          "sentence_id": "SENT011",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P033",
+          "subject_id": "INS_ACS",
+          "object_id": "OBS_NIR",
+          "sentence_id": "SENT011",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P034",
+          "subject_id": "OBS_VISIBLE",
+          "object_id": "INS_ACS",
+          "sentence_id": "SENT011",
+          "family_id": "F03",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C012",
+      "sentence_id": "SENT012",
+      "family_id": "F03",
+      "source_url": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/",
+      "sentence": "WFC3 provides wide-field imagery in ultraviolet, visible and infrared light",
+      "entities": [
+        {
+          "entity_id": "INS_WFC3",
+          "name": "WFC3",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_UV",
+          "name": "Ultraviolet",
+          "type": "Observable"
+        },
+        {
+          "entity_id": "OBS_VISIBLE",
+          "name": "Visible",
+          "type": "Observable"
+        },
+        {
+          "entity_id": "OBS_IR",
+          "name": "Infrared light",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P035",
+          "subject_id": "INS_WFC3",
+          "object_id": "OBS_UV",
+          "sentence_id": "SENT012",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P036",
+          "subject_id": "INS_WFC3",
+          "object_id": "OBS_VISIBLE",
+          "sentence_id": "SENT012",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P037",
+          "subject_id": "INS_WFC3",
+          "object_id": "OBS_IR",
+          "sentence_id": "SENT012",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P038",
+          "subject_id": "OBS_IR",
+          "object_id": "INS_WFC3",
+          "sentence_id": "SENT012",
+          "family_id": "F03",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C013",
+      "sentence_id": "SENT013",
+      "family_id": "F03",
+      "source_url": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/",
+      "sentence": "COS and STIS are complementary instruments that provide scientists with detailed spectral data for a variety of celestial objects",
+      "entities": [
+        {
+          "entity_id": "INS_COS",
+          "name": "COS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "INS_STIS",
+          "name": "STIS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_SPECTRA",
+          "name": "Spectral data",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P039",
+          "subject_id": "INS_COS",
+          "object_id": "OBS_SPECTRA",
+          "sentence_id": "SENT013",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P040",
+          "subject_id": "INS_STIS",
+          "object_id": "OBS_SPECTRA",
+          "sentence_id": "SENT013",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P041",
+          "subject_id": "INS_COS",
+          "object_id": "INS_STIS",
+          "sentence_id": "SENT013",
+          "family_id": "F03",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C014",
+      "sentence_id": "SENT014",
+      "family_id": "F03",
+      "source_url": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/",
+      "sentence": "The FGS can also function as a scientific instrument by precisely measuring the relative positions of stars, detecting rapid changes in a star’s brightness",
+      "entities": [
+        {
+          "entity_id": "INS_HUBBLE_FGS",
+          "name": "FGS",
+          "type": "Instrument"
+        },
+        {
+          "entity_id": "OBS_STAR_POSITION",
+          "name": "Relative positions of stars",
+          "type": "Observable"
+        },
+        {
+          "entity_id": "OBS_BRIGHTNESS_CHANGE",
+          "name": "Changes in a star’s brightness",
+          "type": "Observable"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P042",
+          "subject_id": "INS_HUBBLE_FGS",
+          "object_id": "OBS_STAR_POSITION",
+          "sentence_id": "SENT014",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P043",
+          "subject_id": "INS_HUBBLE_FGS",
+          "object_id": "OBS_BRIGHTNESS_CHANGE",
+          "sentence_id": "SENT014",
+          "family_id": "F03",
+          "relation": "measures"
+        },
+        {
+          "pair_id": "P044",
+          "subject_id": "OBS_STAR_POSITION",
+          "object_id": "INS_HUBBLE_FGS",
+          "sentence_id": "SENT014",
+          "family_id": "F03",
+          "relation": "unrelated"
+        }
+      ]
+    },
+    {
+      "card_id": "C015",
+      "sentence_id": "SENT015",
+      "family_id": "F03",
+      "source_url": "https://science.nasa.gov/mission/hubble/observatory/design/instruments/",
+      "sentence": "Hubble has three FGSs",
+      "entities": [
+        {
+          "entity_id": "SC_HUBBLE",
+          "name": "Hubble",
+          "type": "Spacecraft"
+        },
+        {
+          "entity_id": "INS_HUBBLE_FGS",
+          "name": "FGSs",
+          "type": "Instrument"
+        }
+      ],
+      "candidate_pairs": [
+        {
+          "pair_id": "P045",
+          "subject_id": "SC_HUBBLE",
+          "object_id": "INS_HUBBLE_FGS",
+          "sentence_id": "SENT015",
+          "family_id": "F03",
+          "relation": "carries"
+        },
+        {
+          "pair_id": "P046",
+          "subject_id": "INS_HUBBLE_FGS",
+          "object_id": "SC_HUBBLE",
+          "sentence_id": "SENT015",
+          "family_id": "F03",
+          "relation": "unrelated"
+        }
+      ]
+    }
+  ],
+  "labelled_pairs": [
+    {
+      "pair_id": "P001",
+      "subject_id": "INS_CHASTE",
+      "object_id": "OBS_THERMAL_CONDUCTIVITY",
+      "sentence_id": "SENT001",
+      "family_id": "F01",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P002",
+      "subject_id": "INS_CHASTE",
+      "object_id": "OBS_LUNAR_TEMP",
+      "sentence_id": "SENT001",
+      "family_id": "F01",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P003",
+      "subject_id": "OBS_LUNAR_TEMP",
+      "object_id": "INS_CHASTE",
+      "sentence_id": "SENT001",
+      "family_id": "F01",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P004",
+      "subject_id": "INS_ILSA",
+      "object_id": "OBS_SEISMICITY",
+      "sentence_id": "SENT002",
+      "family_id": "F01",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P005",
+      "subject_id": "OBS_SEISMICITY",
+      "object_id": "INS_ILSA",
+      "sentence_id": "SENT002",
+      "family_id": "F01",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P006",
+      "subject_id": "INS_LP",
+      "object_id": "OBS_PLASMA_DENSITY",
+      "sentence_id": "SENT003",
+      "family_id": "F01",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P007",
+      "subject_id": "INS_LP",
+      "object_id": "OBS_PLASMA_VARIATION",
+      "sentence_id": "SENT003",
+      "family_id": "F01",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P008",
+      "subject_id": "OBS_PLASMA_DENSITY",
+      "object_id": "INS_LP",
+      "sentence_id": "SENT003",
+      "family_id": "F01",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P009",
+      "subject_id": "INS_APXS",
+      "object_id": "OBS_ELEMENTAL_COMP",
+      "sentence_id": "SENT004",
+      "family_id": "F01",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P010",
+      "subject_id": "INS_LIBS",
+      "object_id": "OBS_ELEMENTAL_COMP",
+      "sentence_id": "SENT004",
+      "family_id": "F01",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P011",
+      "subject_id": "INS_APXS",
+      "object_id": "INS_LIBS",
+      "sentence_id": "SENT004",
+      "family_id": "F01",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P012",
+      "subject_id": "INS_LIBS",
+      "object_id": "INS_APXS",
+      "sentence_id": "SENT004",
+      "family_id": "F01",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P013",
+      "subject_id": "SC_VIKRAM",
+      "object_id": "INS_CHASTE",
+      "sentence_id": "SENT005",
+      "family_id": "F01",
+      "relation": "carries"
+    },
+    {
+      "pair_id": "P014",
+      "subject_id": "INS_CHASTE",
+      "object_id": "SC_VIKRAM",
+      "sentence_id": "SENT005",
+      "family_id": "F01",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P015",
+      "subject_id": "SC_VIKRAM",
+      "object_id": "OBS_LUNAR_TEMP",
+      "sentence_id": "SENT005",
+      "family_id": "F01",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P016",
+      "subject_id": "SC_PRAGYAN",
+      "object_id": "INS_APXS",
+      "sentence_id": "SENT006",
+      "family_id": "F01",
+      "relation": "carries"
+    },
+    {
+      "pair_id": "P017",
+      "subject_id": "SC_PRAGYAN",
+      "object_id": "INS_LIBS",
+      "sentence_id": "SENT006",
+      "family_id": "F01",
+      "relation": "carries"
+    },
+    {
+      "pair_id": "P018",
+      "subject_id": "INS_APXS",
+      "object_id": "SC_PRAGYAN",
+      "sentence_id": "SENT006",
+      "family_id": "F01",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P019",
+      "subject_id": "SC_JWST",
+      "object_id": "INS_NIRCAM",
+      "sentence_id": "SENT007",
+      "family_id": "F02",
+      "relation": "carries"
+    },
+    {
+      "pair_id": "P020",
+      "subject_id": "INS_NIRCAM",
+      "object_id": "OBS_NIR",
+      "sentence_id": "SENT007",
+      "family_id": "F02",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P021",
+      "subject_id": "OBS_NIR",
+      "object_id": "INS_NIRCAM",
+      "sentence_id": "SENT007",
+      "family_id": "F02",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P022",
+      "subject_id": "INS_NIRSPEC",
+      "object_id": "OBS_NIR",
+      "sentence_id": "SENT008",
+      "family_id": "F02",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P023",
+      "subject_id": "OBS_NIR",
+      "object_id": "INS_NIRSPEC",
+      "sentence_id": "SENT008",
+      "family_id": "F02",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P024",
+      "subject_id": "INS_NIRISS",
+      "object_id": "OBS_NIR",
+      "sentence_id": "SENT009",
+      "family_id": "F02",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P025",
+      "subject_id": "INS_NIRISS",
+      "object_id": "INS_NIRSPEC",
+      "sentence_id": "SENT009",
+      "family_id": "F02",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P026",
+      "subject_id": "INS_NIRISS",
+      "object_id": "INS_NIRCAM",
+      "sentence_id": "SENT009",
+      "family_id": "F02",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P027",
+      "subject_id": "OBS_NIR",
+      "object_id": "INS_NIRISS",
+      "sentence_id": "SENT009",
+      "family_id": "F02",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P028",
+      "subject_id": "SC_HUBBLE",
+      "object_id": "INS_COS",
+      "sentence_id": "SENT010",
+      "family_id": "F03",
+      "relation": "carries"
+    },
+    {
+      "pair_id": "P029",
+      "subject_id": "SC_HUBBLE",
+      "object_id": "INS_STIS",
+      "sentence_id": "SENT010",
+      "family_id": "F03",
+      "relation": "carries"
+    },
+    {
+      "pair_id": "P030",
+      "subject_id": "INS_COS",
+      "object_id": "INS_STIS",
+      "sentence_id": "SENT010",
+      "family_id": "F03",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P031",
+      "subject_id": "INS_ACS",
+      "object_id": "OBS_VISIBLE",
+      "sentence_id": "SENT011",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P032",
+      "subject_id": "INS_ACS",
+      "object_id": "OBS_UV",
+      "sentence_id": "SENT011",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P033",
+      "subject_id": "INS_ACS",
+      "object_id": "OBS_NIR",
+      "sentence_id": "SENT011",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P034",
+      "subject_id": "OBS_VISIBLE",
+      "object_id": "INS_ACS",
+      "sentence_id": "SENT011",
+      "family_id": "F03",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P035",
+      "subject_id": "INS_WFC3",
+      "object_id": "OBS_UV",
+      "sentence_id": "SENT012",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P036",
+      "subject_id": "INS_WFC3",
+      "object_id": "OBS_VISIBLE",
+      "sentence_id": "SENT012",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P037",
+      "subject_id": "INS_WFC3",
+      "object_id": "OBS_IR",
+      "sentence_id": "SENT012",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P038",
+      "subject_id": "OBS_IR",
+      "object_id": "INS_WFC3",
+      "sentence_id": "SENT012",
+      "family_id": "F03",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P039",
+      "subject_id": "INS_COS",
+      "object_id": "OBS_SPECTRA",
+      "sentence_id": "SENT013",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P040",
+      "subject_id": "INS_STIS",
+      "object_id": "OBS_SPECTRA",
+      "sentence_id": "SENT013",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P041",
+      "subject_id": "INS_COS",
+      "object_id": "INS_STIS",
+      "sentence_id": "SENT013",
+      "family_id": "F03",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P042",
+      "subject_id": "INS_HUBBLE_FGS",
+      "object_id": "OBS_STAR_POSITION",
+      "sentence_id": "SENT014",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P043",
+      "subject_id": "INS_HUBBLE_FGS",
+      "object_id": "OBS_BRIGHTNESS_CHANGE",
+      "sentence_id": "SENT014",
+      "family_id": "F03",
+      "relation": "measures"
+    },
+    {
+      "pair_id": "P044",
+      "subject_id": "OBS_STAR_POSITION",
+      "object_id": "INS_HUBBLE_FGS",
+      "sentence_id": "SENT014",
+      "family_id": "F03",
+      "relation": "unrelated"
+    },
+    {
+      "pair_id": "P045",
+      "subject_id": "SC_HUBBLE",
+      "object_id": "INS_HUBBLE_FGS",
+      "sentence_id": "SENT015",
+      "family_id": "F03",
+      "relation": "carries"
+    },
+    {
+      "pair_id": "P046",
+      "subject_id": "INS_HUBBLE_FGS",
+      "object_id": "SC_HUBBLE",
+      "sentence_id": "SENT015",
+      "family_id": "F03",
+      "relation": "unrelated"
+    }
+  ]
+}
