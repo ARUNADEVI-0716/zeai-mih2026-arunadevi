@@ -1,0 +1,11 @@
+family_id,entity_id,full_name,alias,normalized_alias,is_ambiguous,alias_version
+F01,INS_CHASTE,Chandra’s Surface Thermophysical Experiment,ChaSTE,chaste,False,1.0
+F01,INS_ILSA,Instrument for Lunar Seismic Activity,ILSA,ilsa,False,1.0
+F01,INS_APXS,Alpha Particle X-ray Spectrometer,APXS,apxs,False,1.0
+F01,INS_LIBS,Laser Induced Breakdown Spectroscope,LIBS,libs,False,1.0
+F03,INS_COS,Cosmic Origins Spectrograph,COS,cos,False,1.0
+F03,INS_STIS,Space Telescope Imaging Spectrograph,STIS,stis,False,1.0
+F03,INS_HUBBLE_FGS,Hubble Fine Guidance Sensors,FGS,fgs,True,1.0
+F02,INS_WEBB_FGS,Webb Fine Guidance Sensor,FGS,fgs,True,1.0
+F01,SC_PRAGYAN,Pragyan Rover,Rover,rover,True,1.0
+F04,SC_PERSEVERANCE,Perseverance Rover,Rover,rover,True,1.0
