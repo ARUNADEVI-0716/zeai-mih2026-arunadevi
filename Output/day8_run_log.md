@@ -89,3 +89,45 @@ Status: Completed
 - Redundant order features should be reviewed before training.
 
 Status: Completed
+
+
+## Task 3 - Ambiguous Names
+
+### Implementation
+- Selected five evidence traces across five mission families.
+- Recovered subject and object mentions using original offsets.
+- Deliberately modified one subject offset to test failure detection.
+- Verified ambiguous alias resolution using mission context.
+- Tested unknown alias handling.
+
+### Results
+- Valid evidence traces: 5/5 PASS
+- Deliberate failure detection: 1/1 PASS
+- Alias resolution checks: 7/7 PASS
+- Total successful tests: 13/13
+
+### Deliberate Failure Example
+Pair ID: P001
+Expected mention: ChaSTE
+Recovered mention: haSTE
+Expected result: FAIL
+Actual result: FAIL
+Failure detection: PASS
+
+### Ambiguity Handling
+- FGS without context: AMBIGUOUS
+- FGS in F02: INS_WEBB_FGS
+- FGS in F03: INS_HUBBLE_FGS
+- Rover without context: AMBIGUOUS
+- Rover in F01: SC_PRAGYAN
+- Rover in F04: SC_PERSEVERANCE
+- Unknown alias: NOT_FOUND
+
+### Limitations
+- Alias resolution depends on the available mission context.
+- Five sampled traces do not establish semantic correctness
+  for every candidate relationship.
+- The deliberately invalid offset was tested on a temporary
+  copy without modifying the original dataset.
+
+Status: Completed

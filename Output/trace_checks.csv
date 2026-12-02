@@ -1,0 +1,7 @@
+pair_id,sentence_id,family_id,subject_expected,subject_recovered,object_expected,object_recovered,subject_valid,object_valid,result,test_type,expected_result,test_passed
+P001,SENT001,F01,ChaSTE,ChaSTE,thermal conductivity,thermal conductivity,True,True,PASS,valid_trace,PASS,True
+P019,SENT007,F02,Webb,Webb,NIRCam,NIRCam,True,True,PASS,valid_trace,PASS,True
+P028,SENT010,F03,Hubble,Hubble,COS,COS,True,True,PASS,valid_trace,PASS,True
+P069,SENT023,F04,Perseverance rover,Perseverance rover,Mastcam-Z,Mastcam-Z,True,True,PASS,valid_trace,PASS,True
+P084,SENT029,F05,VELC,VELC,Corona,Corona,True,True,PASS,valid_trace,PASS,True
+P001,SENT001,F01,ChaSTE,haSTE,thermal conductivity,thermal conductivity,False,True,FAIL,deliberate_invalid_offset,FAIL,True
