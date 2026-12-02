@@ -131,3 +131,52 @@ Failure detection: PASS
   copy without modifying the original dataset.
 
 Status: Completed
+
+
+## Task 4 - Rebuild Checks
+
+### Implementation
+- Created a reusable Python feature builder.
+- Stored contextual mention mappings separately.
+- Versioned aliases, offsets and feature snapshot.
+- Rebuilt the dataset using Day 7 source files.
+- Compared original and regenerated files using SHA-256.
+- Verified dataset contents using pandas.
+
+### Results
+- Standalone execution: PASS
+- Feature rows: 120
+- Evidence spans: 120
+- Pair features checksum: PASS
+- Evidence map checksum: PASS
+- Dataset content comparison: PASS
+
+### Version Information
+- Source version: Day 7 - e5f29ee
+- Alias dictionary version: 1.0
+- Feature version: 1.0
+- Offset version: 1.0
+- Example pair: P001
+- Example fingerprint: ef2dbafd4da9c6ffa11e0cf6d6a476d2f3a121db2a80c412a0eeabe795987611
+
+### Limitations
+- Alias version is validated by the builder.
+- Mention extraction uses annotated names and contextual
+  mappings rather than alias-based matching.
+- Manual contextual mappings require semantic review.
+- Reproducibility does not guarantee relation-label accuracy.
+
+Status: Completed
+
+## Day 8 Final Summary
+
+- All four implementation tasks completed.
+- 10 entity alias records.
+- 2 ambiguous short names identified.
+- 120 candidate pair feature records.
+- 120 evidence spans.
+- 13/13 trace and alias tests passed.
+- Both rebuilt datasets match the original files.
+- Gold relation labels excluded from predictor features.
+
+Ready for Day 9 - Graph Data Splits and Search Indexes.

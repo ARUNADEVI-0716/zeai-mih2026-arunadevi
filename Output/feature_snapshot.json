@@ -1,0 +1,21 @@
+{
+    "feature_version": "1.0",
+    "alias_version": "1.0",
+    "offset_version": "1.0",
+    "source_version": "Day 7 - e5f29ee",
+    "source_fingerprints": {
+        "cards.jsonl": "4148139e2695924badfbe77a65bfe22bd16ab5821bae07947d5143da95ada737",
+        "candidate_pairs.csv": "b8f1e78b219a85c3d0137ef986aa3f7d7b25fc02fdb2faf54e713d584288d4b7",
+        "source_manifest.csv": "0752c61c58b326d72435e06a38e405ca4273ce8057843cdd9ab81e15c8526944"
+    },
+    "feature_rows": 120,
+    "evidence_spans": 120,
+    "example_pair_id": "P001",
+    "example_fingerprint": "ef2dbafd4da9c6ffa11e0cf6d6a476d2f3a121db2a80c412a0eeabe795987611",
+    "output_fingerprints": {
+        "pair_features.csv": "9d135839b3aa3ce299f104d6f4e796583f572d17d161207a2579ccf04dc3116f",
+        "evidence_map.csv": "81c2d0d3c7e9929f258b2c3ebbf610a630d5613d0408ab542152dd8e49d1f0c3",
+        "alias_dictionary.csv": "f18738ace2daeda18919d107dea685721d894593b91eb6c75c31c3e9da437444",
+        "contextual_mentions.csv": "e94401db755ef2087c7b028ef73126b67d5c6594bb16a997209e66c6c818a7af"
+    }
+}
