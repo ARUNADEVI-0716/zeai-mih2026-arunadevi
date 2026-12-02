@@ -1,4 +1,0 @@
-case_id,case_type,question,expected_answer,expected_outcome,justification
-AC01,Supported two-hop question,Which instrument on Chandrayaan-3 measures lunar temperature?,ChaSTE,Supported,Both carries and measures edges exist in the sample graph.
-AC02,Unsupported question,Which instrument on Chandrayaan-3 measures atmospheric pressure?,Insufficient evidence,Insufficient evidence,No supported path exists for atmospheric pressure.
-AC03,Reversed edge,Does ChaSTE carry Chandrayaan-3?,No,Invalid direction,"The carries relation goes from spacecraft to instrument, not instrument to spacecraft."
