@@ -47,3 +47,45 @@ Verification: PASS
 Some canonical full names require additional source verification.
 
 Status: Completed
+
+
+## Task 2 - Mention Locations
+
+### Implementation
+- Extracted entity mentions using regular expressions.
+- Preserved original text and character offsets.
+- Recovered two missing mentions using contextual mapping.
+- Selected the closest mention pair deterministically.
+- Calculated lexical distance, character distance and entity order.
+- Generated features without using gold relation labels.
+
+### Results
+- Annotated entity occurrences: 119
+- Extracted mention spans: 120
+- Contextually recovered mentions: 2
+- Unresolved mentions: 0
+- Verified offsets: 120/120
+- Candidate pairs: 120
+- Generated feature rows: 120
+- Failed pairs: 0
+- Missing values: 0
+- Subject before object: 80
+- Object before subject: 40
+
+### Validation
+- Feature completeness: PASS
+- Duplicate pair check: PASS
+- Gold relation column exclusion: PASS
+- Distance validation: PASS
+
+### Limitations
+- Closest mention selection is a heuristic.
+- C003 uses a contextual reference: its variations.
+- C039 uses a broader coordinated phrase:
+  chemical and mineral makeup.
+- Contextual matches are marked separately from exact matches.
+- Offset verification confirms text recovery, not semantic correctness.
+- Identifiers and evidence metadata are excluded from predictors.
+- Redundant order features should be reviewed before training.
+
+Status: Completed

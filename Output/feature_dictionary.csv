@@ -1,0 +1,21 @@
+feature_name,data_type,description,role
+pair_id,string,Unique candidate pair ID,identifier
+sentence_id,string,Source sentence ID,identifier
+family_id,string,Mission family and split grouping,metadata
+subject_id,string,Subject entity ID,identifier
+object_id,string,Object entity ID,identifier
+subject_mention,string,Original subject text,evidence
+object_mention,string,Original object text,evidence
+subject_match_method,string,Subject matching method,audit
+object_match_method,string,Object matching method,audit
+subject_start,integer,Subject start offset,evidence
+subject_end,integer,Subject exclusive end offset,evidence
+object_start,integer,Object start offset,evidence
+object_end,integer,Object exclusive end offset,evidence
+subject_type,categorical,Subject entity type,predictor
+object_type,categorical,Object entity type,predictor
+entity_order,categorical,Relative entity mention order,predictor
+character_distance,integer,Characters between mentions,predictor
+lexical_distance,integer,Word tokens between mentions,predictor
+between_text,string,Original text between mentions,predictor
+subject_before_object,binary,"1 if subject starts first, otherwise 0",predictor

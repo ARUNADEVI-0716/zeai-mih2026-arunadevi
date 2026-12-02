@@ -1,0 +1,121 @@
+card_id,sentence_id,family_id,entity_id,entity_type,source_url,original_text,normalized_text,start,end,offset_verified,match_method
+C001,SENT001,F01,INS_CHASTE,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,ChaSTE,chaste,45,51,True,exact
+C001,SENT001,F01,OBS_THERMAL_CONDUCTIVITY,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,thermal conductivity,thermal conductivity,68,88,True,exact
+C001,SENT001,F01,OBS_LUNAR_TEMP,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,temperature,temperature,93,104,True,exact
+C002,SENT002,F01,INS_ILSA,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,ILSA,ilsa,39,43,True,exact
+C002,SENT002,F01,OBS_SEISMICITY,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,seismicity,seismicity,63,73,True,exact
+C003,SENT003,F01,INS_LP,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Langmuir Probe,langmuir probe,0,14,True,exact
+C003,SENT003,F01,OBS_PLASMA_DENSITY,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,plasma density,plasma density,36,50,True,exact
+C004,SENT004,F01,INS_APXS,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,APXS,apxs,35,39,True,exact
+C004,SENT004,F01,INS_LIBS,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,LIBS,libs,83,87,True,exact
+C004,SENT004,F01,OBS_ELEMENTAL_COMP,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,elemental composition,elemental composition,106,127,True,exact
+C005,SENT005,F01,SC_VIKRAM,Spacecraft,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Lander,lander,0,6,True,exact
+C005,SENT005,F01,INS_CHASTE,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,ChaSTE,chaste,62,68,True,exact
+C005,SENT005,F01,OBS_LUNAR_TEMP,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,temperature,temperature,110,121,True,exact
+C006,SENT006,F01,SC_PRAGYAN,Spacecraft,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Rover,rover,0,5,True,exact
+C006,SENT006,F01,INS_APXS,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,APXS,apxs,51,55,True,exact
+C006,SENT006,F01,INS_LIBS,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,LIBS,libs,99,103,True,exact
+C007,SENT007,F02,SC_JWST,Spacecraft,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,Webb,webb,3,7,True,exact
+C007,SENT007,F02,INS_NIRCAM,Instrument,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,NIRCam,nircam,26,32,True,exact
+C007,SENT007,F02,OBS_NIR,Observable,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,near-infrared wavelengths,near-infrared wavelengths,42,67,True,exact
+C008,SENT008,F02,INS_NIRSPEC,Instrument,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,NIRSpec,nirspec,0,7,True,exact
+C008,SENT008,F02,OBS_NIR,Observable,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,near-infrared wavelengths,near-infrared wavelengths,16,41,True,exact
+C009,SENT009,F02,INS_NIRISS,Instrument,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,NIRISS,niriss,0,6,True,exact
+C009,SENT009,F02,INS_NIRSPEC,Instrument,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,NIRSpec,nirspec,29,36,True,exact
+C009,SENT009,F02,INS_NIRCAM,Instrument,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,NIRCam,nircam,109,115,True,exact
+C009,SENT009,F02,OBS_NIR,Observable,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,near-infrared wavelengths,near-infrared wavelengths,77,102,True,exact
+C010,SENT010,F03,SC_HUBBLE,Spacecraft,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,Hubble,hubble,0,6,True,exact
+C010,SENT010,F03,INS_COS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,COS,cos,91,94,True,exact
+C010,SENT010,F03,INS_STIS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,STIS,stis,142,146,True,exact
+C011,SENT011,F03,INS_ACS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,ACS,acs,0,3,True,exact
+C011,SENT011,F03,OBS_VISIBLE,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,visible wavelengths,visible wavelengths,53,72,True,exact
+C011,SENT011,F03,OBS_UV,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,ultraviolet,ultraviolet,102,113,True,exact
+C011,SENT011,F03,OBS_NIR,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,near-infrared light,near-infrared light,118,137,True,exact
+C012,SENT012,F03,INS_WFC3,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,WFC3,wfc3,0,4,True,exact
+C012,SENT012,F03,OBS_UV,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,ultraviolet,ultraviolet,36,47,True,exact
+C012,SENT012,F03,OBS_VISIBLE,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,visible,visible,49,56,True,exact
+C012,SENT012,F03,OBS_IR,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,infrared light,infrared light,61,75,True,exact
+C013,SENT013,F03,INS_COS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,COS,cos,0,3,True,exact
+C013,SENT013,F03,INS_STIS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,STIS,stis,8,12,True,exact
+C013,SENT013,F03,OBS_SPECTRA,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,spectral data,spectral data,81,94,True,exact
+C014,SENT014,F03,INS_HUBBLE_FGS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,FGS,fgs,4,7,True,exact
+C014,SENT014,F03,OBS_STAR_POSITION,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,relative positions of stars,relative positions of stars,80,107,True,exact
+C014,SENT014,F03,OBS_BRIGHTNESS_CHANGE,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,changes in a star’s brightness,changes in a star’s brightness,125,155,True,exact
+C015,SENT015,F03,SC_HUBBLE,Spacecraft,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,Hubble,hubble,0,6,True,exact
+C015,SENT015,F03,INS_HUBBLE_FGS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,FGSs,fgss,17,21,True,exact
+C016,SENT016,F02,INS_NIRCAM,Instrument,https://science.nasa.gov/mission/webb/nircam/,NIRCam,nircam,0,6,True,exact
+C016,SENT016,F02,SC_JWST,Spacecraft,https://science.nasa.gov/mission/webb/nircam/,Webb,webb,10,14,True,exact
+C016,SENT016,F02,OBS_NIR,Observable,https://science.nasa.gov/mission/webb/nircam/,near-infrared,near-infrared,25,38,True,exact
+C017,SENT017,F02,INS_MIRI,Instrument,https://science.nasa.gov/mission/webb/mid-infrared-instrument-miri/,MIRI,miri,0,4,True,exact
+C017,SENT017,F02,OBS_MID_IR,Observable,https://science.nasa.gov/mission/webb/mid-infrared-instrument-miri/,mid-infrared wavelength,mid-infrared wavelength,59,82,True,exact
+C018,SENT018,F02,SC_JWST,Spacecraft,https://science.nasa.gov/mission/webb/nircam/,Webb,webb,0,4,True,exact
+C018,SENT018,F02,SC_JWST,Spacecraft,https://science.nasa.gov/mission/webb/nircam/,Webb,webb,116,120,True,exact
+C018,SENT018,F02,INS_WEBB_FGS,Instrument,https://science.nasa.gov/mission/webb/nircam/,FGS,fgs,15,18,True,exact
+C018,SENT018,F02,INS_NIRCAM,Instrument,https://science.nasa.gov/mission/webb/nircam/,NIRCam,nircam,50,56,True,exact
+C018,SENT018,F02,INS_NIRSPEC,Instrument,https://science.nasa.gov/mission/webb/nircam/,NIRSpec,nirspec,58,65,True,exact
+C018,SENT018,F02,INS_NIRISS,Instrument,https://science.nasa.gov/mission/webb/nircam/,NIRISS,niriss,67,73,True,exact
+C018,SENT018,F02,INS_MIRI,Instrument,https://science.nasa.gov/mission/webb/nircam/,MIRI,miri,79,83,True,exact
+C019,SENT019,F02,INS_NIRISS,Instrument,https://science.nasa.gov/mission/webb/fine-guidance-sensor-near-infrared-imager-and-slitless-spectrograph-fgs-niriss/,NIRISS,niriss,0,6,True,exact
+C019,SENT019,F02,OBS_EXOPLANET_COMP,Observable,https://science.nasa.gov/mission/webb/fine-guidance-sensor-near-infrared-imager-and-slitless-spectrograph-fgs-niriss/,composition of exoplanets' atmospheres,composition of exoplanets' atmospheres,43,81,True,exact
+C020,SENT020,F02,INS_NIRCAM,Instrument,https://science.nasa.gov/mission/webb/nircam/,NIRCam,nircam,0,6,True,exact
+C020,SENT020,F02,OBS_WAVELENGTH_RANGE,Observable,https://science.nasa.gov/mission/webb/nircam/,wavelength,wavelength,47,57,True,exact
+C021,SENT021,F03,INS_ACS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,ACS,acs,6,9,True,exact
+C021,SENT021,F03,INS_WFC3,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,WFC3,wfc3,55,59,True,exact
+C021,SENT021,F03,OBS_VISIBLE,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,visible-light,visible-light,32,45,True,exact
+C021,SENT021,F03,OBS_IR,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,infrared,infrared,79,87,True,exact
+C021,SENT021,F03,OBS_UV,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,ultraviolet wavelengths,ultraviolet wavelengths,92,115,True,exact
+C022,SENT022,F03,SC_HUBBLE,Spacecraft,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,Hubble,hubble,0,6,True,exact
+C022,SENT022,F03,INS_STIS,Instrument,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,STIS,stis,47,51,True,exact
+C022,SENT022,F03,OBS_SPECTRA,Observable,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,spectrum,spectrum,64,72,True,exact
+C023,SENT023,F04,INS_MASTCAMZ,Instrument,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,Mastcam-Z,mastcam-z,4,13,True,exact
+C023,SENT023,F04,SC_PERSEVERANCE,Spacecraft,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,Perseverance rover,perseverance rover,105,123,True,exact
+C024,SENT024,F04,INS_SUPERCAM,Instrument,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,SuperCam,supercam,4,12,True,exact
+C024,SENT024,F04,SC_PERSEVERANCE,Spacecraft,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,Perseverance rover,perseverance rover,20,38,True,exact
+C025,SENT025,F04,INS_PIXL,Instrument,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,PIXL,pixl,0,4,True,exact
+C025,SENT025,F04,OBS_CHEMICAL_ELEMENTS,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,chemical elements,chemical elements,60,77,True,exact
+C026,SENT026,F04,INS_MEDA,Instrument,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,MEDA,meda,53,57,True,exact
+C026,SENT026,F04,OBS_WIND_SPEED,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,wind speed,wind speed,99,109,True,exact
+C026,SENT026,F04,OBS_WIND_DIRECTION,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,direction,direction,114,123,True,exact
+C026,SENT026,F04,OBS_MARS_TEMP,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,temperature,temperature,125,136,True,exact
+C026,SENT026,F04,OBS_HUMIDITY,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,humidity,humidity,141,149,True,exact
+C027,SENT027,F04,INS_RIMFAX,Instrument,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,RIMFAX,rimfax,0,6,True,exact
+C027,SENT027,F04,SC_PERSEVERANCE,Spacecraft,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,rover,rover,54,59,True,exact
+C028,SENT028,F04,SC_PERSEVERANCE,Spacecraft,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,rover,rover,15,20,True,exact
+C028,SENT028,F04,INS_SHERLOC,Instrument,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,SHERLOC,sherloc,36,43,True,exact
+C029,SENT029,F05,INS_VELC,Instrument,https://www.isro.gov.in/Aditya_L1.html,VELC,velc,34,38,True,exact
+C029,SENT029,F05,OBS_CORONA,Observable,https://www.isro.gov.in/Aditya_L1.html,Corona,corona,40,46,True,exact
+C030,SENT030,F05,INS_SUIT,Instrument,https://www.isro.gov.in/Aditya_L1.html,SUIT,suit,37,41,True,exact
+C030,SENT030,F05,OBS_PHOTOSPHERE,Observable,https://www.isro.gov.in/Aditya_L1.html,Photosphere,photosphere,43,54,True,exact
+C030,SENT030,F05,OBS_CHROMOSPHERE,Observable,https://www.isro.gov.in/Aditya_L1.html,Chromosphere,chromosphere,59,71,True,exact
+C031,SENT031,F05,INS_SOLEXS,Instrument,https://www.isro.gov.in/Aditya_L1.html,SoLEXS,solexs,37,43,True,exact
+C031,SENT031,F05,OBS_SOFT_XRAY,Observable,https://www.isro.gov.in/Aditya_L1.html,Soft X-ray,soft x-ray,45,55,True,exact
+C032,SENT032,F05,INS_HEL1OS,Instrument,https://www.isro.gov.in/Aditya_L1.html,HEL1OS,hel1os,43,49,True,exact
+C032,SENT032,F05,OBS_HARD_XRAY,Observable,https://www.isro.gov.in/Aditya_L1.html,Hard X-ray,hard x-ray,51,61,True,exact
+C033,SENT033,F05,INS_ASPEX,Instrument,https://www.isro.gov.in/Aditya_L1.html,ASPEX,aspex,38,43,True,exact
+C033,SENT033,F05,OBS_PROTONS,Observable,https://www.isro.gov.in/Aditya_L1.html,Protons,protons,74,81,True,exact
+C033,SENT033,F05,OBS_HEAVY_IONS,Observable,https://www.isro.gov.in/Aditya_L1.html,Heavier Ions,heavier ions,84,96,True,exact
+C034,SENT034,F05,INS_PAPA,Instrument,https://www.isro.gov.in/Aditya_L1.html,PAPA,papa,36,40,True,exact
+C034,SENT034,F05,OBS_ELECTRONS,Observable,https://www.isro.gov.in/Aditya_L1.html,Electrons,electrons,71,80,True,exact
+C034,SENT034,F05,OBS_HEAVY_IONS,Observable,https://www.isro.gov.in/Aditya_L1.html,Heavier Ions,heavier ions,83,95,True,exact
+C035,SENT035,F05,INS_ADITYA_MAG,Instrument,https://www.isro.gov.in/Aditya_L1.html,Magnetometers,magnetometers,43,56,True,exact
+C035,SENT035,F05,OBS_MAGNETIC_FIELD,Observable,https://www.isro.gov.in/Aditya_L1.html,magnetic field,magnetic field,65,79,True,exact
+C036,SENT036,F01,SC_VIKRAM,Spacecraft,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Lander,lander,0,6,True,exact
+C036,SENT036,F01,INS_CHASTE,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,ChaSTE,chaste,62,68,True,exact
+C036,SENT036,F01,INS_ILSA,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,ILSA,ilsa,162,166,True,exact
+C036,SENT036,F01,OBS_SEISMICITY,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,seismicity,seismicity,186,196,True,exact
+C037,SENT037,F01,SC_PRAGYAN,Spacecraft,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Rover,rover,0,5,True,exact
+C037,SENT037,F01,INS_APXS,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,APXS,apxs,51,55,True,exact
+C037,SENT037,F01,INS_LIBS,Instrument,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,LIBS,libs,99,103,True,exact
+C037,SENT037,F01,OBS_ELEMENTAL_COMP,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,elemental composition,elemental composition,122,143,True,exact
+C038,SENT038,F04,OBS_WIND_SPEED,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,wind speed,wind speed,40,50,True,exact
+C038,SENT038,F04,OBS_HUMIDITY,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,humidity,humidity,82,90,True,exact
+C038,SENT038,F04,OBS_MARS_TEMP,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,temperature,temperature,66,77,True,exact
+C038,SENT038,F04,OBS_DUST_SIZE,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,size of dust particles,size of dust particles,125,147,True,exact
+C039,SENT039,F04,INS_SUPERCAM,Instrument,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,SuperCam,supercam,4,12,True,exact
+C039,SENT039,F04,SC_PERSEVERANCE,Spacecraft,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,Perseverance rover,perseverance rover,20,38,True,exact
+C039,SENT039,F04,OBS_MINERAL_COMP,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,mineral makeup,mineral makeup,208,222,True,exact
+C040,SENT040,F05,INS_SUIT,Instrument,https://www.isro.gov.in/Aditya_L1.html,SUIT,suit,37,41,True,exact
+C040,SENT040,F05,OBS_PHOTOSPHERE,Observable,https://www.isro.gov.in/Aditya_L1.html,Photosphere,photosphere,43,54,True,exact
+C040,SENT040,F05,OBS_CHROMOSPHERE,Observable,https://www.isro.gov.in/Aditya_L1.html,Chromosphere,chromosphere,59,71,True,exact
+C003,SENT003,F01,OBS_PLASMA_VARIATION,Observable,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,its variations,its variations,55,69,True,manual_context
+C039,SENT039,F04,OBS_CHEMICAL_COMP,Observable,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,chemical and mineral makeup,chemical and mineral makeup,195,222,True,manual_context

@@ -1,0 +1,121 @@
+pair_id,sentence_id,family_id,subject_id,object_id,subject_mention,object_mention,subject_match_method,object_match_method,subject_start,subject_end,object_start,object_end,subject_type,object_type,entity_order,character_distance,lexical_distance,between_text,subject_before_object
+P001,SENT001,F01,INS_CHASTE,OBS_THERMAL_CONDUCTIVITY,ChaSTE,thermal conductivity,exact,exact,45,51,68,88,Instrument,Observable,subject_before_object,17,3,) to measure the,1
+P002,SENT001,F01,INS_CHASTE,OBS_LUNAR_TEMP,ChaSTE,temperature,exact,exact,45,51,93,104,Instrument,Observable,subject_before_object,42,6,) to measure the thermal conductivity and,1
+P003,SENT001,F01,OBS_LUNAR_TEMP,INS_CHASTE,temperature,ChaSTE,exact,exact,93,104,45,51,Observable,Instrument,object_before_subject,42,6,) to measure the thermal conductivity and,0
+P004,SENT002,F01,INS_ILSA,OBS_SEISMICITY,ILSA,seismicity,exact,exact,39,43,63,73,Instrument,Observable,subject_before_object,20,3,) for measuring the,1
+P005,SENT002,F01,OBS_SEISMICITY,INS_ILSA,seismicity,ILSA,exact,exact,63,73,39,43,Observable,Instrument,object_before_subject,20,3,) for measuring the,0
+P006,SENT003,F01,INS_LP,OBS_PLASMA_DENSITY,Langmuir Probe,plasma density,exact,exact,0,14,36,50,Instrument,Observable,subject_before_object,22,4,(LP) to estimate the,1
+P007,SENT003,F01,INS_LP,OBS_PLASMA_VARIATION,Langmuir Probe,its variations,exact,manual_context,0,14,55,69,Instrument,Observable,subject_before_object,41,7,(LP) to estimate the plasma density and,1
+P008,SENT003,F01,OBS_PLASMA_DENSITY,INS_LP,plasma density,Langmuir Probe,exact,exact,36,50,0,14,Observable,Instrument,object_before_subject,22,4,(LP) to estimate the,0
+P009,SENT004,F01,INS_APXS,OBS_ELEMENTAL_COMP,APXS,elemental composition,exact,exact,35,39,106,127,Instrument,Observable,subject_before_object,67,9,) and Laser Induced Breakdown Spectroscope (LIBS) for deriving the,1
+P010,SENT004,F01,INS_LIBS,OBS_ELEMENTAL_COMP,LIBS,elemental composition,exact,exact,83,87,106,127,Instrument,Observable,subject_before_object,19,3,) for deriving the,1
+P011,SENT004,F01,INS_APXS,INS_LIBS,APXS,LIBS,exact,exact,35,39,83,87,Instrument,Instrument,subject_before_object,44,5,) and Laser Induced Breakdown Spectroscope (,1
+P012,SENT004,F01,INS_LIBS,INS_APXS,LIBS,APXS,exact,exact,83,87,35,39,Instrument,Instrument,object_before_subject,44,5,) and Laser Induced Breakdown Spectroscope (,0
+P013,SENT005,F01,SC_VIKRAM,INS_CHASTE,Lander,ChaSTE,exact,exact,0,6,62,68,Spacecraft,Instrument,subject_before_object,56,6,payloads: Chandra’s Surface Thermophysical Experiment (,1
+P014,SENT005,F01,INS_CHASTE,SC_VIKRAM,ChaSTE,Lander,exact,exact,62,68,0,6,Instrument,Spacecraft,object_before_subject,56,6,payloads: Chandra’s Surface Thermophysical Experiment (,0
+P015,SENT005,F01,SC_VIKRAM,OBS_LUNAR_TEMP,Lander,temperature,exact,exact,0,6,110,121,Spacecraft,Observable,subject_before_object,104,13,payloads: Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and,1
+P016,SENT006,F01,SC_PRAGYAN,INS_APXS,Rover,APXS,exact,exact,0,5,51,55,Spacecraft,Instrument,subject_before_object,46,6,payloads: Alpha Particle X-ray Spectrometer (,1
+P017,SENT006,F01,SC_PRAGYAN,INS_LIBS,Rover,LIBS,exact,exact,0,5,99,103,Spacecraft,Instrument,subject_before_object,94,12,payloads: Alpha Particle X-ray Spectrometer (APXS) and Laser Induced Breakdown Spectroscope (,1
+P018,SENT006,F01,INS_APXS,SC_PRAGYAN,APXS,Rover,exact,exact,51,55,0,5,Instrument,Spacecraft,object_before_subject,46,6,payloads: Alpha Particle X-ray Spectrometer (,0
+P019,SENT007,F02,SC_JWST,INS_NIRCAM,Webb,NIRCam,exact,exact,3,7,26,32,Spacecraft,Instrument,subject_before_object,19,3,"’s primary camera,",1
+P020,SENT007,F02,INS_NIRCAM,OBS_NIR,NIRCam,near-infrared wavelengths,exact,exact,26,32,42,67,Instrument,Observable,subject_before_object,10,2,looks at,1
+P021,SENT007,F02,OBS_NIR,INS_NIRCAM,near-infrared wavelengths,NIRCam,exact,exact,42,67,26,32,Observable,Instrument,object_before_subject,10,2,looks at,0
+P022,SENT008,F02,INS_NIRSPEC,OBS_NIR,NIRSpec,near-infrared wavelengths,exact,exact,0,7,16,41,Instrument,Observable,subject_before_object,9,1,detects,1
+P023,SENT008,F02,OBS_NIR,INS_NIRSPEC,near-infrared wavelengths,NIRSpec,exact,exact,16,41,0,7,Observable,Instrument,object_before_subject,9,1,detects,0
+P024,SENT009,F02,INS_NIRISS,OBS_NIR,NIRISS,near-infrared wavelengths,exact,exact,0,6,77,102,Instrument,Observable,subject_before_object,71,11,"gathers spectra (like NIRSpec), and capture images of the universe at",1
+P025,SENT009,F02,INS_NIRISS,INS_NIRSPEC,NIRISS,NIRSpec,exact,exact,0,6,29,36,Instrument,Instrument,subject_before_object,23,3,gathers spectra (like,1
+P026,SENT009,F02,INS_NIRISS,INS_NIRCAM,NIRISS,NIRCam,exact,exact,0,6,109,115,Instrument,Instrument,subject_before_object,103,15,"gathers spectra (like NIRSpec), and capture images of the universe at near-infrared wavelengths (like",1
+P027,SENT009,F02,OBS_NIR,INS_NIRISS,near-infrared wavelengths,NIRISS,exact,exact,77,102,0,6,Observable,Instrument,object_before_subject,71,11,"gathers spectra (like NIRSpec), and capture images of the universe at",0
+P028,SENT010,F03,SC_HUBBLE,INS_COS,Hubble,COS,exact,exact,0,6,91,94,Spacecraft,Instrument,subject_before_object,85,9,currently utilizes several spectrographs including the Cosmic Origins Spectrograph (,1
+P029,SENT010,F03,SC_HUBBLE,INS_STIS,Hubble,STIS,exact,exact,0,6,142,146,Spacecraft,Instrument,subject_before_object,136,16,currently utilizes several spectrographs including the Cosmic Origins Spectrograph (COS) and the Space Telescope Imaging Spectrograph (,1
+P030,SENT010,F03,INS_COS,INS_STIS,COS,STIS,exact,exact,91,94,142,146,Instrument,Instrument,subject_before_object,48,6,) and the Space Telescope Imaging Spectrograph (,1
+P031,SENT011,F03,INS_ACS,OBS_VISIBLE,ACS,visible wavelengths,exact,exact,0,3,53,72,Instrument,Observable,subject_before_object,50,8,was designed primarily for wide-field imagery in,1
+P032,SENT011,F03,INS_ACS,OBS_UV,ACS,ultraviolet,exact,exact,0,3,102,113,Instrument,Observable,subject_before_object,99,15,"was designed primarily for wide-field imagery in visible wavelengths, although it can also detect",1
+P033,SENT011,F03,INS_ACS,OBS_NIR,ACS,near-infrared light,exact,exact,0,3,118,137,Instrument,Observable,subject_before_object,115,17,"was designed primarily for wide-field imagery in visible wavelengths, although it can also detect ultraviolet and",1
+P034,SENT011,F03,OBS_VISIBLE,INS_ACS,visible wavelengths,ACS,exact,exact,53,72,0,3,Observable,Instrument,object_before_subject,50,8,was designed primarily for wide-field imagery in,0
+P035,SENT012,F03,INS_WFC3,OBS_UV,WFC3,ultraviolet,exact,exact,0,4,36,47,Instrument,Observable,subject_before_object,32,5,provides wide-field imagery in,1
+P036,SENT012,F03,INS_WFC3,OBS_VISIBLE,WFC3,visible,exact,exact,0,4,49,56,Instrument,Observable,subject_before_object,45,6,"provides wide-field imagery in ultraviolet,",1
+P037,SENT012,F03,INS_WFC3,OBS_IR,WFC3,infrared light,exact,exact,0,4,61,75,Instrument,Observable,subject_before_object,57,8,"provides wide-field imagery in ultraviolet, visible and",1
+P038,SENT012,F03,OBS_IR,INS_WFC3,infrared light,WFC3,exact,exact,61,75,0,4,Observable,Instrument,object_before_subject,57,8,"provides wide-field imagery in ultraviolet, visible and",0
+P039,SENT013,F03,INS_COS,OBS_SPECTRA,COS,spectral data,exact,exact,0,3,81,94,Instrument,Observable,subject_before_object,78,10,and STIS are complementary instruments that provide scientists with detailed,1
+P040,SENT013,F03,INS_STIS,OBS_SPECTRA,STIS,spectral data,exact,exact,8,12,81,94,Instrument,Observable,subject_before_object,69,8,are complementary instruments that provide scientists with detailed,1
+P041,SENT013,F03,INS_COS,INS_STIS,COS,STIS,exact,exact,0,3,8,12,Instrument,Instrument,subject_before_object,5,1,and,1
+P042,SENT014,F03,INS_HUBBLE_FGS,OBS_STAR_POSITION,FGS,relative positions of stars,exact,exact,4,7,80,107,Instrument,Observable,subject_before_object,73,11,can also function as a scientific instrument by precisely measuring the,1
+P043,SENT014,F03,INS_HUBBLE_FGS,OBS_BRIGHTNESS_CHANGE,FGS,changes in a star’s brightness,exact,exact,4,7,125,155,Instrument,Observable,subject_before_object,118,17,"can also function as a scientific instrument by precisely measuring the relative positions of stars, detecting rapid",1
+P044,SENT014,F03,OBS_STAR_POSITION,INS_HUBBLE_FGS,relative positions of stars,FGS,exact,exact,80,107,4,7,Observable,Instrument,object_before_subject,73,11,can also function as a scientific instrument by precisely measuring the,0
+P045,SENT015,F03,SC_HUBBLE,INS_HUBBLE_FGS,Hubble,FGSs,exact,exact,0,6,17,21,Spacecraft,Instrument,subject_before_object,11,2,has three,1
+P046,SENT015,F03,INS_HUBBLE_FGS,SC_HUBBLE,FGSs,Hubble,exact,exact,17,21,0,6,Instrument,Spacecraft,object_before_subject,11,2,has three,0
+P047,SENT016,F02,SC_JWST,INS_NIRCAM,Webb,NIRCam,exact,exact,10,14,0,6,Spacecraft,Instrument,object_before_subject,4,1,is,0
+P048,SENT016,F02,INS_NIRCAM,OBS_NIR,NIRCam,near-infrared,exact,exact,0,6,25,38,Instrument,Observable,subject_before_object,19,4,is Webb’s primary,1
+P049,SENT016,F02,OBS_NIR,INS_NIRCAM,near-infrared,NIRCam,exact,exact,25,38,0,6,Observable,Instrument,object_before_subject,19,4,is Webb’s primary,0
+P050,SENT017,F02,INS_MIRI,OBS_MID_IR,MIRI,mid-infrared wavelength,exact,exact,0,4,59,82,Instrument,Observable,subject_before_object,55,7,provides imaging and spectroscopy capabilities in the,1
+P051,SENT017,F02,OBS_MID_IR,INS_MIRI,mid-infrared wavelength,MIRI,exact,exact,59,82,0,4,Observable,Instrument,object_before_subject,55,7,provides imaging and spectroscopy capabilities in the,0
+P052,SENT018,F02,SC_JWST,INS_WEBB_FGS,Webb,FGS,exact,exact,0,4,15,18,Spacecraft,Instrument,subject_before_object,11,2,'s guider (,1
+P053,SENT018,F02,SC_JWST,INS_NIRCAM,Webb,NIRCam,exact,exact,0,4,50,56,Spacecraft,Instrument,subject_before_object,46,7,'s guider (FGS) and four science instruments (,1
+P054,SENT018,F02,SC_JWST,INS_NIRSPEC,Webb,NIRSpec,exact,exact,116,120,58,65,Spacecraft,Instrument,object_before_subject,51,10,", NIRISS, and MIRI) share the field of view of the",0
+P055,SENT018,F02,SC_JWST,INS_NIRISS,Webb,NIRISS,exact,exact,116,120,67,73,Spacecraft,Instrument,object_before_subject,43,9,", and MIRI) share the field of view of the",0
+P056,SENT018,F02,SC_JWST,INS_MIRI,Webb,MIRI,exact,exact,116,120,79,83,Spacecraft,Instrument,object_before_subject,33,7,) share the field of view of the,0
+P057,SENT018,F02,INS_NIRCAM,INS_NIRSPEC,NIRCam,NIRSpec,exact,exact,50,56,58,65,Instrument,Instrument,subject_before_object,2,0,",",1
+P058,SENT019,F02,INS_NIRISS,OBS_EXOPLANET_COMP,NIRISS,composition of exoplanets' atmospheres,exact,exact,0,6,43,81,Instrument,Observable,subject_before_object,37,5,enables scientists to determine the,1
+P059,SENT019,F02,OBS_EXOPLANET_COMP,INS_NIRISS,composition of exoplanets' atmospheres,NIRISS,exact,exact,43,81,0,6,Observable,Instrument,object_before_subject,37,5,enables scientists to determine the,0
+P060,SENT020,F02,INS_NIRCAM,OBS_WAVELENGTH_RANGE,NIRCam,wavelength,exact,exact,0,6,47,57,Instrument,Observable,subject_before_object,41,7,is designed to capture light ranging in,1
+P061,SENT020,F02,OBS_WAVELENGTH_RANGE,INS_NIRCAM,wavelength,NIRCam,exact,exact,47,57,0,6,Observable,Instrument,object_before_subject,41,7,is designed to capture light ranging in,0
+P062,SENT021,F03,INS_ACS,OBS_VISIBLE,ACS,visible-light,exact,exact,6,9,32,45,Instrument,Observable,subject_before_object,23,4,is primarily used for,1
+P063,SENT021,F03,INS_WFC3,OBS_IR,WFC3,infrared,exact,exact,55,59,79,87,Instrument,Observable,subject_before_object,20,3,probes deeper into,1
+P064,SENT021,F03,INS_WFC3,OBS_UV,WFC3,ultraviolet wavelengths,exact,exact,55,59,92,115,Instrument,Observable,subject_before_object,33,5,probes deeper into infrared and,1
+P065,SENT021,F03,INS_ACS,INS_WFC3,ACS,WFC3,exact,exact,6,9,55,59,Instrument,Instrument,subject_before_object,46,7,"is primarily used for visible-light imaging,",1
+P066,SENT022,F03,SC_HUBBLE,INS_STIS,Hubble,STIS,exact,exact,0,6,47,51,Spacecraft,Instrument,subject_before_object,41,5,’s Space Telescope Imaging Spectrograph (,1
+P067,SENT022,F03,INS_STIS,OBS_SPECTRA,STIS,spectrum,exact,exact,47,51,64,72,Instrument,Observable,subject_before_object,13,2,) captured a,1
+P068,SENT022,F03,OBS_SPECTRA,INS_STIS,spectrum,STIS,exact,exact,64,72,47,51,Observable,Instrument,object_before_subject,13,2,) captured a,0
+P069,SENT023,F04,SC_PERSEVERANCE,INS_MASTCAMZ,Perseverance rover,Mastcam-Z,exact,exact,105,123,4,13,Spacecraft,Instrument,object_before_subject,92,18,is the name of the mast-mounted camera system that is equipped with a zoom function on the,0
+P070,SENT023,F04,INS_MASTCAMZ,SC_PERSEVERANCE,Mastcam-Z,Perseverance rover,exact,exact,4,13,105,123,Instrument,Spacecraft,subject_before_object,92,18,is the name of the mast-mounted camera system that is equipped with a zoom function on the,1
+P071,SENT024,F04,SC_PERSEVERANCE,INS_SUPERCAM,Perseverance rover,SuperCam,exact,exact,20,38,4,12,Spacecraft,Instrument,object_before_subject,8,2,on the,0
+P072,SENT024,F04,INS_SUPERCAM,SC_PERSEVERANCE,SuperCam,Perseverance rover,exact,exact,4,12,20,38,Instrument,Spacecraft,subject_before_object,8,2,on the,1
+P073,SENT025,F04,INS_PIXL,OBS_CHEMICAL_ELEMENTS,PIXL,chemical elements,exact,exact,0,4,60,77,Instrument,Observable,subject_before_object,56,10,has a tool called an X-ray spectrometer. It identifies,1
+P074,SENT025,F04,OBS_CHEMICAL_ELEMENTS,INS_PIXL,chemical elements,PIXL,exact,exact,60,77,0,4,Observable,Instrument,object_before_subject,56,10,has a tool called an X-ray spectrometer. It identifies,0
+P075,SENT026,F04,INS_MEDA,OBS_WIND_SPEED,MEDA,wind speed,exact,exact,53,57,99,109,Instrument,Observable,subject_before_object,42,5,. It makes weather measurements including,1
+P076,SENT026,F04,INS_MEDA,OBS_WIND_DIRECTION,MEDA,direction,exact,exact,53,57,114,123,Instrument,Observable,subject_before_object,57,8,. It makes weather measurements including wind speed and,1
+P077,SENT026,F04,INS_MEDA,OBS_MARS_TEMP,MEDA,temperature,exact,exact,53,57,125,136,Instrument,Observable,subject_before_object,68,9,". It makes weather measurements including wind speed and direction,",1
+P078,SENT026,F04,INS_MEDA,OBS_HUMIDITY,MEDA,humidity,exact,exact,53,57,141,149,Instrument,Observable,subject_before_object,84,11,". It makes weather measurements including wind speed and direction, temperature and",1
+P079,SENT026,F04,OBS_WIND_SPEED,INS_MEDA,wind speed,MEDA,exact,exact,99,109,53,57,Observable,Instrument,object_before_subject,42,5,. It makes weather measurements including,0
+P080,SENT027,F04,INS_RIMFAX,SC_PERSEVERANCE,RIMFAX,rover,exact,exact,0,6,54,59,Instrument,Spacecraft,subject_before_object,48,9,uses radar waves to probe the ground under the,1
+P081,SENT027,F04,SC_PERSEVERANCE,INS_RIMFAX,rover,RIMFAX,exact,exact,54,59,0,6,Spacecraft,Instrument,object_before_subject,48,9,uses radar waves to probe the ground under the,0
+P082,SENT028,F04,SC_PERSEVERANCE,INS_SHERLOC,rover,SHERLOC,exact,exact,15,20,36,43,Spacecraft,Instrument,subject_before_object,16,3,"'s robotic arm,",1
+P083,SENT028,F04,INS_SHERLOC,SC_PERSEVERANCE,SHERLOC,rover,exact,exact,36,43,15,20,Instrument,Spacecraft,object_before_subject,16,3,"'s robotic arm,",0
+P084,SENT029,F05,INS_VELC,OBS_CORONA,VELC,Corona,exact,exact,34,38,40,46,Instrument,Observable,subject_before_object,2,0,),1
+P085,SENT029,F05,OBS_CORONA,INS_VELC,Corona,VELC,exact,exact,40,46,34,38,Observable,Instrument,object_before_subject,2,0,),0
+P086,SENT030,F05,INS_SUIT,OBS_PHOTOSPHERE,SUIT,Photosphere,exact,exact,37,41,43,54,Instrument,Observable,subject_before_object,2,0,),1
+P087,SENT030,F05,INS_SUIT,OBS_CHROMOSPHERE,SUIT,Chromosphere,exact,exact,37,41,59,71,Instrument,Observable,subject_before_object,18,2,) Photosphere and,1
+P088,SENT030,F05,OBS_PHOTOSPHERE,INS_SUIT,Photosphere,SUIT,exact,exact,43,54,37,41,Observable,Instrument,object_before_subject,2,0,),0
+P089,SENT031,F05,INS_SOLEXS,OBS_SOFT_XRAY,SoLEXS,Soft X-ray,exact,exact,37,43,45,55,Instrument,Observable,subject_before_object,2,0,),1
+P090,SENT031,F05,OBS_SOFT_XRAY,INS_SOLEXS,Soft X-ray,SoLEXS,exact,exact,45,55,37,43,Observable,Instrument,object_before_subject,2,0,),0
+P091,SENT032,F05,INS_HEL1OS,OBS_HARD_XRAY,HEL1OS,Hard X-ray,exact,exact,43,49,51,61,Instrument,Observable,subject_before_object,2,0,),1
+P092,SENT032,F05,OBS_HARD_XRAY,INS_HEL1OS,Hard X-ray,HEL1OS,exact,exact,51,61,43,49,Observable,Instrument,object_before_subject,2,0,),0
+P093,SENT033,F05,INS_ASPEX,OBS_PROTONS,ASPEX,Protons,exact,exact,38,43,74,81,Instrument,Observable,subject_before_object,31,4,) Solar wind/Particle Analyzer,1
+P094,SENT033,F05,INS_ASPEX,OBS_HEAVY_IONS,ASPEX,Heavier Ions,exact,exact,38,43,84,96,Instrument,Observable,subject_before_object,41,5,) Solar wind/Particle Analyzer Protons &,1
+P095,SENT033,F05,OBS_PROTONS,INS_ASPEX,Protons,ASPEX,exact,exact,74,81,38,43,Observable,Instrument,object_before_subject,31,4,) Solar wind/Particle Analyzer,0
+P096,SENT034,F05,INS_PAPA,OBS_ELECTRONS,PAPA,Electrons,exact,exact,36,40,71,80,Instrument,Observable,subject_before_object,31,4,) Solar wind/Particle Analyzer,1
+P097,SENT034,F05,INS_PAPA,OBS_HEAVY_IONS,PAPA,Heavier Ions,exact,exact,36,40,83,95,Instrument,Observable,subject_before_object,43,5,) Solar wind/Particle Analyzer Electrons &,1
+P098,SENT034,F05,OBS_ELECTRONS,INS_PAPA,Electrons,PAPA,exact,exact,71,80,36,40,Observable,Instrument,object_before_subject,31,4,) Solar wind/Particle Analyzer,0
+P099,SENT035,F05,INS_ADITYA_MAG,OBS_MAGNETIC_FIELD,Magnetometers,magnetic field,exact,exact,43,56,65,79,Instrument,Observable,subject_before_object,9,2,In-situ,1
+P100,SENT035,F05,OBS_MAGNETIC_FIELD,INS_ADITYA_MAG,magnetic field,Magnetometers,exact,exact,65,79,43,56,Observable,Instrument,object_before_subject,9,2,In-situ,0
+P101,SENT036,F01,SC_VIKRAM,INS_ILSA,Lander,ILSA,exact,exact,0,6,162,166,Spacecraft,Instrument,subject_before_object,156,19,payloads: Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature; Instrument for Lunar Seismic Activity (,1
+P102,SENT036,F01,INS_ILSA,OBS_SEISMICITY,ILSA,seismicity,exact,exact,162,166,186,196,Instrument,Observable,subject_before_object,20,3,) for measuring the,1
+P103,SENT036,F01,INS_CHASTE,INS_ILSA,ChaSTE,ILSA,exact,exact,62,68,162,166,Instrument,Instrument,subject_before_object,94,12,) to measure the thermal conductivity and temperature; Instrument for Lunar Seismic Activity (,1
+P104,SENT036,F01,INS_CHASTE,OBS_SEISMICITY,ChaSTE,seismicity,exact,exact,62,68,186,196,Instrument,Observable,subject_before_object,118,16,) to measure the thermal conductivity and temperature; Instrument for Lunar Seismic Activity (ILSA) for measuring the,1
+P105,SENT037,F01,SC_PRAGYAN,INS_APXS,Rover,APXS,exact,exact,0,5,51,55,Spacecraft,Instrument,subject_before_object,46,6,payloads: Alpha Particle X-ray Spectrometer (,1
+P106,SENT037,F01,SC_PRAGYAN,INS_LIBS,Rover,LIBS,exact,exact,0,5,99,103,Spacecraft,Instrument,subject_before_object,94,12,payloads: Alpha Particle X-ray Spectrometer (APXS) and Laser Induced Breakdown Spectroscope (,1
+P107,SENT037,F01,INS_APXS,OBS_ELEMENTAL_COMP,APXS,elemental composition,exact,exact,51,55,122,143,Instrument,Observable,subject_before_object,67,9,) and Laser Induced Breakdown Spectroscope (LIBS) for deriving the,1
+P108,SENT037,F01,SC_PRAGYAN,OBS_ELEMENTAL_COMP,Rover,elemental composition,exact,exact,0,5,122,143,Spacecraft,Observable,subject_before_object,117,16,payloads: Alpha Particle X-ray Spectrometer (APXS) and Laser Induced Breakdown Spectroscope (LIBS) for deriving the,1
+P109,SENT038,F04,OBS_WIND_SPEED,OBS_HUMIDITY,wind speed,humidity,exact,exact,40,50,82,90,Observable,Observable,subject_before_object,32,4,"and direction, temperature and",1
+P110,SENT038,F04,OBS_HUMIDITY,OBS_MARS_TEMP,humidity,temperature,exact,exact,82,90,66,77,Observable,Observable,object_before_subject,5,1,and,0
+P111,SENT038,F04,OBS_MARS_TEMP,OBS_DUST_SIZE,temperature,size of dust particles,exact,exact,66,77,125,147,Observable,Observable,subject_before_object,48,8,"and humidity, and also measures the amount and",1
+P112,SENT038,F04,OBS_DUST_SIZE,OBS_WIND_SPEED,size of dust particles,wind speed,exact,exact,125,147,40,50,Observable,Observable,object_before_subject,75,11,"and direction, temperature and humidity, and also measures the amount and",0
+P113,SENT039,F04,SC_PERSEVERANCE,INS_SUPERCAM,Perseverance rover,SuperCam,exact,exact,20,38,4,12,Spacecraft,Instrument,object_before_subject,8,2,on the,0
+P114,SENT039,F04,INS_SUPERCAM,OBS_CHEMICAL_COMP,SuperCam,chemical and mineral makeup,exact,manual_context,4,12,195,222,Instrument,Observable,subject_before_object,183,31,"on the Perseverance rover examines rocks and soils with a camera, laser, and spectrometers to seek chemical materials that could be related to past life on Mars. It can identify the",1
+P115,SENT039,F04,INS_SUPERCAM,OBS_MINERAL_COMP,SuperCam,mineral makeup,exact,exact,4,12,208,222,Instrument,Observable,subject_before_object,196,33,"on the Perseverance rover examines rocks and soils with a camera, laser, and spectrometers to seek chemical materials that could be related to past life on Mars. It can identify the chemical and",1
+P116,SENT039,F04,SC_PERSEVERANCE,OBS_CHEMICAL_COMP,Perseverance rover,chemical and mineral makeup,exact,manual_context,20,38,195,222,Spacecraft,Observable,subject_before_object,157,27,"examines rocks and soils with a camera, laser, and spectrometers to seek chemical materials that could be related to past life on Mars. It can identify the",1
+P117,SENT040,F05,INS_SUIT,OBS_PHOTOSPHERE,SUIT,Photosphere,exact,exact,37,41,43,54,Instrument,Observable,subject_before_object,2,0,),1
+P118,SENT040,F05,INS_SUIT,OBS_CHROMOSPHERE,SUIT,Chromosphere,exact,exact,37,41,59,71,Instrument,Observable,subject_before_object,18,2,) Photosphere and,1
+P119,SENT040,F05,OBS_PHOTOSPHERE,INS_SUIT,Photosphere,SUIT,exact,exact,43,54,37,41,Observable,Instrument,object_before_subject,2,0,),0
+P120,SENT040,F05,OBS_CHROMOSPHERE,INS_SUIT,Chromosphere,SUIT,exact,exact,59,71,37,41,Observable,Instrument,object_before_subject,18,2,) Photosphere and,0
