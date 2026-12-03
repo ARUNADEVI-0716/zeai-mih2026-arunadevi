@@ -1,0 +1,9 @@
+query_id,method,carries_supported,measures_supported,review_reason,complete_chain,context_dependency
+DEV005,lexical,False,False,No relevant ChaSTE evidence retrieved.,False,Requires validated Lander/Vikram and Rover/Pragyan mappings
+DEV005,dense,True,True,SENT005 and SENT036 support payload and measurement.,True,Requires validated Lander/Vikram and Rover/Pragyan mappings
+DEV006,lexical,True,True,SENT036 and SENT002 support payload and seismicity.,True,Requires validated Lander/Vikram and Rover/Pragyan mappings
+DEV006,dense,True,True,SENT036 and SENT002 support payload and seismicity.,True,Requires validated Lander/Vikram and Rover/Pragyan mappings
+DEV007,lexical,False,False,No relevant APXS evidence retrieved.,False,Requires validated Lander/Vikram and Rover/Pragyan mappings
+DEV007,dense,True,False,SENT006 identifies APXS but not its measurement.,False,Requires validated Lander/Vikram and Rover/Pragyan mappings
+DEV008,lexical,False,False,No relevant LIBS evidence retrieved.,False,Requires validated Lander/Vikram and Rover/Pragyan mappings
+DEV008,dense,True,True,SENT006 and SENT037 support payload and measurement.,True,Requires validated Lander/Vikram and Rover/Pragyan mappings

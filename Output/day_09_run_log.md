@@ -76,3 +76,56 @@ Sealed judgments are kept outside the working repository.
 
 ### Status
 Task 2 implementation and validation completed.
+
+
+## Task 3 - Graph Leakage and Retrieval Evaluation
+
+### Implementation
+- Inspected held-out development pair P013.
+- Prepared seven model input features.
+- Excluded gold relation labels and identifiers from model inputs.
+- Verified train, development and sealed split isolation.
+- Generated lexical and dense top-three retrieval rankings.
+- Evaluated eight answerable development queries.
+- Reviewed retrieval near misses and two-hop evidence coverage.
+- Inspected the feature-generation source code.
+- Rebuilt features after removing gold relation labels.
+
+### Retrieval Results
+- Total development queries: 12
+- Total ranking rows: 72
+- Lexical Hit@1: 37.5%
+- Dense Hit@1: 75%
+- Lexical Hit@3: 62.5%
+- Dense Hit@3: 100%
+- Lexical MRR@3: 0.5000
+- Dense MRR@3: 0.8333
+- Lexical two-hop coverage: 25%
+- Dense two-hop coverage: 75%
+
+### Near-Miss Findings
+- DEV001 lexical vocabulary coverage: 18.18%.
+- ChaSTE was absent from the training vocabulary.
+- DEV007 dense retrieval recovered partial evidence
+  but failed to support the complete relationship chain.
+
+### Validation
+- Model-input isolation: 10/10 PASS
+- Index isolation: 6/6 PASS
+- Ranking validation: 7/7 PASS
+- Feature-to-pair alignment: 6/6 PASS
+- Gold-label removal experiment: PASS
+- All 120 rebuilt feature rows matched original values.
+- Output structure validation: 7/7 PASS
+
+### Limitations
+- Predicted graph audit remains pending.
+- Upstream annotation independence is not fully verified.
+- Two-hop coverage depends on validated mission-context mappings.
+- Hit@3 does not establish answer correctness.
+- Unsupported-query rejection has not been evaluated.
+- Sealed queries were not used for retrieval tuning.
+
+### Status
+Retrieval implementation and available leakage checks completed.
+Predicted graph verification remains pending.

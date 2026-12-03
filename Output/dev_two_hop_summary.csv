@@ -1,0 +1,3 @@
+method,evaluated_queries,complete_chains,complete_chain_rate
+dense,4,3,0.75
+lexical,4,1,0.25

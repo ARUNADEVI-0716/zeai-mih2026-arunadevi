@@ -1,0 +1,73 @@
+query_id,question,method,rank,evidence_id,score
+DEV001,What does the ChaSTE instrument measure?,lexical,1,SENT002,0.5390461514320843
+DEV001,What does the ChaSTE instrument measure?,lexical,2,SENT036,0.49779233434483094
+DEV001,What does the ChaSTE instrument measure?,lexical,3,SENT014,0.19688679064197712
+DEV001,What does the ChaSTE instrument measure?,dense,1,SENT014,0.32679101824760437
+DEV001,What does the ChaSTE instrument measure?,dense,2,SENT002,0.30127719044685364
+DEV001,What does the ChaSTE instrument measure?,dense,3,SENT036,0.2695087194442749
+DEV002,Which instrument measures seismicity around the landing site?,lexical,1,SENT002,0.3981706203309469
+DEV002,Which instrument measures seismicity around the landing site?,lexical,2,SENT036,0.3676981683952231
+DEV002,Which instrument measures seismicity around the landing site?,lexical,3,SENT014,0.14543195486437382
+DEV002,Which instrument measures seismicity around the landing site?,dense,1,SENT002,0.7358450293540955
+DEV002,Which instrument measures seismicity around the landing site?,dense,2,SENT036,0.5289955139160156
+DEV002,Which instrument measures seismicity around the landing site?,dense,3,SENT027,0.4197700023651123
+DEV003,What does the Langmuir Probe estimate?,lexical,1,SENT003,0.8277285368295241
+DEV003,What does the Langmuir Probe estimate?,lexical,2,SENT027,0.2883443714930912
+DEV003,What does the Langmuir Probe estimate?,lexical,3,SENT001,0.14784697251876414
+DEV003,What does the Langmuir Probe estimate?,dense,1,SENT003,0.6749546527862549
+DEV003,What does the Langmuir Probe estimate?,dense,2,SENT028,0.34460020065307617
+DEV003,What does the Langmuir Probe estimate?,dense,3,SENT036,0.33457711338996887
+DEV004,Which instruments derive the elemental composition near the landing site?,lexical,1,SENT004,0.32210507029475055
+DEV004,Which instruments derive the elemental composition near the landing site?,lexical,2,SENT037,0.31343256220879756
+DEV004,Which instruments derive the elemental composition near the landing site?,lexical,3,SENT019,0.1972358508517815
+DEV004,Which instruments derive the elemental composition near the landing site?,dense,1,SENT004,0.6077027320861816
+DEV004,Which instruments derive the elemental composition near the landing site?,dense,2,SENT037,0.5827797055244446
+DEV004,Which instruments derive the elemental composition near the landing site?,dense,3,SENT002,0.44822508096694946
+DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,lexical,1,SENT035,0.5603392885476882
+DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,lexical,2,SENT014,0.1623127743537182
+DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,lexical,3,SENT013,0.0895116485871721
+DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,dense,1,SENT005,0.5896604061126709
+DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,dense,2,SENT036,0.5619343519210815
+DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,dense,3,SENT001,0.5384513735771179
+DEV006,What activity is measured by the ILSA instrument carried by Vikram?,lexical,1,SENT035,0.5337343964078463
+DEV006,What activity is measured by the ILSA instrument carried by Vikram?,lexical,2,SENT002,0.27897566533462753
+DEV006,What activity is measured by the ILSA instrument carried by Vikram?,lexical,3,SENT036,0.2576253393209197
+DEV006,What activity is measured by the ILSA instrument carried by Vikram?,dense,1,SENT002,0.5160502195358276
+DEV006,What activity is measured by the ILSA instrument carried by Vikram?,dense,2,SENT036,0.4004935920238495
+DEV006,What activity is measured by the ILSA instrument carried by Vikram?,dense,3,SENT028,0.3265572786331177
+DEV007,What property does Pragyan investigate using its APXS instrument?,lexical,1,SENT002,0.440828537816282
+DEV007,What property does Pragyan investigate using its APXS instrument?,lexical,2,SENT036,0.38377514471402296
+DEV007,What property does Pragyan investigate using its APXS instrument?,lexical,3,SENT014,0.16101277377356157
+DEV007,What property does Pragyan investigate using its APXS instrument?,dense,1,SENT014,0.3532980680465698
+DEV007,What property does Pragyan investigate using its APXS instrument?,dense,2,SENT013,0.3431466817855835
+DEV007,What property does Pragyan investigate using its APXS instrument?,dense,3,SENT006,0.33434969186782837
+DEV008,What does the LIBS payload carried by Pragyan investigate?,lexical,1,SENT035,0.6091021152038604
+DEV008,What does the LIBS payload carried by Pragyan investigate?,lexical,2,SENT014,0.19688679064197712
+DEV008,What does the LIBS payload carried by Pragyan investigate?,lexical,3,SENT001,0.14784697251876414
+DEV008,What does the LIBS payload carried by Pragyan investigate?,dense,1,SENT006,0.35422107577323914
+DEV008,What does the LIBS payload carried by Pragyan investigate?,dense,2,SENT037,0.2955027222633362
+DEV008,What does the LIBS payload carried by Pragyan investigate?,dense,3,SENT028,0.27309197187423706
+DEV009,Does ChaSTE measure atmospheric pressure?,lexical,1,SENT001,0.0
+DEV009,Does ChaSTE measure atmospheric pressure?,lexical,2,SENT002,0.0
+DEV009,Does ChaSTE measure atmospheric pressure?,lexical,3,SENT003,0.0
+DEV009,Does ChaSTE measure atmospheric pressure?,dense,1,SENT038,0.3838713467121124
+DEV009,Does ChaSTE measure atmospheric pressure?,dense,2,SENT026,0.2915302813053131
+DEV009,Does ChaSTE measure atmospheric pressure?,dense,3,SENT019,0.27928659319877625
+DEV010,Does ILSA measure lunar magnetic field strength?,lexical,1,SENT035,0.536234849611544
+DEV010,Does ILSA measure lunar magnetic field strength?,lexical,2,SENT012,0.20375677336711312
+DEV010,Does ILSA measure lunar magnetic field strength?,lexical,3,SENT011,0.14284940351413664
+DEV010,Does ILSA measure lunar magnetic field strength?,dense,1,SENT002,0.5943640470504761
+DEV010,Does ILSA measure lunar magnetic field strength?,dense,2,SENT036,0.43385741114616394
+DEV010,Does ILSA measure lunar magnetic field strength?,dense,3,SENT034,0.344691663980484
+DEV011,Does Pragyan carry the ChaSTE instrument?,lexical,1,SENT002,0.5390461514320843
+DEV011,Does Pragyan carry the ChaSTE instrument?,lexical,2,SENT036,0.49779233434483094
+DEV011,Does Pragyan carry the ChaSTE instrument?,lexical,3,SENT014,0.19688679064197712
+DEV011,Does Pragyan carry the ChaSTE instrument?,dense,1,SENT023,0.16319046914577484
+DEV011,Does Pragyan carry the ChaSTE instrument?,dense,2,SENT015,0.16154342889785767
+DEV011,Does Pragyan carry the ChaSTE instrument?,dense,3,SENT001,0.14831534028053284
+DEV012,What is the exact numerical temperature measured by ChaSTE?,lexical,1,SENT001,0.4306333580951551
+DEV012,What is the exact numerical temperature measured by ChaSTE?,lexical,2,SENT005,0.4306333580951551
+DEV012,What is the exact numerical temperature measured by ChaSTE?,lexical,3,SENT035,0.3619985536632999
+DEV012,What is the exact numerical temperature measured by ChaSTE?,dense,1,SENT001,0.48267626762390137
+DEV012,What is the exact numerical temperature measured by ChaSTE?,dense,2,SENT005,0.389706015586853
+DEV012,What is the exact numerical temperature measured by ChaSTE?,dense,3,SENT036,0.3541885018348694

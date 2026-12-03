@@ -1,0 +1,3 @@
+method,evaluated_queries,top1_hits,top3_hits,hit_at_1,hit_at_3,mrr_at_3
+dense,8,6,8,0.75,1.0,0.8333333333333333
+lexical,8,3,5,0.375,0.625,0.5

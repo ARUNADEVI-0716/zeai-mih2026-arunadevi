@@ -1,0 +1,81 @@
+{
+  "audit_pair_id": "P013",
+  "subject_id": "SC_VIKRAM",
+  "object_id": "INS_CHASTE",
+  "sentence_id": "SENT005",
+  "split": "dev",
+  "model_feature_columns": [
+    "subject_type",
+    "object_type",
+    "entity_order",
+    "character_distance",
+    "lexical_distance",
+    "between_text",
+    "subject_before_object"
+  ],
+  "model_input_checks": {
+    "Gold label excluded from training inputs": true,
+    "Gold label excluded from development inputs": true,
+    "Held-out pair excluded from training": true,
+    "Held-out pair present in development": true,
+    "Train-dev isolation": true,
+    "Train-sealed isolation": true,
+    "Dev-sealed isolation": true,
+    "Training pair count": true,
+    "Development pair count": true,
+    "Identical model feature schema": true
+  },
+  "index_isolation_checks": {
+    "Evidence excluded from training corpus": true,
+    "Evidence belongs to development": true,
+    "Lexical evidence available": true,
+    "Dense evidence available": true,
+    "Evidence manifest alignment": true,
+    "Gold label absent from searchable corpus": true
+  },
+  "retrieval_ranking_checks": {
+    "Expected ranking rows": true,
+    "Three results per query and method": true,
+    "Unique evidence per ranking": true,
+    "Valid evidence IDs": true,
+    "Finite similarity scores": true,
+    "Valid rank values": true,
+    "Descending similarity scores": true
+  },
+  "predicted_graph_audit": {
+    "status": "PENDING",
+    "reason": "No predicted graph artifact identified.",
+    "required_followup": "Verify held-out gold edges are not copied into the predicted graph."
+  },
+  "feature_generation_provenance": {
+    "status": "PASS_DIRECT_LABEL_INDEPENDENCE",
+    "script": "src/build_features.py",
+    "source_code_reviewed": true,
+    "gold_relation_access_found": false,
+    "alignment_checks": {
+      "Unique feature pair IDs": true,
+      "Unique candidate pair IDs": true,
+      "Complete pair coverage": true,
+      "Entity and sentence alignment": true,
+      "Gold relation column excluded": true,
+      "All candidate pairs represented": true
+    },
+    "label_removal_experiment": {
+      "status": "PASS",
+      "original_rows": 120,
+      "rebuilt_rows": 120,
+      "feature_values_identical": true
+    },
+    "limitations": [
+      "Upstream annotation independence not fully verified.",
+      "Manually supplied entity and contextual mappings remain inputs."
+    ]
+  },
+  "retrieval_scope": {
+    "indexed_sentences": 40,
+    "development_queries": 12,
+    "answerable_queries_evaluated": 8,
+    "unsupported_queries": 4,
+    "sealed_queries_used": false
+  }
+}
