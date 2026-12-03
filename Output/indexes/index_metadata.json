@@ -1,0 +1,53 @@
+{
+  "data_version": "Day8-0eda8ac",
+  "input_sha256": "4148139e2695924badfbe77a65bfe22bd16ab5821bae07947d5143da95ada737",
+  "python_version": "3.11.9",
+  "device": "cpu",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.25.1",
+    "joblib": "1.6.0"
+  },
+  "lexical": {
+    "method": "TF-IDF",
+    "fit_split": "train",
+    "fit_sentences": 24,
+    "indexed_sentences": 40,
+    "vocabulary_size": 513,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "lowercase": true,
+    "sublinear_tf": true,
+    "normalization": "l2"
+  },
+  "dense": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "indexed_sentences": 40,
+    "embedding_dimension": 384,
+    "normalized": true,
+    "fine_tuned": false,
+    "batch_size": 16
+  },
+  "split_counts": {
+    "train": 24,
+    "dev": 8,
+    "sealed": 8
+  },
+  "gold_labels_indexed": false,
+  "rebuild_validation": {
+    "Vocabulary reproducibility": true,
+    "IDF reproducibility": true,
+    "Lexical matrix reproducibility": true,
+    "Dense matrix reproducibility": true,
+    "Corpus reproducibility": true,
+    "Lexical manifest reproducibility": true,
+    "Dense manifest reproducibility": true
+  }
+}

@@ -1,0 +1,41 @@
+evidence_id,card_id,family_id,source_url,text,split
+SENT001,C001,F01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature,dev
+SENT002,C002,F01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Instrument for Lunar Seismic Activity (ILSA) for measuring the seismicity around the landing site,dev
+SENT003,C003,F01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Langmuir Probe (LP) to estimate the plasma density and its variations,dev
+SENT004,C004,F01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Alpha Particle X-ray Spectrometer (APXS) and Laser Induced Breakdown Spectroscope (LIBS) for deriving the elemental composition in the vicinity of landing site,dev
+SENT005,C005,F01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Lander payloads: Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature,dev
+SENT006,C006,F01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Rover payloads: Alpha Particle X-ray Spectrometer (APXS) and Laser Induced Breakdown Spectroscope (LIBS),dev
+SENT007,C007,F02,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,"As Webb’s primary camera, NIRCam looks at near-infrared wavelengths",train
+SENT008,C008,F02,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,NIRSpec detects near-infrared wavelengths and is capable of observing more than 100 objects simultaneously,train
+SENT009,C009,F02,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,"NIRISS gathers spectra (like NIRSpec), and capture images of the universe at near-infrared wavelengths (like NIRCam)",train
+SENT010,C010,F03,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,Hubble currently utilizes several spectrographs including the Cosmic Origins Spectrograph (COS) and the Space Telescope Imaging Spectrograph (STIS),train
+SENT011,C011,F03,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,"ACS was designed primarily for wide-field imagery in visible wavelengths, although it can also detect ultraviolet and near-infrared light",train
+SENT012,C012,F03,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,"WFC3 provides wide-field imagery in ultraviolet, visible and infrared light",train
+SENT013,C013,F03,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,COS and STIS are complementary instruments that provide scientists with detailed spectral data for a variety of celestial objects,train
+SENT014,C014,F03,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,"The FGS can also function as a scientific instrument by precisely measuring the relative positions of stars, detecting rapid changes in a star’s brightness",train
+SENT015,C015,F03,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,Hubble has three FGSs,train
+SENT016,C016,F02,https://science.nasa.gov/mission/webb/nircam/,NIRCam is Webb’s primary near-infrared imager,train
+SENT017,C017,F02,https://science.nasa.gov/mission/webb/mid-infrared-instrument-miri/,MIRI provides imaging and spectroscopy capabilities in the mid-infrared wavelength range of 5 to 28 microns,train
+SENT018,C018,F02,https://science.nasa.gov/mission/webb/nircam/,"Webb's guider (FGS) and four science instruments (NIRCam, NIRSpec, NIRISS, and MIRI) share the field of view of the Webb telescope optics",train
+SENT019,C019,F02,https://science.nasa.gov/mission/webb/fine-guidance-sensor-near-infrared-imager-and-slitless-spectrograph-fgs-niriss/,NIRISS enables scientists to determine the composition of exoplanets' atmospheres,train
+SENT020,C020,F02,https://science.nasa.gov/mission/webb/nircam/,NIRCam is designed to capture light ranging in wavelength from 0.6 microns (visible red) to 5 microns (mid-infrared),train
+SENT021,C021,F03,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,"While ACS is primarily used for visible-light imaging, WFC3 probes deeper into infrared and ultraviolet wavelengths",train
+SENT022,C022,F03,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,Hubble’s Space Telescope Imaging Spectrograph (STIS) captured a spectrum,train
+SENT023,C023,F04,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,The Mastcam-Z is the name of the mast-mounted camera system that is equipped with a zoom function on the Perseverance rover,train
+SENT024,C024,F04,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,"The SuperCam on the Perseverance rover examines rocks and soils with a camera, laser, and spectrometers to seek chemical materials that could be related to past life on Mars",train
+SENT025,C025,F04,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,PIXL has a tool called an X-ray spectrometer. It identifies chemical elements at a tiny scale,train
+SENT026,C026,F04,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,"The Mars Environmental Dynamics Analyzer is known as MEDA. It makes weather measurements including wind speed and direction, temperature and humidity",train
+SENT027,C027,F04,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,RIMFAX uses radar waves to probe the ground under the rover,train
+SENT028,C028,F04,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,"Mounted on the rover's robotic arm, SHERLOC uses cameras, spectrometers, and a laser to search for organics and minerals",train
+SENT029,C029,F05,https://www.isro.gov.in/Aditya_L1.html,Visible Emission Line Coronagraph(VELC) Corona/Imaging & Spectroscopy,sealed
+SENT030,C030,F05,https://www.isro.gov.in/Aditya_L1.html,Solar Ultraviolet Imaging Telescope (SUIT) Photosphere and Chromosphere Imaging,sealed
+SENT031,C031,F05,https://www.isro.gov.in/Aditya_L1.html,Solar Low Energy X-ray Spectrometer (SoLEXS) Soft X-ray spectrometer,sealed
+SENT032,C032,F05,https://www.isro.gov.in/Aditya_L1.html,High Energy L1 Orbiting X-ray Spectrometer(HEL1OS) Hard X-ray spectrometer,sealed
+SENT033,C033,F05,https://www.isro.gov.in/Aditya_L1.html,Aditya Solar wind Particle Experiment(ASPEX) Solar wind/Particle Analyzer Protons & Heavier Ions with directions,sealed
+SENT034,C034,F05,https://www.isro.gov.in/Aditya_L1.html,Plasma Analyser Package For Aditya (PAPA) Solar wind/Particle Analyzer Electrons & Heavier Ions with directions,sealed
+SENT035,C035,F05,https://www.isro.gov.in/Aditya_L1.html,"Advanced Tri-axial High Resolution Digital Magnetometers In-situ magnetic field (Bx, By and Bz)",sealed
+SENT036,C036,F01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Lander payloads: Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature; Instrument for Lunar Seismic Activity (ILSA) for measuring the seismicity around the landing site,dev
+SENT037,C037,F01,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,Rover payloads: Alpha Particle X-ray Spectrometer (APXS) and Laser Induced Breakdown Spectroscope (LIBS) for deriving the elemental composition in the vicinity of landing site,dev
+SENT038,C038,F04,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,"It makes weather measurements including wind speed and direction, temperature and humidity, and also measures the amount and size of dust particles in the Martian atmosphere",train
+SENT039,C039,F04,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,"The SuperCam on the Perseverance rover examines rocks and soils with a camera, laser, and spectrometers to seek chemical materials that could be related to past life on Mars. It can identify the chemical and mineral makeup",train
+SENT040,C040,F05,https://www.isro.gov.in/Aditya_L1.html,Solar Ultraviolet Imaging Telescope (SUIT) Photosphere and Chromosphere Imaging- Narrow & Broadband,sealed

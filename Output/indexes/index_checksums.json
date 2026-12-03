@@ -1,0 +1,30 @@
+{
+  "dense_embeddings.npy": {
+    "sha256": "c3a65b74ca9dff2bb2560686f0b11e0360eb9193b84875abf62160f5c2caee70",
+    "size_bytes": 61568
+  },
+  "dense_source_manifest.csv": {
+    "sha256": "b9a516b3b96e8e8ac04dd274e39da2725446263c340f44b79d2d8ff8fd12eb32",
+    "size_bytes": 3655
+  },
+  "fact_sentences.csv": {
+    "sha256": "a9b3613d0d2ea96d3943dd45e32fe5c791e6fed90e5fe07f92e1d704906ff27e",
+    "size_bytes": 8114
+  },
+  "index_metadata.json": {
+    "sha256": "b08d992c991e67c5713ef89fa67af84a4cf0c70cabed3fa14faed273666adec5",
+    "size_bytes": 1353
+  },
+  "lexical_matrix.npz": {
+    "sha256": "6c1b2a57980fb16efbb67c65ead64137c49311900c8b063aba594c2cba31f4ee",
+    "size_bytes": 4484
+  },
+  "lexical_source_manifest.csv": {
+    "sha256": "b9a516b3b96e8e8ac04dd274e39da2725446263c340f44b79d2d8ff8fd12eb32",
+    "size_bytes": 3655
+  },
+  "lexical_vectorizer.joblib": {
+    "sha256": "5bf5d61d825ab07fa71800f59837f6abc2fc6ce31c51f419a32c071595962294",
+    "size_bytes": 12819
+  }
+}
