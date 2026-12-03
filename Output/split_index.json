@@ -1,0 +1,239 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "day": 9,
+  "revision": "Day9-v1.0",
+  "data_version": "Day8-0eda8ac",
+  "dataset": {
+    "source_card_count": 40,
+    "candidate_pair_count": 120,
+    "source_count": 13,
+    "mission_family_count": 5
+  },
+  "split_strategy": {
+    "method": "mission_family_grouped_holdout",
+    "group_column": "family_id",
+    "family_overlap": false,
+    "partitions": {
+      "train": {
+        "candidate_pair_count": 73,
+        "sentence_count": 24,
+        "family_count": 3,
+        "family_ids": [
+          "F02",
+          "F03",
+          "F04"
+        ],
+        "class_counts": {
+          "carries": 15,
+          "measures": 28,
+          "unrelated": 30
+        },
+        "absent_classes": []
+      },
+      "dev": {
+        "candidate_pair_count": 26,
+        "sentence_count": 8,
+        "family_count": 1,
+        "family_ids": [
+          "F01"
+        ],
+        "class_counts": {
+          "carries": 6,
+          "measures": 9,
+          "unrelated": 11
+        },
+        "absent_classes": []
+      },
+      "sealed": {
+        "candidate_pair_count": 21,
+        "sentence_count": 8,
+        "family_count": 1,
+        "family_ids": [
+          "F05"
+        ],
+        "class_counts": {
+          "carries": 0,
+          "measures": 12,
+          "unrelated": 9
+        },
+        "absent_classes": [
+          "carries"
+        ]
+      }
+    }
+  },
+  "search_indexes": {
+    "eligible_evidence_count": 40,
+    "gold_relation_labels_indexed": false,
+    "sealed_questions_indexed": false,
+    "lexical": {
+      "method": "TF-IDF",
+      "fit_scope": "training_sentences_only",
+      "matrix_shape": [
+        40,
+        513
+      ],
+      "manifest": "Output/indexes/lexical_source_manifest.csv"
+    },
+    "dense": {
+      "method": "SentenceTransformer",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "matrix_shape": [
+        40,
+        384
+      ],
+      "manifest": "Output/indexes/dense_source_manifest.csv"
+    },
+    "rebuild_script": "src/build_search_indexes.py",
+    "checksum_manifest": "Output/indexes/index_checksums.json",
+    "integrity_validation": "PASS",
+    "previous_rebuild_validation": "PASS"
+  },
+  "development_evaluation": {
+    "query_count": 12,
+    "answerable_count": 8,
+    "unsupported_count": 4,
+    "ranking_rows": 72,
+    "lexical": {
+      "hit_at_1": 0.375,
+      "hit_at_3": 0.625,
+      "mrr_at_3": 0.5,
+      "conditional_two_hop_coverage": 0.25
+    },
+    "dense": {
+      "hit_at_1": 0.75,
+      "hit_at_3": 1.0,
+      "mrr_at_3": 0.8333333333,
+      "conditional_two_hop_coverage": 0.75
+    }
+  },
+  "sealed_evaluation": {
+    "revision": "Day9-v1.0",
+    "query_file": "Sealed/test_queries.csv",
+    "query_count": 12,
+    "supported_count": 8,
+    "unsupported_count": 4,
+    "sha256": "031efee06b137b1366351cbe59748f0734e37695eaa6c004d53eff423a4033d0",
+    "model_partition": {
+      "file": "Sealed/model_sealed.csv",
+      "pair_count": 21,
+      "sha256": "57b80af0df32d057433b48390a0c6927ba336546b9984283daddadff12a8113d",
+      "partition_alignment": "PASS"
+    },
+    "family_id": "F05",
+    "integrity_validation": "PASS",
+    "structural_validation": "PASS",
+    "structural_checks_passed": 9,
+    "semantic_review": "PENDING_CONFIRMATION",
+    "tracked_sealed_files": 0,
+    "gitignore_protection": true,
+    "included_in_training": false,
+    "included_in_search_text": false,
+    "used_for_retrieval_tuning": false,
+    "limitations": [
+      "No carries examples in sealed model partition.",
+      "Complete two-hop evaluation is unavailable.",
+      "Original candidate-pair dataset contains held-out annotations."
+    ]
+  },
+  "leakage_audit": {
+    "held_out_pair": "P013",
+    "model_input_isolation": "PASS",
+    "index_isolation": "PASS",
+    "direct_gold_label_independence": "PASS",
+    "predicted_graph_audit": "PENDING",
+    "report": "Output/graph_leakage_audit.json"
+  },
+  "frozen_artifacts": {
+    "Output/cards.jsonl": {
+      "sha256": "4148139e2695924badfbe77a65bfe22bd16ab5821bae07947d5143da95ada737",
+      "size_bytes": 36093
+    },
+    "Output/candidate_pairs.csv": {
+      "sha256": "b8f1e78b219a85c3d0137ef986aa3f7d7b25fc02fdb2faf54e713d584288d4b7",
+      "size_bytes": 6177
+    },
+    "Output/source_manifest.csv": {
+      "sha256": "0752c61c58b326d72435e06a38e405ca4273ce8057843cdd9ab81e15c8526944",
+      "size_bytes": 2777
+    },
+    "Output/pair_features.csv": {
+      "sha256": "9d135839b3aa3ce299f104d6f4e796583f572d17d161207a2579ccf04dc3116f",
+      "size_bytes": 22178
+    },
+    "Output/evidence_map.csv": {
+      "sha256": "81c2d0d3c7e9929f258b2c3ebbf610a630d5613d0408ab542152dd8e49d1f0c3",
+      "size_bytes": 17295
+    },
+    "Output/split_ids.csv": {
+      "sha256": "1e6236f9d62af389694f5e62edd083d8017e8acdc29615e8eccd917cace9db38",
+      "size_bytes": 3493
+    },
+    "Output/dev_queries.csv": {
+      "sha256": "370cf8bd713af89f4d67a3161d83816aeb8323e6151ec94e8d5a3f1463be61c5",
+      "size_bytes": 1753
+    },
+    "Output/model_train.csv": {
+      "sha256": "b78d8b385e5fc54a609cabe11a093a6a73fdb969f5b0950e4c8667f6a3f4eaa4",
+      "size_bytes": 4191
+    },
+    "Output/model_dev.csv": {
+      "sha256": "f2e5793662889f9cb267b669366abcb1e7bce44895606cb6786e52d3ff7bbf89",
+      "size_bytes": 1500
+    },
+    "Output/dev_rankings.csv": {
+      "sha256": "4938aa082c02e28f0a3e14cbcaf3c24d51eec123619cc24c01e99c1337252963",
+      "size_bytes": 7277
+    },
+    "Output/indexes/index_checksums.json": {
+      "sha256": "09b2b461985b99e0b9a68f8cab568731cc4b492e1ab50c5a3ae0179fa699150d",
+      "size_bytes": 1011
+    },
+    "src/build_search_indexes.py": {
+      "sha256": "54ca1c526c91558844181648befc24716f4ab7ba024a3d6baacd8c399f2683f2",
+      "size_bytes": 3355
+    },
+    "src/build_features.py": {
+      "sha256": "8c1349053f245913e8d8863614c2c9bf37d67134d7dad4a84c69af0f6be0fc7e",
+      "size_bytes": 7125
+    }
+  },
+  "limitations": [
+    "Sealed partition has no carries examples.",
+    "Two-hop judgments depend on mission-context mappings.",
+    "Predicted graph verification remains pending.",
+    "Upstream annotation independence is not fully verified.",
+    "Retrieval hits do not establish answer correctness.",
+    "Unsupported-query rejection has not been evaluated.",
+    "Dense model revision is not pinned.",
+    "Original candidate-pair file contains held-out labels."
+  ],
+  "next_milestone": {
+    "day": 10,
+    "title": "Baseline Relation Extraction",
+    "primary_output": "Output/baseline_edges.csv"
+  },
+  "reproducibility": {
+    "split_rebuild": {
+      "status": "PASS",
+      "records_reproduced": 120,
+      "mission_families": 5,
+      "identical_assignments": true
+    },
+    "class_distribution_verification": {
+      "status": "PASS",
+      "checks_passed": 9
+    },
+    "index_rebuild": {
+      "status": "PASS",
+      "checks_passed": 7,
+      "maximum_dense_embedding_difference": 0.0,
+      "scope": "current_environment"
+    },
+    "frozen_artifact_verification": {
+      "status": "PASS",
+      "artifacts_verified": 13
+    }
+  }
+}

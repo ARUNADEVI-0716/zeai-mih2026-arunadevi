@@ -1,0 +1,29 @@
+{
+  "revision": "Day9-v1.0",
+  "query_file": "Sealed/test_queries.csv",
+  "query_count": 12,
+  "supported_count": 8,
+  "unsupported_count": 4,
+  "sha256": "031efee06b137b1366351cbe59748f0734e37695eaa6c004d53eff423a4033d0",
+  "model_partition": {
+    "file": "Sealed/model_sealed.csv",
+    "pair_count": 21,
+    "sha256": "57b80af0df32d057433b48390a0c6927ba336546b9984283daddadff12a8113d",
+    "partition_alignment": "PASS"
+  },
+  "family_id": "F05",
+  "integrity_validation": "PASS",
+  "structural_validation": "PASS",
+  "structural_checks_passed": 9,
+  "semantic_review": "PENDING_CONFIRMATION",
+  "tracked_sealed_files": 0,
+  "gitignore_protection": true,
+  "included_in_training": false,
+  "included_in_search_text": false,
+  "used_for_retrieval_tuning": false,
+  "limitations": [
+    "No carries examples in sealed model partition.",
+    "Complete two-hop evaluation is unavailable.",
+    "Original candidate-pair dataset contains held-out annotations."
+  ]
+}

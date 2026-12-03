@@ -129,3 +129,63 @@ Task 2 implementation and validation completed.
 ### Status
 Retrieval implementation and available leakage checks completed.
 Predicted graph verification remains pending.
+
+
+## Task 4 - Sealed Judgments and Final Manifest
+
+### Implementation
+- Froze mission-grouped dataset partitions.
+- Verified the SHA-256 checksum of the sealed evaluation key.
+- Validated 12 sealed questions without exposing their contents.
+- Verified alignment of 21 sealed model records.
+- Added Git ignore rules to protect sealed evaluation files.
+- Verified checksums and sizes of all seven index files.
+- Recorded fingerprints for 13 frozen artifacts.
+- Created sealed_manifest.json.
+- Created the primary deliverable split_index.json.
+- Independently reconstructed dataset partitions.
+- Rebuilt and compared both search indexes.
+
+### Validation Results
+- Required input files: 16/16 PASS
+- Index manifest checks: 10/10 PASS
+- Frozen model partition checks: 8/8 PASS
+- Index checksum and size checks: 7/7 PASS
+- Sealed structural checks: 9/9 PASS
+- Sealed model partition alignment: PASS
+- Tracked sealed files: 0
+- Git ignore protection: PASS
+- Final manifest structure: 11/11 PASS
+- Frozen artifact fingerprints: 13/13 PASS
+- Reconstructed split records: 120/120 identical
+- Class distribution verification: 9/9 PASS
+- Final index reproducibility: 7/7 PASS
+- Maximum dense embedding difference: 0.0
+
+### Limitations
+- Sealed semantic review remains unconfirmed.
+- Sealed partition contains no carries examples.
+- Complete sealed two-hop evaluation is unavailable.
+- Predicted graph audit remains pending until baseline extraction.
+- Original candidate-pair data contains held-out annotations.
+- Dense model revision is not pinned.
+- Reproducibility verified in the current environment.
+
+### Status
+Task 4 implementation and automated validation completed.
+Private semantic review confirmation remains pending.
+
+## Day 9 Summary
+
+Primary deliverable: Output/split_index.json
+Revision: Day9-v1.0
+
+All four task implementations are complete.
+Available automated validation checks passed.
+Outstanding semantic and predicted-graph reviews are documented.
+
+## Next Milestone
+
+Day 10 - Baseline Relation Extraction
+Primary output: Output/baseline_edges.csv
+

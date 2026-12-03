@@ -6,3 +6,6 @@ venv/
 .env
 .pytest_cache/
 Verification/
+Sealed/
+test_queries.csv
+model_sealed.csv
