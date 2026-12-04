@@ -29,3 +29,4 @@ numpy_linear,complete_triple_matches,11.0,11,all,dev,P03_D10_linear_v1
 numpy_linear,triple_precision,0.7857142857142857,14,all,dev,P03_D10_linear_v1
 numpy_linear,triple_recall,1.0,11,all,dev,P03_D10_linear_v1
 numpy_linear,triple_f1,0.88,11,all,dev,P03_D10_linear_v1
+day9_retrieval,hit_at_3,1.0,12,3,dev,P03_D9_frozen_retrieval

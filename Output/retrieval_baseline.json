@@ -1,0 +1,19 @@
+{
+  "metric": "hit_at_3",
+  "value": 1.0,
+  "selected_method": "dense",
+  "selection_reason": "Higher observed Day 9 development hit@3",
+  "comparison": {
+    "lexical": 0.625,
+    "dense": 1.0
+  },
+  "source": "Day 9 development evaluation",
+  "source_fields": [
+    "lexical.hit_at_3",
+    "dense.hit_at_3"
+  ],
+  "query_count": 12,
+  "ranking_rows": 72,
+  "split": "dev",
+  "recomputed": false
+}

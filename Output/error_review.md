@@ -53,6 +53,20 @@ Analysis: The model emitted a positive relation for an unrelated candidate pair.
 
 Binary bag-of-words discards word order and the linear classifier cannot directly learn nonlinear interactions between entity types and contextual words. On Day 11, test a small neural classifier using the same features and frozen splits.
 
+
 ## Reload comparison
 
-To be completed in Task 4.
+Three fixed development IDs:
+['P001', 'P002', 'P003']
+
+Original and reloaded predictions matched.
+
+pair_id original_prediction reloaded_prediction  prediction_match  max_probability_difference
+   P001            measures            measures              True                         0.0
+   P002            measures            measures              True                         0.0
+   P003           unrelated           unrelated              True                         0.0
+
+All 26 development predictions were also
+reproduced without refitting.
+
+Result: PASS.

@@ -239,3 +239,25 @@ Artifacts:
 Sealed test: Not evaluated.
 
 Task 3 status: PASS.
+
+## Task 4 - Baseline Handoff
+Saved trained weights, fitted preprocessing,
+ordered features and model configuration.
+
+Three replay IDs:
+['P001', 'P002', 'P003']
+
+Three prediction reload checks: PASS.
+All 26 development predictions: PASS.
+
+Retrieval hit@3: 1.0
+Graph version: baseline_v1
+Predicted graph edges: 18
+
+Day 11 handoff:
+- day11_handoff.json
+- day11_handoff.md
+
+Sealed test: Not evaluated.
+
+Task 4 status: PASS.

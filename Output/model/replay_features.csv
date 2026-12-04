@@ -1,0 +1,4 @@
+pair_id,sentence_id,family_id,subject_id,object_id,subject_mention,object_mention,subject_match_method,object_match_method,subject_start,subject_end,object_start,object_end,subject_type,object_type,entity_order,character_distance,lexical_distance,between_text,subject_before_object,record_id,group_or_time,split,data_version
+P001,SENT001,F01,INS_CHASTE,OBS_THERMAL_CONDUCTIVITY,ChaSTE,thermal conductivity,exact,exact,45,51,68,88,Instrument,Observable,subject_before_object,17,3,) to measure the,1,P001,F01,dev,Day8-0eda8ac
+P002,SENT001,F01,INS_CHASTE,OBS_LUNAR_TEMP,ChaSTE,temperature,exact,exact,45,51,93,104,Instrument,Observable,subject_before_object,42,6,) to measure the thermal conductivity and,1,P002,F01,dev,Day8-0eda8ac
+P003,SENT001,F01,OBS_LUNAR_TEMP,INS_CHASTE,temperature,ChaSTE,exact,exact,93,104,45,51,Observable,Instrument,object_before_subject,42,6,) to measure the thermal conductivity and,0,P003,F01,dev,Day8-0eda8ac

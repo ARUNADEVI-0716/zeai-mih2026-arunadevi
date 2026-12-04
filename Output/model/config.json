@@ -1,0 +1,25 @@
+{
+  "model_name": "numpy_linear_classifier",
+  "model_version": "baseline_v1",
+  "run_id": "P03_D10_linear_v1",
+  "input_features": 61,
+  "output_classes": 3,
+  "settings": {
+    "n_classes": 3,
+    "learning_rate": 0.05,
+    "epochs": 1000,
+    "l2": 0.001,
+    "seed": 7
+  },
+  "training_families": [
+    "F02",
+    "F03",
+    "F04"
+  ],
+  "development_families": [
+    "F01"
+  ],
+  "training_count": 73,
+  "development_count": 26,
+  "sealed_test_evaluated": false
+}

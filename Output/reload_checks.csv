@@ -1,0 +1,4 @@
+pair_id,original_prediction,reloaded_prediction,prediction_match,max_probability_difference
+P001,measures,measures,True,0.0
+P002,measures,measures,True,0.0
+P003,unrelated,unrelated,True,0.0

@@ -1,0 +1,351 @@
+{
+  "project_id": "P03",
+  "from_day": 10,
+  "to_day": 11,
+  "next_topic": "Neural relation scoring",
+  "baseline_version": "baseline_v1",
+  "run_id": "P03_D10_linear_v1",
+  "training_count": 73,
+  "development_count": 26,
+  "sealed_count": 21,
+  "feature_count": 61,
+  "classes": [
+    "carries",
+    "measures",
+    "unrelated"
+  ],
+  "reference_class": "unrelated",
+  "model_files": [
+    "model/baseline_weights.npz",
+    "model/preprocessing.json",
+    "model/feature_order.json",
+    "model/config.json",
+    "model/load_baseline.py"
+  ],
+  "development_ids": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012",
+    "P013",
+    "P014",
+    "P015",
+    "P016",
+    "P017",
+    "P018",
+    "P101",
+    "P102",
+    "P103",
+    "P104",
+    "P105",
+    "P106",
+    "P107",
+    "P108"
+  ],
+  "replay_ids": [
+    "P001",
+    "P002",
+    "P003"
+  ],
+  "replay_check": "PASS",
+  "full_development_reload": "PASS",
+  "retrieval_hit_at_3": 1.0,
+  "baseline_edges": 18,
+  "metrics": [
+    {
+      "model": "majority_reference",
+      "metric": "accuracy",
+      "value": 0.4230769230769231,
+      "evaluated_count": 26,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "macro_f1",
+      "value": 0.1981981981981982,
+      "evaluated_count": 26,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "precision",
+      "value": 0.0,
+      "evaluated_count": 6,
+      "class_or_k": "carries",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "recall",
+      "value": 0.0,
+      "evaluated_count": 6,
+      "class_or_k": "carries",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "f1",
+      "value": 0.0,
+      "evaluated_count": 6,
+      "class_or_k": "carries",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "precision",
+      "value": 0.0,
+      "evaluated_count": 9,
+      "class_or_k": "measures",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "recall",
+      "value": 0.0,
+      "evaluated_count": 9,
+      "class_or_k": "measures",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "f1",
+      "value": 0.0,
+      "evaluated_count": 9,
+      "class_or_k": "measures",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "precision",
+      "value": 0.4230769230769231,
+      "evaluated_count": 11,
+      "class_or_k": "unrelated",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "recall",
+      "value": 1.0,
+      "evaluated_count": 11,
+      "class_or_k": "unrelated",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "f1",
+      "value": 0.5945945945945946,
+      "evaluated_count": 11,
+      "class_or_k": "unrelated",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "accuracy",
+      "value": 0.8846153846153846,
+      "evaluated_count": 26,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "macro_f1",
+      "value": 0.899749373433584,
+      "evaluated_count": 26,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "precision",
+      "value": 1.0,
+      "evaluated_count": 6,
+      "class_or_k": "carries",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "recall",
+      "value": 1.0,
+      "evaluated_count": 6,
+      "class_or_k": "carries",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "f1",
+      "value": 1.0,
+      "evaluated_count": 6,
+      "class_or_k": "carries",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "precision",
+      "value": 0.75,
+      "evaluated_count": 9,
+      "class_or_k": "measures",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "recall",
+      "value": 1.0,
+      "evaluated_count": 9,
+      "class_or_k": "measures",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "f1",
+      "value": 0.8571428571428571,
+      "evaluated_count": 9,
+      "class_or_k": "measures",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "precision",
+      "value": 1.0,
+      "evaluated_count": 11,
+      "class_or_k": "unrelated",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "recall",
+      "value": 0.7272727272727273,
+      "evaluated_count": 11,
+      "class_or_k": "unrelated",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "f1",
+      "value": 0.8421052631578947,
+      "evaluated_count": 11,
+      "class_or_k": "unrelated",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "complete_triple_matches",
+      "value": 0.0,
+      "evaluated_count": 11,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "triple_precision",
+      "value": 0.0,
+      "evaluated_count": 0,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "triple_recall",
+      "value": 0.0,
+      "evaluated_count": 11,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "majority_reference",
+      "metric": "triple_f1",
+      "value": 0.0,
+      "evaluated_count": 11,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "complete_triple_matches",
+      "value": 11.0,
+      "evaluated_count": 11,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "triple_precision",
+      "value": 0.7857142857142857,
+      "evaluated_count": 14,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "triple_recall",
+      "value": 1.0,
+      "evaluated_count": 11,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "numpy_linear",
+      "metric": "triple_f1",
+      "value": 0.88,
+      "evaluated_count": 11,
+      "class_or_k": "all",
+      "development_split": "dev",
+      "run_id": "P03_D10_linear_v1"
+    },
+    {
+      "model": "day9_retrieval",
+      "metric": "hit_at_3",
+      "value": 1.0,
+      "evaluated_count": 12,
+      "class_or_k": "3",
+      "development_split": "dev",
+      "run_id": "P03_D9_frozen_retrieval"
+    }
+  ],
+  "limitation": "Binary bag-of-words discards word order and the linear classifier cannot directly learn nonlinear interactions between entity types and contextual words. On Day 11, test a small neural classifier using the same features and frozen splits.",
+  "metric_definitions": {
+    "macro_f1": "Unweighted mean F1 across all three fixed relation classes.",
+    "complete_triple_matches": "Exact intersection of unique ordered subject-relation-object triples.",
+    "hit_at_3": "Day 9 frozen development retrieval metric."
+  },
+  "next_primary_output": "neural_edges.csv",
+  "sealed_test_evaluated": false
+}
