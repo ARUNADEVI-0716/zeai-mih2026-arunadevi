@@ -198,3 +198,44 @@ Day 1 environment and run Tasks 1 and 2 in order.
 Sealed test: Not evaluated.
 
 Task 2 status: PASS.
+
+## Task 3 - Triple Accuracy
+Evaluated both models on the same 26 development
+candidate pairs.
+
+Metrics:
+             model                  metric     value  evaluated_count class_or_k development_split            run_id
+majority_reference                accuracy  0.423077               26        all               dev P03_D10_linear_v1
+majority_reference                macro_f1  0.198198               26        all               dev P03_D10_linear_v1
+      numpy_linear                accuracy  0.884615               26        all               dev P03_D10_linear_v1
+      numpy_linear                macro_f1  0.899749               26        all               dev P03_D10_linear_v1
+majority_reference complete_triple_matches  0.000000               11        all               dev P03_D10_linear_v1
+majority_reference               triple_f1  0.000000               11        all               dev P03_D10_linear_v1
+      numpy_linear complete_triple_matches 11.000000               11        all               dev P03_D10_linear_v1
+      numpy_linear               triple_f1  0.880000               11        all               dev P03_D10_linear_v1
+
+Graph evaluation:
+             model  gold_triples  predicted_triples  complete_matches  false_positive  false_negative  triple_precision  triple_recall  triple_f1
+majority_reference            11                  0                 0               0              11          0.000000            0.0       0.00
+      numpy_linear            11                 14                11               3               0          0.785714            1.0       0.88
+
+Classification errors: 3
+Misdirected edges: 0
+Unrelated errors: 3
+
+Inspected source-linked development examples.
+
+Limitation:
+Binary bag-of-words discards word order and the linear classifier cannot directly learn nonlinear interactions between entity types and contextual words. On Day 11, test a small neural classifier using the same features and frozen splits.
+
+Artifacts:
+- metrics.csv
+- error_review.md
+- triple_results.csv
+- development_errors.csv
+- confusion_matrix.csv
+- confusion_matrix.png
+
+Sealed test: Not evaluated.
+
+Task 3 status: PASS.
