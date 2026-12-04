@@ -163,3 +163,38 @@ Result: PASS.
 - run_log.md
 
 Task 1 status: PASS.
+
+## Task 2 - Relation Scores
+Implemented a NumPy multiclass linear classifier
+using matrix multiplication, softmax, cross-entropy
+loss and gradient descent.
+
+Model settings: {'n_classes': 3, 'learning_rate': 0.05, 'epochs': 1000, 'l2': 0.001, 'seed': 7}
+
+Training input: (73, 61)
+Development input: (26, 61)
+
+Initial loss: 1.099260
+Final loss: 0.112882
+
+Development predictions: 26
+Predicted graph edges: 18
+
+Prediction files:
+- baseline_predictions.csv
+- reference_predictions.csv
+- linear_predictions.csv
+
+Primary graph artifact:
+- baseline_edges.csv
+
+Supporting code:
+- baseline_model.py
+
+Reproducible run:
+Open Practice/workbook.ipynb using the existing
+Day 1 environment and run Tasks 1 and 2 in order.
+
+Sealed test: Not evaluated.
+
+Task 2 status: PASS.

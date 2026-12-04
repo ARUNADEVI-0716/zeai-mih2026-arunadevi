@@ -1,0 +1,7 @@
+{
+  "n_classes": 3,
+  "learning_rate": 0.05,
+  "epochs": 1000,
+  "l2": 0.001,
+  "seed": 7
+}
