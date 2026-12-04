@@ -1,0 +1,225 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "day": 10,
+  "task": 1,
+  "target": "relation",
+  "classes": [
+    "carries",
+    "measures",
+    "unrelated"
+  ],
+  "class_to_id": {
+    "carries": 0,
+    "measures": 1,
+    "unrelated": 2
+  },
+  "training_pairs": 73,
+  "development_pairs": 26,
+  "sealed_pairs": 21,
+  "training_families": [
+    "F02",
+    "F03",
+    "F04"
+  ],
+  "development_families": [
+    "F01"
+  ],
+  "sealed_families": [
+    "F05"
+  ],
+  "training_class_counts": {
+    "carries": 15,
+    "measures": 28,
+    "unrelated": 30
+  },
+  "reference_rule": "training_majority_class",
+  "reference_class": "unrelated",
+  "categorical_features": [
+    "subject_type",
+    "object_type",
+    "entity_order"
+  ],
+  "categories": {
+    "subject_type": [
+      "Instrument",
+      "Observable",
+      "Spacecraft"
+    ],
+    "object_type": [
+      "Instrument",
+      "Observable",
+      "Spacecraft"
+    ],
+    "entity_order": [
+      "object_before_subject",
+      "subject_before_object"
+    ]
+  },
+  "numeric_features": [
+    "character_distance",
+    "lexical_distance"
+  ],
+  "numeric_mean": {
+    "character_distance": 50.0958904109589,
+    "lexical_distance": 7.7534246575342465
+  },
+  "numeric_std": {
+    "character_distance": 40.435358317805964,
+    "lexical_distance": 6.459103847926284
+  },
+  "binary_features": [
+    "subject_before_object"
+  ],
+  "text_feature": "between_text",
+  "text_encoding": "binary_bag_of_words",
+  "vocabulary": [
+    "the",
+    "and",
+    "a",
+    "in",
+    "it",
+    "of",
+    "to",
+    "field",
+    "is",
+    "on",
+    "can",
+    "imagery",
+    "s",
+    "wide",
+    "also",
+    "including",
+    "that",
+    "with",
+    "camera",
+    "designed",
+    "for",
+    "imaging",
+    "primarily",
+    "provides",
+    "at",
+    "capture",
+    "function",
+    "like",
+    "makes",
+    "measurements",
+    "spectrograph",
+    "visible",
+    "weather",
+    "chemical",
+    "direction",
+    "gathers",
+    "has",
+    "scientists",
+    "spectra",
+    "ultraviolet",
+    "was",
+    "as",
+    "be",
+    "by",
+    "could",
+    "examines",
+    "identify",
+    "images",
+    "instrument",
+    "instruments"
+  ],
+  "feature_order": [
+    "subject_type=Instrument",
+    "subject_type=Observable",
+    "subject_type=Spacecraft",
+    "object_type=Instrument",
+    "object_type=Observable",
+    "object_type=Spacecraft",
+    "entity_order=object_before_subject",
+    "entity_order=subject_before_object",
+    "character_distance",
+    "lexical_distance",
+    "subject_before_object",
+    "word=the",
+    "word=and",
+    "word=a",
+    "word=in",
+    "word=it",
+    "word=of",
+    "word=to",
+    "word=field",
+    "word=is",
+    "word=on",
+    "word=can",
+    "word=imagery",
+    "word=s",
+    "word=wide",
+    "word=also",
+    "word=including",
+    "word=that",
+    "word=with",
+    "word=camera",
+    "word=designed",
+    "word=for",
+    "word=imaging",
+    "word=primarily",
+    "word=provides",
+    "word=at",
+    "word=capture",
+    "word=function",
+    "word=like",
+    "word=makes",
+    "word=measurements",
+    "word=spectrograph",
+    "word=visible",
+    "word=weather",
+    "word=chemical",
+    "word=direction",
+    "word=gathers",
+    "word=has",
+    "word=scientists",
+    "word=spectra",
+    "word=ultraviolet",
+    "word=was",
+    "word=as",
+    "word=be",
+    "word=by",
+    "word=could",
+    "word=examines",
+    "word=identify",
+    "word=images",
+    "word=instrument",
+    "word=instruments"
+  ],
+  "feature_count": 61,
+  "evaluation_plan": {
+    "split": "dev",
+    "metrics": [
+      "macro_f1",
+      "complete_triple_matches"
+    ],
+    "comparison": [
+      "majority_reference",
+      "numpy_linear_classifier"
+    ],
+    "retrieval_metric": "hit_at_3"
+  },
+  "sealed_test_evaluated": false,
+  "tiny_example": {
+    "example_type": "synthetic",
+    "sentence": "Spacecraft carries Instrument",
+    "semantic_relation": "carries",
+    "expected_reference_class": "unrelated",
+    "observed_reference_class": "unrelated",
+    "encoded_shape": [
+      1,
+      61
+    ],
+    "status": "PASS"
+  },
+  "input_checksums": {
+    "pair_features.csv": "9d135839b3aa3ce299f104d6f4e796583f572d17d161207a2579ccf04dc3116f",
+    "feature_dictionary.csv": "9719d364f919ff5766d127c736fada6e86d579ffc6bc7a2349f6b9d11b8b6442",
+    "split_index.json": "ac27192204bd5a7d920dcfb0abfd20771fd86d8d1e3c0ba07be1a8b52beb4bb3",
+    "split_ids.csv": "1e6236f9d62af389694f5e62edd083d8017e8acdc29615e8eccd917cace9db38",
+    "model_train.csv": "b78d8b385e5fc54a609cabe11a093a6a73fdb969f5b0950e4c8667f6a3f4eaa4",
+    "model_dev.csv": "f2e5793662889f9cb267b669366abcb1e7bce44895606cb6786e52d3ff7bbf89"
+  }
+}

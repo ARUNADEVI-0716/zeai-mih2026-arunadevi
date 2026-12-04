@@ -1,174 +1,165 @@
-# Day 6 - Run Log
+# Day 10 Project Run Log
 
-## Project Details
 Project ID: P03
+
 Project: Space Mission Knowledge Graph
-Date: 30 November 2026
-Schema version: 1.0
-Python version: 3.11.9
 
-## Task 1 - Directed Relations
-- Defined the target user and prediction unit.
-- Defined entity types and three relation labels.
-- Prepared supported and unsupported example requests.
+Topic: Baseline Relation Extraction
 
-Status: Completed
+## Environment
 
-## Task 2 - Two-Hop Questions
-- Created a sample directed graph.
-- Implemented adjacency lookup and two-hop traversal.
-- Tested supported and unsupported questions.
-- Prepared a source inventory containing three source pages.
+- Python: 3.11.9
+- NumPy: 2.4.6
+- Pandas: 3.1.1
+- Environment: Existing Day 1 virtual environment
+- Execution: Practice/workbook.ipynb
 
-Status: Completed for the Day 6 sample scope.
+## Input files
 
-## Task 3 - Edge Direction
-- Tested original and reversed relationships.
-- Defined three acceptance cases.
-- Distinguished relation labels from answer outcomes.
-- Verified the acceptance cases CSV.
+- Day 8 pair_features.csv
+- Day 8 feature_dictionary.csv
+- Day 9 split_index.json
+- Day 9 split_ids.csv
+- Day 9 model_train.csv
+- Day 9 model_dev.csv
 
-Status: Completed
+Input revisions are tracked using SHA-256 checksums
+in experiment_spec.json.
 
-## Task 4 - Versioned Scope
-- Created graph schema version 1.0.
-- Added source inventory versioning.
-- Created the named project brief.
-- Saved reusable graph functions.
-
-Status: Implemented
-
-## Test Results
-- Endpoint reversal test: PASS
-- Acceptance cases CSV verification: PASS
-- Adjacency function: PASS
-- Two-hop traversal function: PASS
-- Edge direction function: PASS
-- Reusable module verification: PASS
-
-## Generated Files
-- Output/graph_schema.md
-- Output/source_inventory.csv
-- Output/acceptance_cases.csv
-- Output/P03_Space_Mission_Knowledge_Graph.md
-- Output/run_log.md
-- src/graph_utils.py
-
-## Limitations
-- Graph tests use illustrative data.
-- Sample evidence verified for S01 and S02.
-- Full dataset evidence verification is pending.
-- Relation classification model is not yet implemented.
-
-## Final Verification
-- Day 5 handoff inspection: PASS
-- Project architecture: Created
-- ISRO source S01: Verified
-- ISRO source S02: Verified
-- ISRO source S03: Pending review
-- Source-backed sample graph traversal: PASS
-
-## Pending Checks
-- Restart the notebook and execute all cells.
-- Mentor scope approval.
-
-## Uncertainty for Day 7
-Distinguishing mission names from spacecraft names
-during entity normalization.
-
-## Next Step
-Source-card ingestion and generation of cards.jsonl.
-
-## Additional Output
-- Output/architecture.md
-
-
----
-
-# Day 7 - Data Ingestion
-
-# Day 7 Project Run Log
-
-Project ID: P03
-Project Name: Space Mission Knowledge Graph
-
-## Task 1 - Inspect Raw Inputs
+## Task 1 - Pair Features
 
 ### Topic learned
-Fact-card schema, named fields and input validation.
 
-### Actual input and action
-Reviewed Day 6 graph schema, source inventory and
-acceptance cases.
+Entity-order encoding and surrounding-word features
+represent candidate relationships numerically.
 
-Selected five mission families and defined fact-card
-and candidate-pair schemas.
+### Target
 
-### Expected parse behaviour
-- EX01: Accepted because required fields are present.
-- EX02: Rejected because source_url is missing.
+Relation classes: carries, measures, unrelated.
 
-### Observed result
-- EX01: Accepted - Required fields present
-- EX02: Rejected - Missing source_url
+### Frozen split
 
-### Normalization decision
-Mission and spacecraft are separate entity types.
-Chandrayaan-3 is a mission, while Vikram Lander
-is a spacecraft.
+- Training: 73 pairs, F02/F03/F04
+- Development: 26 pairs, F01
+- Sealed test: 21 pairs, F05
 
-### Saved evidence
-- raw_examples.jsonl
+### Reference rule
+
+Predict the training majority class for every pair.
+
+Training class counts:
+
+- carries: 15
+- measures: 28
+- unrelated: 30
+
+Reference prediction: unrelated.
+
+### Feature preparation
+
+- One-hot categorical encoding
+- Standardized numerical distances
+- Binary entity-order indicator
+- Binary bag-of-words with 50 training words
+
+All fitted preprocessing uses training data only.
+
+### Ordered features
+
+1. `subject_type=Instrument`
+2. `subject_type=Observable`
+3. `subject_type=Spacecraft`
+4. `object_type=Instrument`
+5. `object_type=Observable`
+6. `object_type=Spacecraft`
+7. `entity_order=object_before_subject`
+8. `entity_order=subject_before_object`
+9. `character_distance`
+10. `lexical_distance`
+11. `subject_before_object`
+12. `word=the`
+13. `word=and`
+14. `word=a`
+15. `word=in`
+16. `word=it`
+17. `word=of`
+18. `word=to`
+19. `word=field`
+20. `word=is`
+21. `word=on`
+22. `word=can`
+23. `word=imagery`
+24. `word=s`
+25. `word=wide`
+26. `word=also`
+27. `word=including`
+28. `word=that`
+29. `word=with`
+30. `word=camera`
+31. `word=designed`
+32. `word=for`
+33. `word=imaging`
+34. `word=primarily`
+35. `word=provides`
+36. `word=at`
+37. `word=capture`
+38. `word=function`
+39. `word=like`
+40. `word=makes`
+41. `word=measurements`
+42. `word=spectrograph`
+43. `word=visible`
+44. `word=weather`
+45. `word=chemical`
+46. `word=direction`
+47. `word=gathers`
+48. `word=has`
+49. `word=scientists`
+50. `word=spectra`
+51. `word=ultraviolet`
+52. `word=was`
+53. `word=as`
+54. `word=be`
+55. `word=by`
+56. `word=could`
+57. `word=examines`
+58. `word=identify`
+59. `word=images`
+60. `word=instrument`
+61. `word=instruments`
+
+### Evaluation plan
+
+Compare the majority reference and NumPy linear
+classifier on the same 26 development IDs.
+
+Report macro-F1 and complete directed triple matches.
+Record retrieval hit@3 for the baseline handoff.
+
+The sealed test will not be evaluated.
+
+### Tiny example
+
+Synthetic sentence: Spacecraft carries Instrument.
+
+Semantic relation: carries.
+Expected majority reference: unrelated.
+Observed majority reference: unrelated.
+
+Result: PASS.
+
+### Observed results
+
+- Training matrix: 73 x 61
+- Development matrix: 26 x 61
+- Missing feature values: 0
+- Duplicate pair IDs: 0
+- Family leakage: None detected
+- Deterministic encoding: PASS
+
+### Saved artifacts
+
+- experiment_spec.json
 - run_log.md
 
-### Source verification
-Examples are based on the Day 6 ISRO inventory.
-Live source verification is pending.
-
-## Day 7 - Final Execution Summary
-
-### Task 1 - Fact-card Schema
-- Defined entity and relation schemas.
-- Selected five mission families.
-- Tested ordinary and malformed inputs.
-
-### Task 2 - Relation Annotations
-- Created 40 source-linked fact cards.
-- Annotated 120 candidate pairs.
-- Carries: 21
-- Measures: 49
-- Unrelated: 50
-- Gold labels stored separately from retrieval text.
-
-### Task 3 - Source Attribution
-- Traced five cards to original source evidence.
-- Checked structural direction of all 120 pairs.
-- Raw records: 41
-- Accepted records: 40
-- Rejected records: 1
-- Duplicate records: 0
-
-### Task 4 - Source Checksums
-- Retrieved 13 official source pages.
-- Verified all 13 SHA-256 checksums.
-- Checksum mismatches: 0
-- Created reusable parser and annotation guide.
-- Two independent parser runs produced identical files.
-
-### Reproduction Command
-python Setup/parse_cards.py --input Data/raw_annotations.jsonl --output Output
-
-### Issues Encountered
-- Initial Hubble source URL returned HTTP 404.
-- Replaced it with a working official NASA URL.
-- Recovery successful.
-
-### Limitations
-- Some source excerpts overlap.
-- Some excerpts are clauses or table entries.
-- Semantic annotation review is not yet fully completed.
-- Structural checks and reproducibility checks passed.
-
-### Status
-All automated implementation checks passed.
-
+Task 1 status: PASS.
