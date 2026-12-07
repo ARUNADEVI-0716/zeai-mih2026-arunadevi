@@ -1,0 +1,4 @@
+pair_id,actual_relation,saved_prediction,replayed_prediction,saved_confidence,replayed_confidence,prob_carries,prob_measures,prob_unrelated,prediction_match,seed,split_version,data_version,model_version,run_id
+P001,measures,measures,measures,0.9234699769330332,0.9234699769330332,0.0015343011616445676,0.9234699769330332,0.07499572190532239,True,7,Day9-v1.0,Day8-0eda8ac,neural_v1,P03_D11_neural_v1
+P002,measures,measures,measures,0.8610251222462192,0.8610251222462192,0.0015537290553943955,0.8610251222462192,0.1374211486983864,True,7,Day9-v1.0,Day8-0eda8ac,neural_v1,P03_D11_neural_v1
+P003,unrelated,unrelated,unrelated,0.9999900197461505,0.9999900197461505,7.402947300907121e-06,2.5773065485854043e-06,0.9999900197461505,True,7,Day9-v1.0,Day8-0eda8ac,neural_v1,P03_D11_neural_v1

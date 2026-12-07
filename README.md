@@ -50,6 +50,39 @@ with traceable evidence for each relationship.
 - Created split_index.json and sealed_manifest.json.
 - Independently reproduced dataset splits and search indexes.
 
+### Day 10 - Baseline Relation Extraction
+
+- Reused frozen mission-family training and development splits.
+- Prepared 73 training and 26 development candidate pairs.
+- Implemented training-fitted categorical and numerical encoding.
+- Created binary bag-of-words features using training vocabulary.
+- Generated 61 encoded features for relation classification.
+- Implemented a majority-class reference rule.
+- Trained a NumPy-based linear relation classifier.
+- Evaluated accuracy, macro F1 and relation-wise performance.
+- Generated 18 source-traceable baseline graph edge records.
+- Evaluated exact directed graph triples.
+- Saved model weights, preprocessing and feature order.
+- Verified three-ID replay and full development reproducibility.
+- Prepared Day 11 handoff artifacts.
+
+### Day 11 - Neural Relation Scoring
+
+- Replayed the saved Day 10 linear baseline.
+- Preserved the frozen dataset splits and preprocessing.
+- Trained a neural MLP with architecture 61 -> 16 -> 3.
+- Used the same 73 training and 26 development examples.
+- Compared linear and neural models using identical development IDs.
+- Generated relation-wise metrics and confusion matrices.
+- Analysed prediction disagreements and shared errors.
+- Saved neural model weights and training history.
+- Implemented a reusable NumPy-based neural model loader.
+- Reproduced all 26 development predictions without retraining.
+- Generated 17 source-traceable neural graph edge records.
+- Verified subject and object evidence spans.
+- Evaluated exact directed graph triples.
+- Prepared Day 12 handoff artifacts.
+
 ## Project Structure
 
 - src/ - Reusable implementation code
@@ -57,6 +90,8 @@ with traceable evidence for each relationship.
 - Data/ - Input datasets
 - Output/ - Project artifacts and results
 - Output/indexes/ - Lexical and dense search indexes
+- Output/model/ - Saved linear baseline model and preprocessing
+- Output/neural_model/ - Saved neural weights and reusable loader
 - Practice/ - Daily practice notebooks
 - Sealed/ - Private evaluation files, maintained locally
 
@@ -89,6 +124,29 @@ Both indexes contain the same 40 eligible source sentences.
 
 Gold relation labels and sealed evaluation questions are
 excluded from indexed text.
+
+## Reload Saved Relation Models
+
+The linear baseline and neural model use the same
+training-fitted preprocessing and frozen feature order.
+
+### Linear Baseline
+
+- Model directory: Output/model/
+- Loader: Output/model/load_baseline.py
+- Weights: Output/model/baseline_weights.npz
+
+### Neural Model
+
+- Model directory: Output/neural_model/
+- Loader: Output/neural_model/load_neural.py
+- Weights: Output/neural_model/neural_weights.npz
+
+Both loaders reproduce relation predictions from saved
+model artifacts without retraining.
+
+The neural loader reuses the baseline feature transformation
+and implements ReLU and softmax inference using NumPy.
 
 ## Current Results
 
@@ -171,6 +229,91 @@ complete answer correctness.
 | Final index reproducibility | 7/7 PASS |
 | Maximum dense embedding difference | 0.0 |
 
+### Relation Extraction Performance
+
+All models were evaluated using the same 26 frozen
+development candidate pairs from Chandrayaan-3.
+
+| Model | Accuracy | Macro F1 |
+| --- | ---: | ---: |
+| Majority-class reference | 42.31% | 19.82% |
+| NumPy linear baseline | 88.46% | 89.97% |
+| Neural MLP | 84.62% | 84.44% |
+
+### Relation-wise F1 Comparison
+
+| Relation | Linear Baseline | Neural MLP |
+| --- | ---: | ---: |
+| Carries | 100.00% | 83.33% |
+| Measures | 85.71% | 90.00% |
+| Unrelated | 84.21% | 80.00% |
+
+The linear baseline performs better overall on the current
+development split. The neural model improves measures-class
+F1 but introduces a regression in carries classification.
+
+### Neural Model Configuration
+
+| Parameter | Value |
+| --- | --- |
+| Input features | 61 |
+| Hidden units | 16 |
+| Output classes | 3 |
+| Activation | ReLU |
+| Optimizer | Adam |
+| Random seed | 7 |
+| Training examples | 73 |
+| Development examples | 26 |
+| Training iterations | 288 |
+| Training accuracy | 100% |
+| Development accuracy | 84.62% |
+
+### Paired Prediction Outcomes
+
+| Outcome | Count |
+| --- | ---: |
+| Both models correct | 22 |
+| Neural model only correct | 0 |
+| Linear baseline only correct | 1 |
+| Both models incorrect | 3 |
+| Models agree | 24 |
+| Models disagree | 2 |
+
+### Directed Graph Evaluation
+
+| Metric | Linear Baseline | Neural MLP |
+| --- | ---: | ---: |
+| Edge records | 18 | 17 |
+| Unique predicted triples | 14 | 13 |
+| Unique gold triples | 11 | 11 |
+| True positives | 11 | 10 |
+| False positives | 3 | 3 |
+| False negatives | 0 | 1 |
+| Precision | 78.57% | 76.92% |
+| Recall | 100.00% | 90.91% |
+| F1 | 88.00% | 83.33% |
+
+Edge records retain individual evidence references.
+Exact triple evaluation removes duplicate directed triples
+before calculating graph precision, recall and F1.
+
+Predicted edges are experimental model outputs and must not
+be treated as independently verified facts.
+
+### Model Reproducibility
+
+| Validation | Result |
+| --- | --- |
+| Baseline three-ID replay | 3/3 PASS |
+| Baseline development reload | 26/26 PASS |
+| Neural three-ID replay | 3/3 PASS |
+| Neural development reload | 26/26 PASS |
+| Neural maximum probability difference | 0.0 |
+| Neural endpoint evidence checks | 34/34 PASS |
+| Neural graph validation | 19/19 PASS |
+| Frozen artifact preservation | 13/13 PASS |
+| Sealed test model evaluation | Not performed |
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -190,6 +333,36 @@ complete answer correctness.
 | Output/split_index.json | Primary Day 9 deliverable |
 | Output/day8_run_log.md | Day 8 implementation log |
 | Output/day_09_run_log.md | Day 9 implementation log |
+
+| Output/model_train.csv | Frozen model training partition |
+| Output/model_dev.csv | Frozen model development partition |
+| Output/experiment_spec.json | Baseline experiment specification |
+| Output/metrics.csv | Baseline evaluation metrics |
+| Output/linear_predictions.csv | Linear development predictions |
+| Output/model/baseline_weights.npz | Saved linear model weights |
+| Output/model/preprocessing.json | Training-fitted preprocessing |
+| Output/model/load_baseline.py | Reusable baseline model loader |
+| Output/baseline_edges.csv | Primary Day 10 deliverable |
+| Output/day11_handoff.json | Day 10 to Day 11 handoff |
+| Output/day11_baseline_replay.csv | Baseline replay verification |
+| Output/neural_model/neural_weights.npz | Saved neural model weights |
+| Output/neural_model/preprocessing.json | Preserved preprocessing |
+| Output/neural_model/config.json | Neural model configuration |
+| Output/neural_model/load_neural.py | Reusable neural model loader |
+| Output/neural_predictions.csv | Neural development predictions |
+| Output/neural_scores.csv | Neural evaluation metrics |
+| Output/neural_training_history.csv | Neural training loss history |
+| Output/paired_predictions.csv | Aligned model predictions |
+| Output/model_comparison.csv | Overall model comparison |
+| Output/relation_comparison.csv | Relation-wise comparison |
+| Output/neural_error_analysis.csv | Analysed prediction errors |
+| Output/graph_comparison.csv | Exact directed triple evaluation |
+| Output/neural_edge_traceability.csv | Subject and object evidence verification |
+| Output/day11_neural_replay.csv | Neural model replay verification |
+| Output/neural_edges.csv | Primary Day 11 deliverable |
+| Output/day11_run_log.md | Day 11 implementation log |
+| Output/day12_handoff.json | Day 11 to Day 12 handoff |
+| Output/day12_handoff.md | Human-readable project handoff |
 
 ## Sealed Evaluation
 
@@ -218,13 +391,29 @@ retrieval tuning or prompt construction.
 - Full notebook reruns and detailed raw-source verification
   remain pending.
 
+- Relation models were trained using only 73 candidate pairs.
+- Development evaluation covers a single mission family.
+- Binary bag-of-words features discard word order.
+- The neural model shows possible overfitting.
+- The neural model does not outperform the linear baseline overall.
+- High prediction confidence does not guarantee correctness.
+- Multi-instrument sentences can cause relation association errors.
+- Predicted graph edges require semantic review.
+- Sealed test model performance remains unknown.
+
 ## Next Stage
 
-Day 10 - Baseline Relation Extraction
+Day 12 - Continue Project Implementation
 
-- Train baseline relation extraction models.
-- Evaluate relation predictions using frozen partitions.
-- Generate predicted graph relationships.
-- Complete the predicted-graph leakage audit.
+- Review the official Day 12 project brief and workbook.
+- Continue using the validated Day 11 model and graph artifacts.
+- Preserve the frozen dataset splits and baseline results.
+- Review predicted graph relationships as required.
+- Retain both linear and neural models for comparison.
+- Evaluate sealed data only when explicitly authorized.
 
-Expected primary output: Output/baseline_edges.csv
+The linear baseline remains the stronger model on the
+current development split.
+
+Refer to Output/day12_handoff.md and
+Output/day12_handoff.json for implementation continuity.

@@ -1,0 +1,122 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "completed_day": 11,
+  "next_day": 12,
+  "status": "PASS",
+  "seed": 7,
+  "split_version": "Day9-v1.0",
+  "data_version": "Day8-0eda8ac",
+  "training_count": 73,
+  "development_count": 26,
+  "sealed_count": 21,
+  "feature_count": 61,
+  "classes": [
+    "carries",
+    "measures",
+    "unrelated"
+  ],
+  "development_ids": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012",
+    "P013",
+    "P014",
+    "P015",
+    "P016",
+    "P017",
+    "P018",
+    "P101",
+    "P102",
+    "P103",
+    "P104",
+    "P105",
+    "P106",
+    "P107",
+    "P108"
+  ],
+  "replay_ids": [
+    "P001",
+    "P002",
+    "P003"
+  ],
+  "baseline_run_id": "P03_D10_linear_v1",
+  "neural_run_id": "P03_D11_neural_v1",
+  "baseline_model_directory": "Output/model",
+  "neural_model_directory": "Output/neural_model",
+  "neural_loader": "Output/neural_model/load_neural.py",
+  "baseline_edges": "Output/baseline_edges.csv",
+  "neural_edges": "Output/neural_edges.csv",
+  "model_comparison": [
+    {
+      "model": "linear_baseline",
+      "split": "dev",
+      "evaluated_count": 26,
+      "correct_count": 23,
+      "incorrect_count": 3,
+      "accuracy": 0.8846153846153846,
+      "macro_f1": 0.899749373433584
+    },
+    {
+      "model": "neural_mlp",
+      "split": "dev",
+      "evaluated_count": 26,
+      "correct_count": 22,
+      "incorrect_count": 4,
+      "accuracy": 0.8461538461538461,
+      "macro_f1": 0.8444444444444444
+    }
+  ],
+  "graph_comparison": [
+    {
+      "model": "linear_baseline",
+      "edge_records": 18,
+      "unique_predicted_triples": 14,
+      "unique_gold_triples": 11,
+      "true_positives": 11,
+      "false_positives": 3,
+      "false_negatives": 0,
+      "precision": 0.7857142857142857,
+      "recall": 1.0,
+      "f1": 0.88
+    },
+    {
+      "model": "neural_mlp",
+      "edge_records": 17,
+      "unique_predicted_triples": 13,
+      "unique_gold_triples": 11,
+      "true_positives": 10,
+      "false_positives": 3,
+      "false_negatives": 1,
+      "precision": 0.7692307692307693,
+      "recall": 0.9090909090909091,
+      "f1": 0.8333333333333333
+    }
+  ],
+  "preferred_model_on_development": "linear_baseline",
+  "neural_replay_check": "PASS",
+  "full_development_reload": "PASS",
+  "graph_validation": "PASS",
+  "sealed_test_evaluated": false,
+  "pending_review": [
+    "Semantic review of predicted graph edges.",
+    "False-positive and missing triple analysis.",
+    "Sealed test evaluation only when authorized."
+  ],
+  "limitations": [
+    "Small training dataset.",
+    "Single development mission family.",
+    "Binary bag-of-words discards word order.",
+    "Possible neural model overfitting.",
+    "High confidence incorrect predictions."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "project_id": "P03",
+  "day": 11,
+  "task": 4,
+  "model_version": "neural_v1",
+  "graph_version": "neural_v1",
+  "run_id": "P03_D11_neural_v1",
+  "seed": 7,
+  "split_version": "Day9-v1.0",
+  "data_version": "Day8-0eda8ac",
+  "replay_ids": [
+    "P001",
+    "P002",
+    "P003"
+  ],
+  "replay_matches": 3,
+  "development_predictions_reproduced": 26,
+  "maximum_probability_difference": 0.0,
+  "edge_count": 17,
+  "unique_triple_count": 13,
+  "relation_distribution": {
+    "measures": 11,
+    "carries": 6
+  },
+  "graph_comparison": [
+    {
+      "model": "linear_baseline",
+      "edge_records": 18,
+      "unique_predicted_triples": 14,
+      "unique_gold_triples": 11,
+      "true_positives": 11,
+      "false_positives": 3,
+      "false_negatives": 0,
+      "precision": 0.7857142857142857,
+      "recall": 1.0,
+      "f1": 0.88
+    },
+    {
+      "model": "neural_mlp",
+      "edge_records": 17,
+      "unique_predicted_triples": 13,
+      "unique_gold_triples": 11,
+      "true_positives": 10,
+      "false_positives": 3,
+      "false_negatives": 1,
+      "precision": 0.7692307692307693,
+      "recall": 0.9090909090909091,
+      "f1": 0.8333333333333333
+    }
+  ],
+  "false_positive_triples": [
+    [
+      "INS_CHASTE",
+      "measures",
+      "OBS_SEISMICITY"
+    ],
+    [
+      "SC_PRAGYAN",
+      "carries",
+      "OBS_ELEMENTAL_COMP"
+    ],
+    [
+      "SC_VIKRAM",
+      "measures",
+      "OBS_LUNAR_TEMP"
+    ]
+  ],
+  "missing_triples": [
+    [
+      "SC_VIKRAM",
+      "carries",
+      "INS_ILSA"
+    ]
+  ],
+  "verified_endpoint_evidence": 34,
+  "validation_checks": {
+    "edge_count": true,
+    "schema_matches_baseline": true,
+    "unique_edge_ids": true,
+    "unique_pair_ids": true,
+    "allowed_relations": true,
+    "no_missing_values": true,
+    "valid_confidence": true,
+    "no_self_loops": true,
+    "development_only": true,
+    "development_family_only": true,
+    "run_id_consistency": true,
+    "graph_version_consistency": true,
+    "candidate_pair_traceability": true,
+    "fact_card_traceability": true,
+    "prediction_consistency": true,
+    "baseline_weights_preserved": true,
+    "frozen_artifacts_preserved": true,
+    "subject_object_evidence_verified": true,
+    "source_manifest_verified": true
+  },
+  "sealed_test_evaluated": false,
+  "semantic_review_required": true,
+  "status": "PASS"
+}
