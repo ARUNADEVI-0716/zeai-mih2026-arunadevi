@@ -1,0 +1,87 @@
+{
+  "project_id": "P03",
+  "day": 11,
+  "task": 3,
+  "evaluation_type": "paired_development_comparison",
+  "split_version": "Day9-v1.0",
+  "data_version": "Day8-0eda8ac",
+  "evaluated_count": 26,
+  "development_family": "F01",
+  "development_ids": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012",
+    "P013",
+    "P014",
+    "P015",
+    "P016",
+    "P017",
+    "P018",
+    "P101",
+    "P102",
+    "P103",
+    "P104",
+    "P105",
+    "P106",
+    "P107",
+    "P108"
+  ],
+  "baseline_run_id": "P03_D10_linear_v1",
+  "neural_run_id": "P03_D11_neural_v1",
+  "model_results": [
+    {
+      "model": "linear_baseline",
+      "split": "dev",
+      "evaluated_count": 26,
+      "correct_count": 23,
+      "incorrect_count": 3,
+      "accuracy": 0.8846153846153846,
+      "macro_f1": 0.899749373433584
+    },
+    {
+      "model": "neural_mlp",
+      "split": "dev",
+      "evaluated_count": 26,
+      "correct_count": 22,
+      "incorrect_count": 4,
+      "accuracy": 0.8461538461538461,
+      "macro_f1": 0.8444444444444444
+    }
+  ],
+  "accuracy_delta": -0.038461538461538436,
+  "macro_f1_delta": -0.055304928989139523,
+  "prediction_outcomes": {
+    "both_correct": 22,
+    "neural_only_correct": 0,
+    "linear_only_correct": 1,
+    "both_incorrect": 3
+  },
+  "models_agree": 24,
+  "models_disagree": 2,
+  "error_pair_ids": [
+    "P015",
+    "P101",
+    "P104",
+    "P108"
+  ],
+  "preferred_model_on_development": "linear_baseline",
+  "sealed_test_evaluated": false,
+  "limitations": [
+    "Small training dataset of 73 candidate pairs.",
+    "Development evaluation covers one mission family.",
+    "Binary bag-of-words features discard word order.",
+    "Possible neural model overfitting.",
+    "High confidence does not guarantee correctness.",
+    "Error explanations are qualitative hypotheses."
+  ],
+  "status": "PASS"
+}

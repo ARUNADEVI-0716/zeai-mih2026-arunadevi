@@ -1,0 +1,7 @@
+model,relation,precision,recall,f1,support
+linear_baseline,carries,1.0,1.0,1.0,6
+linear_baseline,measures,0.75,1.0,0.8571428571428571,9
+linear_baseline,unrelated,1.0,0.7272727272727273,0.8421052631578947,11
+neural_mlp,carries,0.8333333333333334,0.8333333333333334,0.8333333333333334,6
+neural_mlp,measures,0.8181818181818182,1.0,0.9,9
+neural_mlp,unrelated,0.8888888888888888,0.7272727272727273,0.8,11

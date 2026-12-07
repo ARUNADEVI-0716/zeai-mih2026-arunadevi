@@ -98,3 +98,62 @@ paired comparison in Task 3.
 
 ### Status
 PASS
+
+## Task 3 - Paired Model Evaluation
+
+### Evaluation setup
+- Identical development examples: 26
+- Development family: F01
+- Split version: Day9-v1.0
+- Baseline run: P03_D10_linear_v1
+- Neural run: P03_D11_neural_v1
+- Sealed test data not evaluated
+
+### Results
+- Linear accuracy: 0.884615
+- Neural accuracy: 0.846154
+- Linear macro F1: 0.899749
+- Neural macro F1: 0.844444
+- Accuracy difference: -3.8462 percentage points
+- Macro F1 difference: -5.5305 percentage points
+
+### Paired outcomes
+- Both correct: 22
+- Neural only correct: 0
+- Linear only correct: 1
+- Both incorrect: 3
+- Models agree: 24
+- Models disagree: 2
+
+### Error analysis
+- P015: Indirect measurement relation confusion.
+- P101: Implicit payload relationship missed by neural model.
+- P104: Incorrect cross-instrument measurement association.
+- P108: Spacecraft and measured-property relation confusion.
+
+### Interpretation
+The linear baseline performs better overall on the
+frozen development split. The neural model improves
+measures-class F1 by reducing false positives but
+introduces a regression in carries classification.
+
+Perfect training accuracy and lower development
+accuracy suggest possible overfitting. The small
+dataset and single development mission family limit
+the strength of the generalization conclusions.
+
+### Future improvements
+- Relation-specific entity-type constraints.
+- Clause-aware evidence extraction.
+- Contextual feature representation.
+- Additional training examples.
+- Confidence calibration.
+
+### Validation
+- Evaluation checks: 13/13
+- Generated artifacts: 11
+- Frozen artifacts preserved.
+- No model retraining or development-based tuning.
+
+### Status
+PASS
