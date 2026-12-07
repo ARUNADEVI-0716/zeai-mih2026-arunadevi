@@ -1,4 +1,4 @@
-﻿# Space Mission Knowledge Graph
+# Space Mission Knowledge Graph
 
 ## Project Objective
 
@@ -333,7 +333,6 @@ be treated as independently verified facts.
 | Output/split_index.json | Primary Day 9 deliverable |
 | Output/day8_run_log.md | Day 8 implementation log |
 | Output/day_09_run_log.md | Day 9 implementation log |
-
 | Output/model_train.csv | Frozen model training partition |
 | Output/model_dev.csv | Frozen model development partition |
 | Output/experiment_spec.json | Baseline experiment specification |
