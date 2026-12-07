@@ -1,0 +1,37 @@
+{
+  "project_id": "P03",
+  "day": 11,
+  "task": 1,
+  "task_name": "Baseline Replay",
+  "input_revision": "0cf0820ddd73dac7c07769152b7cbeb6491c3006",
+  "baseline_version": "baseline_v1",
+  "baseline_run_id": "P03_D10_linear_v1",
+  "seed": 7,
+  "split_version": "Day9-v1.0",
+  "data_version": "Day8-0eda8ac",
+  "replay_ids": [
+    "P001",
+    "P002",
+    "P003"
+  ],
+  "replay_count": 3,
+  "matched_predictions": 3,
+  "maximum_probability_difference": 0.0,
+  "baseline_accuracy": 0.8846153846153846,
+  "baseline_macro_f1": 0.899749373433584,
+  "baseline_weights_sha256": "1499e80cc5c3480775b96cbb4fa0314a8448e5293775a65d56d6db83a458a6f7",
+  "sealed_test_evaluated": false,
+  "validation_checks": {
+    "replay_ids_match": true,
+    "prediction_labels_match": true,
+    "confidence_match": true,
+    "class_probabilities_match": true,
+    "probability_sum_valid": true,
+    "seed_preserved": true,
+    "data_version_match": true,
+    "development_only": true,
+    "family_isolation": true,
+    "sealed_not_evaluated": true
+  },
+  "status": "PASS"
+}

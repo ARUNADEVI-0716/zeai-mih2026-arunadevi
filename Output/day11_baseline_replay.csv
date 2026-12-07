@@ -1,0 +1,4 @@
+pair_id,replayed_prediction,confidence,prob_carries,prob_measures,prob_unrelated,saved_prediction,actual_relation,prediction_match,seed,split_version,data_version,baseline_version,run_id
+P001,measures,0.753445026263622,0.008624227117773194,0.753445026263622,0.2379307466186048,measures,measures,True,7,Day9-v1.0,Day8-0eda8ac,baseline_v1,P03_D10_linear_v1
+P002,measures,0.7090835834098498,0.006360839526064703,0.7090835834098498,0.28455557706408546,measures,measures,True,7,Day9-v1.0,Day8-0eda8ac,baseline_v1,P03_D10_linear_v1
+P003,unrelated,0.9945962352608391,0.00520689512944698,0.00019686960971397786,0.9945962352608391,unrelated,unrelated,True,7,Day9-v1.0,Day8-0eda8ac,baseline_v1,P03_D10_linear_v1
