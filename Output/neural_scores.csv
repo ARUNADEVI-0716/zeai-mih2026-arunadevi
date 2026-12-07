@@ -1,0 +1,14 @@
+model,split,metric,class_or_k,value,evaluated_count,run_id
+neural_mlp,train,accuracy,all,1.0,73,P03_D11_neural_v1
+neural_mlp,train,macro_f1,all,1.0,73,P03_D11_neural_v1
+neural_mlp,dev,accuracy,all,0.8461538461538461,26,P03_D11_neural_v1
+neural_mlp,dev,macro_f1,all,0.8444444444444444,26,P03_D11_neural_v1
+neural_mlp,dev,precision,carries,0.8333333333333334,6,P03_D11_neural_v1
+neural_mlp,dev,recall,carries,0.8333333333333334,6,P03_D11_neural_v1
+neural_mlp,dev,f1,carries,0.8333333333333334,6,P03_D11_neural_v1
+neural_mlp,dev,precision,measures,0.8181818181818182,9,P03_D11_neural_v1
+neural_mlp,dev,recall,measures,1.0,9,P03_D11_neural_v1
+neural_mlp,dev,f1,measures,0.9,9,P03_D11_neural_v1
+neural_mlp,dev,precision,unrelated,0.8888888888888888,11,P03_D11_neural_v1
+neural_mlp,dev,recall,unrelated,0.7272727272727273,11,P03_D11_neural_v1
+neural_mlp,dev,f1,unrelated,0.8,11,P03_D11_neural_v1

@@ -48,3 +48,53 @@ Sealed test data was not evaluated.
 
 ### Status
 PASS
+
+## Task 2 - Neural Relation Scoring
+
+### Model configuration
+- Model: MLPClassifier
+- Architecture: 61 -> 16 -> 3
+- Hidden activation: ReLU
+- Optimizer: Adam
+- Seed: 7
+- Training samples: 73
+- Development samples: 26
+- Training iterations: 288
+- Final training loss: 0.01132106
+- Training time: 1.9581 seconds
+
+### Results
+- Training accuracy: 1.000000
+- Training macro F1: 1.000000
+- Development accuracy: 0.846154
+- Development macro F1: 0.844444
+- Correct development predictions: 22/26
+
+### Validation
+- Frozen artifact checks: 13/13 PASS
+- Split integrity checks: 10/10 PASS
+- Feature merge and encoding: PASS
+- Baseline development replay: 26/26 PASS
+- Saved weight consistency: PASS
+- Baseline artifacts preserved: PASS
+- Sealed test data not evaluated
+
+### Interpretation
+The neural model achieved perfect training accuracy but
+lower development accuracy and macro F1 than the linear
+baseline. This suggests possible overfitting on the small
+training dataset. The experiment is retained for fair
+paired comparison in Task 3.
+
+### Outputs
+- neural_model/neural_weights.npz
+- neural_model/preprocessing.json
+- neural_model/feature_order.json
+- neural_model/config.json
+- neural_predictions.csv
+- neural_scores.csv
+- neural_training_history.csv
+- neural_training_loss.png
+
+### Status
+PASS
