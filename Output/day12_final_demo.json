@@ -1,0 +1,57 @@
+{
+  "project_id": "P03",
+  "day": 12,
+  "selected_model": "linear_baseline",
+  "demonstrations": [
+    {
+      "demo_id": "DEMO001",
+      "question": "Which instrument on Vikram measures lunar temperature?",
+      "answer": "ChaSTE",
+      "status": "supported_candidate",
+      "reasoning": [
+        "Vikram -> carries -> ChaSTE",
+        "ChaSTE -> measures -> Lunar temperature"
+      ],
+      "evidence": [
+        {
+          "hop": 1,
+          "edge_id": "BE008",
+          "pair_id": "P013",
+          "sentence_id": "SENT005",
+          "passage": "Lander payloads: Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature",
+          "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html"
+        },
+        {
+          "hop": 2,
+          "edge_id": "BE002",
+          "pair_id": "P002",
+          "sentence_id": "SENT001",
+          "passage": "Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature",
+          "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html"
+        }
+      ],
+      "path_confidence": 0.7090835834098498
+    },
+    {
+      "demo_id": "DEMO002",
+      "question": "Which instrument on Vikram measures lunar temperature?",
+      "scenario": "Controlled missing second-edge test",
+      "first_hop_available": true,
+      "second_hop_available": false,
+      "status": "insufficient_evidence",
+      "answer": "Insufficient evidence",
+      "reason": "The spacecraft carries the instrument, but the required measurement edge is absent.",
+      "original_graph_modified": false
+    }
+  ],
+  "evaluation": {
+    "complete_supported_answers": 4,
+    "total_two_hop_development_questions": 4,
+    "complete_answer_fraction": 1.0,
+    "supported_path_records": 10,
+    "total_returned_path_records": 11,
+    "supported_path_fraction": 0.9090909090909091,
+    "denominator_explanation": "Answer coverage includes all four two-hop development questions, including unanswered questions. Path support includes all eleven returned evidence path records."
+  },
+  "sealed_test_used": false
+}

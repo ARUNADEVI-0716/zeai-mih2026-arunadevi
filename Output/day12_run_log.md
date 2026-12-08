@@ -79,6 +79,51 @@ Question mappings include preselected observable
 targets, so this is a controlled reasoning evaluation,
 not an end-to-end natural language QA benchmark.
 
+
+## Task 4 - Configuration and Reproducibility
+
+- Selected the linear baseline with typed graph reasoning.
+- Selection was based exclusively on development evidence.
+- Saved component settings and input fingerprints.
+- Preserved enabled and disabled relation outputs.
+- Preserved enabled and disabled question outputs.
+- Created an independent execution script.
+- Rebuilt all 20 evidence path records.
+- Selected 11 linear evidence path records.
+- Verified byte-for-byte component reproducibility.
+- Saved an identical submission copy of the component code.
+- Demonstrated a complete two-hop answer.
+- Demonstrated insufficient evidence when the second edge is missing.
+- Preserved the known semantic error P104.
+- Did not evaluate sealed test data.
+
+### Reproduction Command
+
+    python src/run_graph_reasoning.py
+
+### Code and Output Fingerprints
+
+- Input Git revision: de867196778f9dee48d0147e6df3d80d334d2daf
+- Component SHA256: b1e926719844fe795d64b51af662670967cab86b78ad4d26a1652166ca7a5dcd
+- Runner SHA256: 84116e44a4c7c3328945bc0f9fcd9b4294d78e726f2a52416e458c8e47a54a7d
+- Original output SHA256: db1843f27634a02d831eb9dcb1eb08cec4d08d634242751d44e2150517d717d0
+- Rebuilt output SHA256: db1843f27634a02d831eb9dcb1eb08cec4d08d634242751d44e2150517d717d0
+
+### Final Development Results
+
+- Relation accuracy: 25/26 (96.15%).
+- Macro F1: 96.66%.
+- Complete two-hop answer coverage: 4/4 (100%).
+- Supported evidence path records: 10/11 (90.91%).
+
+### Remaining Limitations
+
+- P104 remains a semantic false positive.
+- Source-record matching does not prove semantic correctness.
+- Question evaluation uses manually specified entity and observable targets.
+- The development set contains only four two-hop questions.
+- No sealed test performance is claimed.
+
 ## Status
 
 Task 1: PASS
@@ -87,4 +132,14 @@ Task 2: PASS
 
 Task 3: PASS
 
-Task 4: Pending
+Task 4: PASS
+
+
+## Day 12 Final Status
+
+- Task 1: PASS
+- Task 2: PASS
+- Task 3: PASS
+- Task 4: PASS
+- Overall implementation: PASS
+- Blockers: None

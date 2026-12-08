@@ -1,0 +1,51 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "day": 12,
+  "component_version": "1.0",
+  "selected_model": "linear_baseline",
+  "selection_split": "dev",
+  "selection_reason": "Higher relation accuracy, complete two-hop answer coverage and supported path fraction than the neural model.",
+  "typed_validation": true,
+  "source_record_validation": true,
+  "two_hop_reasoning": true,
+  "same_family_required": true,
+  "allowed_relations": {
+    "carries": [
+      "spacecraft",
+      "instrument"
+    ],
+    "measures": [
+      "instrument",
+      "observable"
+    ]
+  },
+  "path_confidence": "minimum_edge_confidence",
+  "missing_edge_action": "insufficient_evidence",
+  "development_metrics": {
+    "relation_accuracy": 0.9615384615384616,
+    "macro_f1": 0.9665831244778612,
+    "complete_two_hop_answers": 4,
+    "evaluated_two_hop_queries": 4,
+    "complete_answer_rate": 1.0,
+    "supported_paths": 10,
+    "total_paths": 11,
+    "supported_path_fraction": 0.9090909090909091
+  },
+  "known_limitations": [
+    "P104 semantic false positive.",
+    "Source traceability does not guarantee semantic correctness.",
+    "Manual structured query mapping.",
+    "Small development evaluation set."
+  ],
+  "input_fingerprints": {
+    "baseline_edges.csv": "8b7970d1be2f3ee322b57bba7bae482e09728efd992e6d1fa62d514ab02a82aa",
+    "neural_edges.csv": "1f4f3dbb99b4205ee461b3bf03aa2dd9d3604c0ea8a4d1d3f1bf4c76f939ab04",
+    "pair_features.csv": "9d135839b3aa3ce299f104d6f4e796583f572d17d161207a2579ccf04dc3116f",
+    "cards.jsonl": "4148139e2695924badfbe77a65bfe22bd16ab5821bae07947d5143da95ada737"
+  },
+  "input_git_revision": "de867196778f9dee48d0147e6df3d80d334d2daf",
+  "component_sha256": "b1e926719844fe795d64b51af662670967cab86b78ad4d26a1652166ca7a5dcd",
+  "run_command": "python src/run_graph_reasoning.py",
+  "sealed_test_used": false
+}

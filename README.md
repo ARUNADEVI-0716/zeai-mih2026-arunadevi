@@ -1,4 +1,4 @@
-# Space Mission Knowledge Graph
+﻿# Space Mission Knowledge Graph
 
 ## Project Objective
 
@@ -83,6 +83,22 @@ with traceable evidence for each relationship.
 - Evaluated exact directed graph triples.
 - Prepared Day 12 handoff artifacts.
 
+### Day 12 - Build the Second Component
+
+- Analysed Day 11 relation prediction errors.
+- Defined entity type and directed relationship validation rules.
+- Implemented typed adjacency lists for both models.
+- Validated source records and mission-family consistency.
+- Implemented evidence-backed two-hop graph reasoning.
+- Added insufficient-evidence handling for missing relationships.
+- Compared component-enabled and disabled configurations.
+- Evaluated 26 development relation pairs.
+- Evaluated four structured two-hop development questions.
+- Selected the linear model with typed graph reasoning.
+- Created a reusable standalone execution script.
+- Verified byte-for-byte output reproducibility.
+- Documented remaining semantic errors and limitations.
+
 ## Project Structure
 
 - src/ - Reusable implementation code
@@ -147,6 +163,17 @@ model artifacts without retraining.
 
 The neural loader reuses the baseline feature transformation
 and implements ReLU and softmax inference using NumPy.
+
+## Rebuild Graph Reasoning Component
+
+    python src/run_graph_reasoning.py
+
+The standalone script verifies input fingerprints,
+validates source records, builds typed adjacency lists,
+and reproduces the two-hop graph paths.
+
+The rebuilt component output matches the original
+output byte for byte.
 
 ## Current Results
 
@@ -314,6 +341,57 @@ be treated as independently verified facts.
 | Frozen artifact preservation | 13/13 PASS |
 | Sealed test model evaluation | Not performed |
 
+### Day 12 - Component Performance
+
+| Metric | Linear OFF | Linear ON | Neural OFF | Neural ON |
+| --- | ---: | ---: | ---: | ---: |
+| Correct predictions | 23/26 | 25/26 | 22/26 | 24/26 |
+| Relation accuracy | 88.46% | 96.15% | 84.62% | 92.31% |
+| False-positive edges | 3 | 1 | 3 | 1 |
+| Missing edges | 0 | 0 | 1 | 1 |
+| Complete two-hop answers | 0/4 | 4/4 | 0/4 | 3/4 |
+
+Both models improved by 7.69 percentage points after
+enabling the second component.
+
+### Two-Hop Graph Evaluation
+
+| Metric | Linear | Neural |
+| --- | ---: | ---: |
+| Accepted edge records | 16 | 15 |
+| Rejected edge records | 2 | 2 |
+| Total evidence path records | 11 | 9 |
+| Semantically supported paths | 10 | 8 |
+| Unsupported paths | 1 | 1 |
+| Supported path fraction | 90.91% | 88.89% |
+| Complete answer coverage | 100% | 75% |
+
+The selected configuration is the linear baseline with
+typed graph reasoning.
+
+The selected model achieved a macro F1 of 96.66%.
+
+Question coverage uses all four structured development
+questions as its denominator. Path support uses all
+returned evidence path records as its denominator.
+
+The disabled configuration does not perform graph joins.
+
+### Day 12 Reproducibility
+
+| Validation | Result |
+| --- | --- |
+| Input fingerprint verification | PASS |
+| Component fingerprint verification | PASS |
+| Independent execution | PASS |
+| Rebuilt path records | 20/20 |
+| Selected linear path records | 11/11 |
+| Original and rebuilt output comparison | Identical |
+| SHA-256 fingerprint comparison | Identical |
+| Complete two-hop demonstration | PASS |
+| Missing second-edge demonstration | PASS |
+| Sealed test evaluation | Not performed |
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -400,19 +478,27 @@ retrieval tuning or prompt construction.
 - Predicted graph edges require semantic review.
 - Sealed test model performance remains unknown.
 
+
+- Typed validation cannot identify all semantic errors.
+- P104 remains an incorrect ChaSTE-to-seismicity relationship.
+- The neural model misses the Vikram-to-ILSA relationship.
+- Source traceability does not guarantee semantic correctness.
+- Two-hop evaluation uses manually structured query inputs.
+- Observable targets are specified before graph traversal.
+- Only four two-hop development questions were evaluated.
+- The results do not establish end-to-end natural language QA accuracy.
+
 ## Next Stage
 
-Day 12 - Continue Project Implementation
+Day 13 - Continue Project Implementation
 
-- Review the official Day 12 project brief and workbook.
-- Continue using the validated Day 11 model and graph artifacts.
-- Preserve the frozen dataset splits and baseline results.
-- Review predicted graph relationships as required.
-- Retain both linear and neural models for comparison.
+- Review the official Day 13 project brief and workbook.
+- Continue using the validated Day 12 component artifacts.
+- Reuse the selected linear model with typed graph reasoning.
+- Preserve frozen dataset splits and input fingerprints.
+- Review remaining semantic relationship errors.
+- Retain both model configurations for comparison.
 - Evaluate sealed data only when explicitly authorized.
 
-The linear baseline remains the stronger model on the
-current development split.
-
-Refer to Output/day12_handoff.md and
-Output/day12_handoff.json for implementation continuity.
+The linear model with typed graph reasoning remains the
+selected configuration based on development evidence.
