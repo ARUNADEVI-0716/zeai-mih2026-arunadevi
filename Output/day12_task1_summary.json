@@ -1,0 +1,20 @@
+{
+  "day": 12,
+  "task": 1,
+  "development_pairs": 26,
+  "unique_error_cases": 4,
+  "both_correct": 22,
+  "both_incorrect": 3,
+  "linear_only_correct": 1,
+  "schema_tests_passed": 7,
+  "linear_original_edges": 18,
+  "linear_valid_edges": 16,
+  "linear_rejected_edges": 2,
+  "neural_original_edges": 17,
+  "neural_valid_edges": 15,
+  "neural_rejected_edges": 2,
+  "known_semantic_error": "P104",
+  "known_missing_neural_edge": "P101",
+  "sealed_test_used": false,
+  "status": "PASS"
+}

@@ -1,0 +1,36 @@
+{
+  "project_id": "P03",
+  "day": 12,
+  "component": "typed_graph_reasoning",
+  "version": "1.0",
+  "allowed_relations": {
+    "carries": {
+      "subject_type": "Spacecraft",
+      "object_type": "Instrument"
+    },
+    "measures": {
+      "subject_type": "Instrument",
+      "object_type": "Observable"
+    }
+  },
+  "allowed_two_hop_path": [
+    "carries",
+    "measures"
+  ],
+  "require_matching_intermediate_entity": true,
+  "require_same_family": true,
+  "require_source_evidence_for_each_edge": true,
+  "reject_invalid_relation_types": true,
+  "preserve_valid_direct_edges": true,
+  "missing_edge_action": "insufficient_evidence",
+  "allow_invented_edges": false,
+  "allow_reverse_edges": false,
+  "evaluation_split": "dev",
+  "use_gold_labels_during_inference": false,
+  "sealed_test_used": false,
+  "known_limitations": [
+    "Type validation cannot guarantee semantic correctness.",
+    "P104 remains a structurally valid false-positive edge.",
+    "Missing neural edge P101 cannot be recovered by traversal alone."
+  ]
+}
