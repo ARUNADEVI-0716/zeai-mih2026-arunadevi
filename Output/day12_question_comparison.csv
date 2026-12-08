@@ -1,0 +1,17 @@
+model,component,query_id,question,first_edge_count,second_edge_count,path_count,returned_observables,status,complete_supported_answer,both_edge_types_available
+linear,off,DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,1,2,0,[],unjoined_evidence,False,True
+linear,off,DEV006,What activity is measured by the ILSA instrument carried by Vikram?,1,2,0,[],unjoined_evidence,False,True
+linear,off,DEV007,What property does Pragyan investigate using its APXS instrument?,2,2,0,[],unjoined_evidence,False,True
+linear,off,DEV008,What does the LIBS payload carried by Pragyan investigate?,2,1,0,[],unjoined_evidence,False,True
+linear,on,DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,1,2,2,"['OBS_LUNAR_TEMP', 'OBS_THERMAL_CONDUCTIVITY']",supported_candidate,True,True
+linear,on,DEV006,What activity is measured by the ILSA instrument carried by Vikram?,1,2,2,['OBS_SEISMICITY'],supported_candidate,True,True
+linear,on,DEV007,What property does Pragyan investigate using its APXS instrument?,2,2,4,['OBS_ELEMENTAL_COMP'],supported_candidate,True,True
+linear,on,DEV008,What does the LIBS payload carried by Pragyan investigate?,2,1,2,['OBS_ELEMENTAL_COMP'],supported_candidate,True,True
+neural,off,DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,1,2,0,[],unjoined_evidence,False,True
+neural,off,DEV006,What activity is measured by the ILSA instrument carried by Vikram?,0,2,0,[],unjoined_evidence,False,False
+neural,off,DEV007,What property does Pragyan investigate using its APXS instrument?,2,2,0,[],unjoined_evidence,False,True
+neural,off,DEV008,What does the LIBS payload carried by Pragyan investigate?,2,1,0,[],unjoined_evidence,False,True
+neural,on,DEV005,What thermal properties are measured by the ChaSTE payload carried by Vikram?,1,2,2,"['OBS_LUNAR_TEMP', 'OBS_THERMAL_CONDUCTIVITY']",supported_candidate,True,True
+neural,on,DEV006,What activity is measured by the ILSA instrument carried by Vikram?,0,2,0,[],insufficient_evidence,False,False
+neural,on,DEV007,What property does Pragyan investigate using its APXS instrument?,2,2,4,['OBS_ELEMENTAL_COMP'],supported_candidate,True,True
+neural,on,DEV008,What does the LIBS payload carried by Pragyan investigate?,2,1,2,['OBS_ELEMENTAL_COMP'],supported_candidate,True,True

@@ -1,0 +1,50 @@
+{
+  "day": 12,
+  "task": 3,
+  "evaluation_split": "dev",
+  "relation_evaluation": {
+    "denominator": 26,
+    "unit": "candidate relation pair",
+    "identical_inputs": true
+  },
+  "question_evaluation": {
+    "denominator_per_configuration": 4,
+    "query_ids": [
+      "DEV005",
+      "DEV006",
+      "DEV007",
+      "DEV008"
+    ],
+    "include_unanswered_questions": true,
+    "require_all_expected_observables": true,
+    "require_both_hops_supported": true,
+    "query_mapping": "manual_structured_mapping",
+    "observable_targets_preselected": true
+  },
+  "path_evaluation": {
+    "unit": "returned evidence path record",
+    "linear_denominator": 11,
+    "neural_denominator": 9,
+    "duplicate_semantic_paths_retained": true
+  },
+  "component_off": {
+    "typed_validation": false,
+    "source_record_validation": false,
+    "two_hop_join": false
+  },
+  "component_on": {
+    "typed_validation": true,
+    "source_record_validation": true,
+    "two_hop_join": true
+  },
+  "gold_labels_used_for": "evaluation_only",
+  "sealed_test_used": false,
+  "limitations": [
+    "Small development evaluation set.",
+    "Manual entity and observable mapping.",
+    "Not an end-to-end natural language QA evaluation.",
+    "OFF configuration does not perform graph joins.",
+    "P104 remains a semantic false positive.",
+    "Neural model misses P101."
+  ]
+}

@@ -43,12 +43,48 @@ Notebook: Practice/day12_workbook.ipynb
 - Preserved the known P104 semantic error.
 - Did not evaluate sealed test data.
 
+## Task 3 - Controlled Component Comparison
+
+- Evaluated identical 26 development relation pairs.
+- Compared component enabled and disabled.
+- Linear accuracy improved from 88.46% to 96.15%.
+- Neural accuracy improved from 84.62% to 92.31%.
+- Corrected P015 and P108 in both models.
+- Reduced false-positive edges from three to one.
+- Introduced no new relation classification errors.
+- Evaluated DEV005 through DEV008.
+- Linear component returned 4/4 complete answers.
+- Neural component returned 3/4 complete answers.
+- Verified 18/18 question-specific evidence paths.
+- Overall path support was 10/11 for linear.
+- Overall path support was 8/9 for neural.
+- Documented remaining errors P104 and P101.
+- Used manual structured query mappings.
+- Used gold labels only for evaluation.
+- Did not evaluate sealed test data.
+
+### Metric Denominators
+
+- Relation accuracy: all 26 development pairs.
+- Complete answer coverage: all four two-hop questions.
+- Path support: all returned evidence path records.
+
+### Evaluation Limitation
+
+The disabled configuration does not perform joins.
+Its zero complete-chain rate does not imply that
+relevant individual evidence edges are unavailable.
+
+Question mappings include preselected observable
+targets, so this is a controlled reasoning evaluation,
+not an end-to-end natural language QA benchmark.
+
 ## Status
 
 Task 1: PASS
 
 Task 2: PASS
 
-Task 3: Pending
+Task 3: PASS
 
 Task 4: Pending

@@ -1,0 +1,3 @@
+model,total_paths,supported_paths,unsupported_paths,supported_path_fraction
+linear_baseline,11,10,1,0.9090909090909091
+neural_mlp,9,8,1,0.8888888888888888

@@ -1,0 +1,5 @@
+query_id,spacecraft_id,instrument_id,observable_ids,question
+DEV005,SC_VIKRAM,INS_CHASTE,"['OBS_THERMAL_CONDUCTIVITY', 'OBS_LUNAR_TEMP']",What thermal properties are measured by the ChaSTE payload carried by Vikram?
+DEV006,SC_VIKRAM,INS_ILSA,['OBS_SEISMICITY'],What activity is measured by the ILSA instrument carried by Vikram?
+DEV007,SC_PRAGYAN,INS_APXS,['OBS_ELEMENTAL_COMP'],What property does Pragyan investigate using its APXS instrument?
+DEV008,SC_PRAGYAN,INS_LIBS,['OBS_ELEMENTAL_COMP'],What does the LIBS payload carried by Pragyan investigate?

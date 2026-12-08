@@ -1,0 +1,5 @@
+model,component,evaluated_queries,complete_answers,queries_with_both_edge_types,returned_paths,complete_answer_rate
+linear,off,4,0,4,0,0.0
+linear,on,4,4,4,10,1.0
+neural,off,4,0,3,0,0.0
+neural,on,4,3,3,8,0.75

@@ -1,0 +1,6 @@
+observation_id,category,model,record_id,description,interpretation
+OBS001,gain,both,P015,Invalid spacecraft-to-observable measurement removed.,Typed relation constraints improve classification correctness.
+OBS002,gain,both,P108,Invalid relation involving Pragyan and elemental composition removed.,Schema validation reduces false positives.
+OBS003,gain,linear,DEV005,Both thermal properties returned through explicit two-hop paths.,Graph traversal combines payload and measurement evidence.
+OBS004,failure,both,P104,Incorrect ChaSTE-to-seismicity edge retained.,Structural validity does not guarantee semantic correctness.
+OBS005,failure,neural,P101 / DEV006,Missing Vikram-to-ILSA carries edge.,Traversal cannot recover an absent predicted relationship.

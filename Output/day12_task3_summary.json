@@ -1,0 +1,40 @@
+{
+  "day": 12,
+  "task": 3,
+  "development_pairs": 26,
+  "two_hop_queries": 4,
+  "question_executions": 16,
+  "models": {
+    "linear": {
+      "accuracy_off": 0.8846153846153846,
+      "accuracy_on": 0.9615384615384616,
+      "accuracy_gain_percentage_points": 7.6923,
+      "macro_f1_off": 0.899749373433584,
+      "macro_f1_on": 0.9665831244778612,
+      "false_positive_off": 3,
+      "false_positive_on": 1,
+      "complete_answers_off": 0,
+      "complete_answers_on": 4,
+      "complete_answer_rate_on": 1.0
+    },
+    "neural": {
+      "accuracy_off": 0.8461538461538461,
+      "accuracy_on": 0.9230769230769231,
+      "accuracy_gain_percentage_points": 7.6923,
+      "macro_f1_off": 0.8444444444444444,
+      "macro_f1_on": 0.9218500797448166,
+      "false_positive_off": 3,
+      "false_positive_on": 1,
+      "complete_answers_off": 0,
+      "complete_answers_on": 3,
+      "complete_answer_rate_on": 0.75
+    }
+  },
+  "sealed_test_used": false,
+  "new_regressions": 0,
+  "known_remaining_errors": [
+    "P104",
+    "P101"
+  ],
+  "status": "PASS"
+}
