@@ -1,0 +1,11 @@
+test,status
+Complete two-hop path,PASS
+Missing first edge,PASS
+Missing second edge,PASS
+Invalid reverse direction,PASS
+Unsupported measurement,PASS
+Invalid direct spacecraft measurement,PASS
+Missing source URL,PASS
+Cross-family path rejection,PASS
+Invalid source record rejection,PASS
+Mismatched source URL rejection,PASS

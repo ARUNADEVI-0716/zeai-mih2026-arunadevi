@@ -1,0 +1,20 @@
+{
+  "day": 12,
+  "task": 2,
+  "component": "typed_graph_reasoning",
+  "component_version": "1.0",
+  "component_sha256": "b1e926719844fe795d64b51af662670967cab86b78ad4d26a1652166ca7a5dcd",
+  "linear_adjacency_keys": 7,
+  "neural_adjacency_keys": 7,
+  "linear_accepted_edges": 16,
+  "neural_accepted_edges": 15,
+  "verified_source_records": 31,
+  "component_tests_passed": 10,
+  "total_path_records": 20,
+  "linear_path_records": 11,
+  "neural_path_records": 9,
+  "missing_second_edge_test": "PASS",
+  "known_semantic_limitation": "P104",
+  "sealed_test_used": false,
+  "status": "PASS"
+}

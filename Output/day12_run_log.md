@@ -29,11 +29,25 @@ Notebook: Practice/day12_workbook.ipynb
 - P101 is missing from the neural graph.
 - Structural validity does not guarantee factual correctness.
 
+## Task 2 - Typed Graph Reasoning
+
+- Implemented src/graph_reasoning.py.
+- Constructed typed adjacency lists for both models.
+- Retained 16 linear and 15 neural edge records.
+- Verified all 31 accepted source records.
+- Generated 20 two-hop evidence path records.
+- Passed all 10 component tests.
+- Verified missing first-edge and second-edge handling.
+- Integrated source-record validation.
+- Saved both source passages for each candidate path.
+- Preserved the known P104 semantic error.
+- Did not evaluate sealed test data.
+
 ## Status
 
 Task 1: PASS
 
-Task 2: Pending
+Task 2: PASS
 
 Task 3: Pending
 
