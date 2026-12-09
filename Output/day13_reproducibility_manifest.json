@@ -1,0 +1,63 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "day": 13,
+  "run_id": "P03_D13_integrated_v1",
+  "base_git_revision": "97e27b74040aa76537dd4559e771027c5cb28ba0",
+  "selected_model": "linear_baseline",
+  "second_component": "typed_graph_reasoning",
+  "implementation_fingerprints": {
+    "src/inference_contract.py": "85c669ae6e76a394ecafb79ebb83ce71fa745e47f1e6483c8ba901dfd00c3008",
+    "src/run_inference.py": "93ec3872449dd8739d9f503fd1133e6e14829f0004229f160ce7b5c45dc931e5",
+    "src/graph_reasoning.py": "b1e926719844fe795d64b51af662670967cab86b78ad4d26a1652166ca7a5dcd",
+    "Output/model/load_baseline.py": "16b552dba1ea9717e49e3b442444e759b169dd9bbae2667fca25d6ce6af756d3",
+    "Output/run_day13_pipeline.py": "b7d11e7c3defc66d4838917576af5be0cd34ad5e6948fbc502763e9f7b57a4ba",
+    "Output/examples.jsonl": "6793a855367ebcc6f47f3c45cb28b22dbe3ef8da22179decf16b243f2bab21ac"
+  },
+  "previous_artifact_integrity": [
+    {
+      "file": "baseline_edges.csv",
+      "expected_sha256": "8b7970d1be2f3ee322b57bba7bae482e09728efd992e6d1fa62d514ab02a82aa",
+      "actual_sha256": "8b7970d1be2f3ee322b57bba7bae482e09728efd992e6d1fa62d514ab02a82aa",
+      "validation": "PASS"
+    },
+    {
+      "file": "neural_edges.csv",
+      "expected_sha256": "1f4f3dbb99b4205ee461b3bf03aa2dd9d3604c0ea8a4d1d3f1bf4c76f939ab04",
+      "actual_sha256": "1f4f3dbb99b4205ee461b3bf03aa2dd9d3604c0ea8a4d1d3f1bf4c76f939ab04",
+      "validation": "PASS"
+    },
+    {
+      "file": "pair_features.csv",
+      "expected_sha256": "9d135839b3aa3ce299f104d6f4e796583f572d17d161207a2579ccf04dc3116f",
+      "actual_sha256": "9d135839b3aa3ce299f104d6f4e796583f572d17d161207a2579ccf04dc3116f",
+      "validation": "PASS"
+    },
+    {
+      "file": "cards.jsonl",
+      "expected_sha256": "4148139e2695924badfbe77a65bfe22bd16ab5821bae07947d5143da95ada737",
+      "actual_sha256": "4148139e2695924badfbe77a65bfe22bd16ab5821bae07947d5143da95ada737",
+      "validation": "PASS"
+    }
+  ],
+  "sealed_test": {
+    "file": "Sealed/test_queries.csv",
+    "storage": "External Day 9 sealed directory",
+    "sha256": "031efee06b137b1366351cbe59748f0734e37695eaa6c004d53eff423a4033d0",
+    "fingerprint_verified": true,
+    "model_partition_sha256": "57b80af0df32d057433b48390a0c6927ba336546b9984283daddadff12a8113d",
+    "model_partition_verified": true,
+    "stored_outside_repository": true,
+    "used_for_evaluation": false,
+    "semantic_review": "PENDING_CONFIRMATION"
+  },
+  "commands": {
+    "normal_inference": "python src/run_inference.py --input Output/day13_demo_input.json --output Output/day13_demo_output.json",
+    "standalone_replay": "python Output/run_day13_pipeline.py --examples Output/examples.jsonl --output Output/day13_replay_results.jsonl"
+  },
+  "replay_validation": {
+    "examples": 3,
+    "exact_matches": 3,
+    "status": "PASS"
+  }
+}

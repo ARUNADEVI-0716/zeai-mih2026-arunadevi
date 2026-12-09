@@ -1,0 +1,4 @@
+record_id,scenario,status,answer,exact_match,validation
+TRACE001,valid_input,supported_candidate,ChaSTE,True,PASS
+TRACE002,missing_required_field,invalid_input,,True,PASS
+TRACE003,missing_second_edge,insufficient_evidence,Insufficient evidence,True,PASS
