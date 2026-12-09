@@ -1,0 +1,4 @@
+record_id,expected_status,actual_status,answer,path_count,evidence_count,validation
+TRACE001,supported_candidate,supported_candidate,ChaSTE,1,2,PASS
+TRACE002,invalid_input,invalid_input,,0,0,PASS
+TRACE003,insufficient_evidence,insufficient_evidence,Insufficient evidence,0,0,PASS

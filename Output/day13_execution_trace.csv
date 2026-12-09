@@ -1,0 +1,22 @@
+record_id,stage,status,details
+TRACE001,Input validation,PASS,All required fields available
+TRACE001,Feature preparation,PASS,26 development pairs
+TRACE001,Model inference,PASS,18 predicted edges
+TRACE001,Graph construction,PASS,16 accepted edges; 2 rejected edges
+TRACE001,Two-hop reasoning,PASS,1 complete path(s)
+TRACE001,Evidence retrieval,PASS,"SENT005, SENT001"
+TRACE001,Structured output,PASS,supported_candidate
+TRACE002,Input validation,REJECTED,['Missing required field: spacecraft_id']
+TRACE002,Feature preparation,SKIPPED,Required input field missing
+TRACE002,Model inference,SKIPPED,Required input field missing
+TRACE002,Graph construction,SKIPPED,Required input field missing
+TRACE002,Two-hop reasoning,SKIPPED,Required input field missing
+TRACE002,Evidence retrieval,SKIPPED,Required input field missing
+TRACE002,Structured output,PASS,invalid_input
+TRACE003,Input validation,PASS,All required fields available
+TRACE003,Feature preparation,REUSED,26 previously prepared development pairs
+TRACE003,Model inference,REUSED,18 previously predicted edges
+TRACE003,Graph construction,PASS,Controlled graph copy with 15 accepted edges
+TRACE003,Two-hop reasoning,INSUFFICIENT_EVIDENCE,First hop available; second hop missing
+TRACE003,Evidence retrieval,SKIPPED,No complete two-hop path
+TRACE003,Structured output,PASS,insufficient_evidence

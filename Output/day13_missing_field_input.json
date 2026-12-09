@@ -1,0 +1,7 @@
+{
+  "record_id": "TRACE002",
+  "question": "Which instrument on Vikram measures lunar temperature?",
+  "observable_ids": [
+    "OBS_LUNAR_TEMP"
+  ]
+}

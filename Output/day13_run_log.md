@@ -43,3 +43,29 @@ python src/run_inference.py --input Output/day13_demo_input.json --output Output
 - Complete answer coverage does not establish semantic accuracy.
 
 Status: PASS
+
+
+## Task 3 - Execution Tracing and Validation
+
+- Tested three inference scenarios using stable record IDs.
+- Recorded 21 execution trace entries across seven stages.
+- TRACE001 returned ChaSTE with both source passages.
+- TRACE002 rejected an input missing spacecraft_id.
+- Verified that incomplete input did not produce an answer.
+- TRACE003 tested a controlled missing second graph edge.
+- Temporarily removed edge BE002 from a graph copy.
+- Preserved the first hop and removed the second hop.
+- Verified that the pipeline returned insufficient evidence.
+- Confirmed that the original graph remained unchanged.
+- Verified missing-field handling through standalone CLI.
+- Confirmed notebook and CLI response equality.
+- Validated all three scenarios and required output fields.
+- Sealed test data was not evaluated.
+
+### Limitation
+
+The missing-edge experiment was executed using a controlled
+graph copy in the notebook. Standalone missing-edge replay
+will be addressed during Task 4.
+
+Status: PASS

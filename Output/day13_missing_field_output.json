@@ -1,0 +1,11 @@
+{
+  "record_id": "TRACE002",
+  "question": "Which instrument on Vikram measures lunar temperature?",
+  "status": "invalid_input",
+  "answer": null,
+  "paths": [],
+  "evidence_ids": [],
+  "error": [
+    "Missing required field: spacecraft_id"
+  ]
+}
