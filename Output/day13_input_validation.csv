@@ -1,0 +1,7 @@
+test_case,expected,observed,errors,result
+valid_input,True,True,,PASS
+missing_spacecraft,False,False,Missing required field: spacecraft_id,PASS
+missing_record_id,False,False,Missing required field: record_id,PASS
+empty_observables,False,False,Invalid field: observable_ids,PASS
+invalid_observables,False,False,Invalid field: observable_ids,PASS
+optional_instrument,True,True,,PASS

@@ -1,0 +1,59 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "day": 13,
+  "contract_version": "1.0",
+  "selected_model": "linear_baseline",
+  "input": {
+    "required_fields": [
+      "observable_ids",
+      "question",
+      "record_id",
+      "spacecraft_id"
+    ],
+    "optional_fields": [
+      "instrument_id"
+    ],
+    "field_types": {
+      "record_id": "non-empty string",
+      "question": "non-empty string",
+      "spacecraft_id": "non-empty string",
+      "instrument_id": "string or null",
+      "observable_ids": "non-empty list of strings"
+    }
+  },
+  "output": {
+    "required_fields": [
+      "answer",
+      "error",
+      "evidence_ids",
+      "paths",
+      "question",
+      "record_id",
+      "status"
+    ],
+    "allowed_statuses": [
+      "supported_candidate",
+      "insufficient_evidence",
+      "invalid_input"
+    ],
+    "error_type": "null, string or list of strings"
+  },
+  "rules": {
+    "preserve_record_id": true,
+    "require_evidence_for_both_hops": true,
+    "missing_input_action": "invalid_input",
+    "missing_edge_action": "insufficient_evidence",
+    "sealed_test_used": false
+  },
+  "sample_input": {
+    "record_id": "DEV005",
+    "question": "What thermal properties are measured by the ChaSTE payload carried by Vikram?",
+    "spacecraft_id": "SC_VIKRAM",
+    "instrument_id": "INS_CHASTE",
+    "observable_ids": [
+      "OBS_THERMAL_CONDUCTIVITY",
+      "OBS_LUNAR_TEMP"
+    ]
+  }
+}
