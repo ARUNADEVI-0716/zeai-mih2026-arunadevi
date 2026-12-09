@@ -99,6 +99,24 @@ with traceable evidence for each relationship.
 - Verified byte-for-byte output reproducibility.
 - Documented remaining semantic errors and limitations.
 
+### Day 13 - Integrate Project Inference
+
+- Defined the inference input and output contract.
+- Implemented required field validation and stable record IDs.
+- Reused the saved linear model and training-fitted preprocessing.
+- Reproduced predictions for all 26 development candidate pairs.
+- Integrated model predictions with typed graph reasoning.
+- Accepted 16 graph relationships and rejected two invalid relationships.
+- Implemented structured two-hop inference with source passages.
+- Created a standalone inference entry point.
+- Tested valid inputs, missing fields and missing graph relationships.
+- Recorded 21 execution trace entries across seven pipeline stages.
+- Verified insufficient-evidence handling without modifying the original graph.
+- Saved example inputs and expected outputs in examples.jsonl.
+- Reproduced all three example responses through standalone execution.
+- Recorded implementation fingerprints and execution commands.
+- Verified previous artifact and sealed test integrity.
+  
 ## Project Structure
 
 - src/ - Reusable implementation code
@@ -174,6 +192,30 @@ and reproduces the two-hop graph paths.
 
 The rebuilt component output matches the original
 output byte for byte.
+
+## Run the Integrated Inference Pipeline
+
+```bash
+python src/run_inference.py --input Output/day13_demo_input.json --output Output/day13_demo_output.json
+```
+
+The integrated pipeline loads the saved linear model, prepares features, predicts relationships, validates graph edges and performs evidence-backed two-hop reasoning.
+
+The pipeline returns structured answers with graph paths, evidence IDs and source passages.
+
+Missing required fields return invalid_input, while missing required graph relationships return insufficient_evidence.
+
+## Replay Saved Inference Examples
+
+```bash
+python Output/run_day13_pipeline.py --examples Output/examples.jsonl --output Output/day13_replay_results.jsonl
+```
+
+The standalone replay script reproduces valid-input, missing-field and missing-edge scenarios using saved expected outputs.
+
+Controlled edge removal is performed only on a temporary graph copy for validation.
+
+All three example responses were reproduced exactly without retraining the model or modifying the original graph.
 
 ## Current Results
 
@@ -392,6 +434,63 @@ The disabled configuration does not perform graph joins.
 | Missing second-edge demonstration | PASS |
 | Sealed test evaluation | Not performed |
 
+### Day 13 - Integrated Inference Performance
+
+| **Metric** | **Result** |
+| --- | --- |
+| Development candidate pairs | 26 |
+| Encoded model features | 61 |
+| Predicted edge records | 18 |
+| Accepted edge records | 16 |
+| Rejected edge records | 2 |
+| Structured development questions | 4 |
+| Complete two-hop answers | 4/4 |
+| Returned evidence paths | 10 |
+| Two-hop evidence coverage | 100% |
+| Execution trace records | 21 |
+| Execution stages per input | 7 |
+
+The integrated inference pipeline uses the selected linear baseline with typed graph reasoning.
+
+Two-hop evidence coverage uses all four structured development questions as its denominator, including unanswered questions.
+
+Complete evidence-path coverage does not establish semantic answer correctness.
+
+### Inference Scenario Validation
+
+| **Record ID** | **Scenario** | **Output Status** | **Result** |
+| --- | --- | --- | --- |
+| TRACE001 | Valid input | supported_candidate | PASS |
+| TRACE002 | Missing required field | invalid_input | PASS |
+| TRACE003 | Missing second graph edge | insufficient_evidence | PASS |
+
+The valid-input scenario returned ChaSTE with both supporting source passages.
+
+The missing-field scenario was rejected before model inference.
+
+The missing-edge scenario returned insufficient evidence without modifying the original graph.
+
+### Day 13 Reproducibility
+
+| **Validation** | **Result** |
+| --- | --- |
+| Saved model prediction replay | 26/26 PASS |
+| Saved edge reproduction | 18/18 PASS |
+| Execution trace completeness | 21/21 PASS |
+| Stable record ID validation | PASS |
+| Output contract validation | PASS |
+| Original graph preservation | PASS |
+| Missing-field CLI validation | PASS |
+| Notebook example replay | 3/3 PASS |
+| Standalone example replay | 3/3 PASS |
+| Exact output reproduction | 3/3 PASS |
+| Implementation fingerprints recorded | 6 |
+| Previous artifact integrity | 4/4 PASS |
+| Sealed query fingerprint | PASS |
+| Sealed model partition fingerprint | PASS |
+| External sealed data isolation | PASS |
+| Sealed test evaluation | Not performed |
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -440,6 +539,29 @@ The disabled configuration does not perform graph joins.
 | Output/day11_run_log.md | Day 11 implementation log |
 | Output/day12_handoff.json | Day 11 to Day 12 handoff |
 | Output/day12_handoff.md | Human-readable project handoff |
+| src/inference_contract.py | Reusable input and output contract |
+| src/run_inference.py | Integrated inference entry point |
+| Output/day13_inference_contract.json | Inference contract specification |
+| Output/day13_input_validation.csv | Input validation results |
+| Output/day13_task1_summary.json | Input contract validation summary |
+| Output/day13_demo_input.json | Example inference input |
+| Output/day13_demo_output.json | Evidence-backed inference response |
+| Output/day13_dev_inference_summary.csv | Development inference results |
+| Output/day13_task2_summary.json | Pipeline integration summary |
+| Output/day13_trace_inputs.jsonl | Execution trace inputs |
+| Output/day13_trace_responses.jsonl | Execution trace responses |
+| Output/day13_execution_trace.csv | Pipeline execution trace records |
+| Output/day13_missing_field_input.json | Missing-field validation input |
+| Output/day13_missing_field_output.json | Missing-field CLI response |
+| Output/day13_trace_validation.csv | Inference scenario validation |
+| Output/day13_task3_summary.json | Execution tracing summary |
+| Output/examples.jsonl | Primary Day 13 example deliverable |
+| Output/run_day13_pipeline.py | Standalone inference replay script |
+| Output/day13_replay_results.jsonl | Independent replay results |
+| Output/day13_replay_validation.csv | Exact output comparison |
+| Output/day13_reproducibility_manifest.json | Implementation fingerprints and run commands |
+| Output/day13_task4_summary.json | Final reproducibility summary |
+| Output/day13_run_log.md | Day 13 implementation log |
 
 ## Sealed Evaluation
 
@@ -453,6 +575,10 @@ are recorded in the sealed manifest.
 Sealed questions and judgments must not be used for training,
 retrieval tuning or prompt construction.
 
+Day 13 verification confirmed that the original sealed query and model partition SHA-256 fingerprints remain unchanged.
+
+The sealed files remain outside the working repository and were not used for inference evaluation or model tuning.
+
 ## Limitations
 
 - The sealed partition contains no carries examples.
@@ -462,7 +588,7 @@ retrieval tuning or prompt construction.
 - Upstream annotation independence is not fully verified.
 - Original candidate-pair data contains held-out annotations.
 - Training-only TF-IDF may miss unseen mission-specific terms.
-- Unsupported-query rejection has not yet been evaluated.
+- Missing-field and missing-edge rejection have been validated, but general unsupported natural language query rejection remains unevaluated.
 - The pretrained embedding model revision is not pinned.
 - Reproducibility has been verified in the current environment.
 - Full notebook reruns and detailed raw-source verification
@@ -488,17 +614,25 @@ retrieval tuning or prompt construction.
 - Only four two-hop development questions were evaluated.
 - The results do not establish end-to-end natural language QA accuracy.
 
+- The integrated inference pipeline requires structured entity IDs.
+- Natural language entity mapping is not automated.
+- Controlled graph-edge removal is used only for reproducibility testing.
+- Exact replay validation is limited to three saved inference scenarios.
+- Complete two-hop evidence coverage does not guarantee semantic answer correctness.
+
 ## Next Stage
 
-Day 13 - Continue Project Implementation
+Day 14 - Continue Project Implementation
 
-- Review the official Day 13 project brief and workbook.
-- Continue using the validated Day 12 component artifacts.
+- Review the official Day 14 project brief and workbook.
+- Continue using the validated Day 13 inference pipeline.
 - Reuse the selected linear model with typed graph reasoning.
-- Preserve frozen dataset splits and input fingerprints.
+- Preserve frozen dataset splits and implementation fingerprints.
+- Retain saved example records for regression testing.
 - Review remaining semantic relationship errors.
-- Retain both model configurations for comparison.
+- Maintain source traceability and insufficient-evidence handling.
 - Evaluate sealed data only when explicitly authorized.
 
-The linear model with typed graph reasoning remains the
-selected configuration based on development evidence.
+The linear model with typed graph reasoning remains the selected configuration based on development evidence.
+
+The integrated inference pipeline has been validated through standalone execution and exact example replay.
