@@ -1,0 +1,28 @@
+{
+  "project_id": "P03",
+  "day": 13,
+  "task": 2,
+  "title": "Integrate Project Inference Pipeline",
+  "selected_model": "linear_baseline",
+  "candidate_pairs": 26,
+  "encoded_features": 61,
+  "predicted_edges": 18,
+  "accepted_edges": 16,
+  "rejected_edges": 2,
+  "development_queries": 4,
+  "complete_responses": 4,
+  "complete_response_rate": 1.0,
+  "returned_development_paths": 10,
+  "demo_record_id": "DEMO001",
+  "demo_answer": "ChaSTE",
+  "demo_evidence_ids": [
+    "SENT005",
+    "SENT001"
+  ],
+  "demo_path_confidence": 0.7090835834098498,
+  "standalone_execution": "PASS",
+  "response_reproduction": "PASS",
+  "utf8_verification": "PASS",
+  "sealed_test_used": false,
+  "status": "PASS"
+}

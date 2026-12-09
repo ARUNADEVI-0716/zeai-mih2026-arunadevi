@@ -1,0 +1,5 @@
+record_id,status,answer,path_count,evidence_count
+DEV005,supported_candidate,"Thermal conductivity, Temperature",2,2
+DEV006,supported_candidate,Seismicity,2,2
+DEV007,supported_candidate,Elemental composition,4,3
+DEV008,supported_candidate,Elemental composition,2,3

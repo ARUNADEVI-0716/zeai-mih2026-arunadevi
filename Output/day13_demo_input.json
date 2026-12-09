@@ -1,0 +1,8 @@
+{
+  "record_id": "DEMO001",
+  "question": "Which instrument on Vikram measures lunar temperature?",
+  "spacecraft_id": "SC_VIKRAM",
+  "observable_ids": [
+    "OBS_LUNAR_TEMP"
+  ]
+}
