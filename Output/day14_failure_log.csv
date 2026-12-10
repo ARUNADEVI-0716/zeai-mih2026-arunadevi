@@ -1,0 +1,5 @@
+record_id,scenario,expected_status,observed_status,failure_reason,validation
+TRACE003,missing_second_edge,insufficient_evidence,insufficient_evidence,Required graph edge is unavailable: OBS_LUNAR_TEMP,PASS
+DEMO001,missing_source_card,insufficient_evidence,insufficient_evidence,missing_source_evidence: Hop 2: missing source card SENT001,PASS
+DEMO001,empty_source_passage,insufficient_evidence,insufficient_evidence,missing_source_evidence: Hop 2: missing sentence in SENT001,PASS
+DEMO001,missing_source_url,insufficient_evidence,insufficient_evidence,missing_source_evidence: Hop 2: missing source_url in SENT001,PASS

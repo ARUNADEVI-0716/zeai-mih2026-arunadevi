@@ -38,3 +38,39 @@ and records the affected record ID and failure reason.
 02790a972df4b22a8783839819ae55926e4fd35d
 
 Status: PASS
+
+## Task 2 - Evidence Guard and Failure Logging
+
+- Created a reusable evidence validation module.
+- Checked evidence references for both graph hops.
+- Validated source card availability, passage and source URL.
+- Passed all five independent evidence guard unit tests.
+- Integrated the evidence guard into the inference pipeline.
+- Resolved the missing source card KeyError.
+- Returned insufficient evidence for incomplete source evidence.
+- Preserved the affected record ID and failure reason.
+- Passed all three backward compatibility tests.
+- Passed all three integrated evidence failure tests.
+- Saved four failure records in day14_failure_log.csv.
+- Verified standalone CLI execution.
+- Confirmed notebook and CLI response equality.
+- Verified previous component fingerprints.
+- Preserved the original graph reasoning implementation.
+- No model retraining was performed.
+- Sealed test data was not evaluated.
+
+### Decision Rule
+
+Return a supported candidate only when every requested
+observable has at least one complete two-hop path with
+the required source evidence.
+
+Otherwise, return insufficient evidence without
+generating an unsupported answer.
+
+### Limitation
+
+Evidence availability checks do not establish semantic
+correctness of the predicted relationships.
+
+Status: PASS

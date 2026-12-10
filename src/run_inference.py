@@ -16,6 +16,11 @@ sys.path.insert(0, str(ROOT / "Output" / "model"))
 from load_baseline import load_baseline, score
 from inference_contract import validate_input, create_response
 from graph_reasoning import build_adjacency, two_hop_lookup
+from evidence_guard import (
+    validate_path_evidence,
+    create_failure_log
+)
+
 
 def initialize_pipeline(root):
 
@@ -223,7 +228,37 @@ def run_inference(
             missing_observables.append(observable_id)
             continue
 
+        supported_paths = []
+        evidence_errors = []
+
         for path in result["paths"]:
+
+            valid_evidence, errors = validate_path_evidence(
+                path, card_index
+            )
+
+            if valid_evidence:
+                supported_paths.append(path)
+            else:
+                evidence_errors.extend(errors)
+
+        if not supported_paths:
+
+            failure = create_failure_log(
+                record,
+                "missing_source_evidence",
+                evidence_errors
+            )
+
+            return create_response(
+                record=record,
+                status="insufficient_evidence",
+                answer="Insufficient evidence",
+                error=failure["failure_reason"] + ": " +
+                      "; ".join(failure["details"])
+            )
+
+        for path in supported_paths:
 
             enriched_path = dict(path)
 

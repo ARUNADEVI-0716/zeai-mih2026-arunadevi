@@ -1,0 +1,33 @@
+{
+  "project_id": "P03",
+  "day": 14,
+  "task": 2,
+  "base_revision": "02790a972df4b22a8783839819ae55926e4fd35d",
+  "evaluation_split": "dev",
+  "implementation": {
+    "new_module": "src/evidence_guard.py",
+    "updated_module": "src/run_inference.py",
+    "graph_reasoning_modified": false,
+    "model_retrained": false
+  },
+  "validation": {
+    "unit_tests": "5/5 PASS",
+    "backward_compatibility": "3/3 PASS",
+    "integrated_evidence_tests": "3/3 PASS",
+    "keyerror_resolved": true,
+    "failure_records": 4,
+    "standalone_cli": "PASS",
+    "notebook_cli_equality": "PASS",
+    "previous_artifact_integrity": "PASS"
+  },
+  "failure_handling": {
+    "missing_second_edge": "insufficient_evidence",
+    "missing_source_card": "insufficient_evidence",
+    "empty_source_passage": "insufficient_evidence",
+    "missing_source_url": "insufficient_evidence",
+    "invalid_input": "invalid_input"
+  },
+  "normal_response_preserved": true,
+  "sealed_test_used": false,
+  "task_status": "PASS"
+}
