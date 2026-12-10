@@ -1,0 +1,26 @@
+{
+  "project_id": "P03",
+  "day": 14,
+  "task": 1,
+  "base_revision": "02790a972df4b22a8783839819ae55926e4fd35d",
+  "selected_failure": "missing_second_edge",
+  "reference_pipeline": "src/run_inference.py",
+  "reference_examples": "Output/examples.jsonl",
+  "reference_baseline": "Output/baseline_edges.csv",
+  "evaluation_split": "dev",
+  "expected_handling": {
+    "complete_path": "supported_candidate",
+    "missing_second_edge": "insufficient_evidence",
+    "missing_source_evidence": "insufficient_evidence",
+    "missing_required_field": "invalid_input"
+  },
+  "requirements": {
+    "require_both_hops": true,
+    "require_source_passages": true,
+    "allow_partial_answer": false,
+    "log_record_id": true,
+    "log_failure_reason": true,
+    "preserve_original_graph": true,
+    "use_sealed_test_data": false
+  }
+}

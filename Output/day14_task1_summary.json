@@ -1,0 +1,41 @@
+{
+  "project_id": "P03",
+  "day": 14,
+  "task": 1,
+  "base_revision": "02790a972df4b22a8783839819ae55926e4fd35d",
+  "evaluation_split": "dev",
+  "selected_failure": "missing_second_edge",
+  "normal_case": {
+    "record_id": "DEMO001",
+    "status": "supported_candidate",
+    "answer": "ChaSTE",
+    "evidence_ids": [
+      "SENT005",
+      "SENT001"
+    ],
+    "validation": "PASS"
+  },
+  "missing_edge_case": {
+    "record_id": "TRACE003",
+    "removed_edge_ids": [
+      "BE002"
+    ],
+    "original_edge_count": 16,
+    "modified_edge_count": 15,
+    "observed_status": "insufficient_evidence",
+    "expected_status": "insufficient_evidence",
+    "validation": "PASS"
+  },
+  "missing_evidence_case": {
+    "record_id": "DEMO001",
+    "removed_sentence_id": "SENT001",
+    "observed_behaviour": "KeyError",
+    "expected_behaviour": "insufficient_evidence",
+    "requires_fix": true
+  },
+  "original_graph_preserved": true,
+  "original_evidence_index_preserved": true,
+  "implementation_modified": false,
+  "sealed_test_used": false,
+  "task_status": "PASS"
+}
