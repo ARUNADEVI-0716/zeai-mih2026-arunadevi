@@ -1,0 +1,36 @@
+{
+  "project_id": "P03",
+  "day": 14,
+  "task": 3,
+  "evaluation_split": "dev",
+  "controlled_evaluation": {
+    "total_cases": 9,
+    "passed_cases": 9,
+    "pass_rate": 1.0,
+    "valid_inputs": 2,
+    "unnecessarily_deferred": 0,
+    "unsafe_acceptances": 0
+  },
+  "development_evaluation": {
+    "total_questions": 4,
+    "complete_two_hop_answers": 4,
+    "two_hop_coverage": 1.0,
+    "previously_supported_inputs": 4,
+    "unnecessarily_deferred": 0,
+    "deferral_rate": 0.0,
+    "previous_answers_preserved": 4
+  },
+  "boundary_validation": {
+    "alternative_valid_path": "PASS",
+    "required_source_missing": "PASS",
+    "partial_answer_prevention": "PASS"
+  },
+  "limitations": [
+    "Evidence coverage does not establish semantic accuracy.",
+    "Known semantic false positive P104 remains unresolved.",
+    "Development evaluation contains four structured questions.",
+    "Controlled failures are not independent unseen test samples."
+  ],
+  "sealed_test_used": false,
+  "task_status": "PASS"
+}

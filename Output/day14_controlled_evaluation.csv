@@ -1,0 +1,10 @@
+record_id,category,scenario,expected_status,observed_status,expected_answer,observed_answer,complete_two_hop_evidence,failure_reason,validation
+D14_T001,normal,complete_two_hop_path,supported_candidate,supported_candidate,ChaSTE,ChaSTE,True,,PASS
+D14_T002,missing_evidence,missing_second_edge,insufficient_evidence,insufficient_evidence,Insufficient evidence,Insufficient evidence,False,Required graph edge is unavailable: OBS_LUNAR_TEMP,PASS
+D14_T003,missing_evidence,missing_source_card,insufficient_evidence,insufficient_evidence,Insufficient evidence,Insufficient evidence,False,missing_source_evidence: Hop 2: missing source card SENT001,PASS
+D14_T004,missing_evidence,empty_source_passage,insufficient_evidence,insufficient_evidence,Insufficient evidence,Insufficient evidence,False,missing_source_evidence: Hop 2: missing sentence in SENT001,PASS
+D14_T005,missing_evidence,missing_source_url,insufficient_evidence,insufficient_evidence,Insufficient evidence,Insufficient evidence,False,missing_source_evidence: Hop 2: missing source_url in SENT001,PASS
+D14_T006,invalid_input,missing_required_field,invalid_input,invalid_input,,,False,['Missing required field: spacecraft_id'],PASS
+D14_T007,borderline,alternative_valid_path,supported_candidate,supported_candidate,Elemental composition,Elemental composition,True,,PASS
+D14_T008,borderline,required_source_missing,insufficient_evidence,insufficient_evidence,Insufficient evidence,Insufficient evidence,False,missing_source_evidence: Hop 1: missing source card SENT036; Hop 1: missing source card SENT036; Hop 2: missing source card SENT036,PASS
+D14_T009,borderline,partial_observable_evidence,insufficient_evidence,insufficient_evidence,Insufficient evidence,Insufficient evidence,False,Required graph edge is unavailable: OBS_LUNAR_TEMP,PASS

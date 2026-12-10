@@ -74,3 +74,41 @@ Evidence availability checks do not establish semantic
 correctness of the predicted relationships.
 
 Status: PASS
+
+## Task 3 - Normal, Borderline and Failure Evaluation
+
+### Controlled Evaluation
+
+- Evaluated nine controlled test cases.
+- All nine cases passed.
+- Preserved both valid controlled inputs.
+- Unnecessarily deferred valid inputs: 0/2.
+- Unsafe acceptances: 0.
+
+### Boundary Evaluation
+
+- D14_T007: Removed SENT037 from APXS evidence.
+  Four candidate paths were reduced to one complete path.
+  The valid answer was preserved.
+
+- D14_T008: Removed essential source card SENT036.
+  The pipeline safely returned insufficient evidence.
+
+- D14_T009: Removed BE002 from a multi-observable query.
+  The pipeline prevented a partial answer.
+
+### Development Evaluation
+
+- Evaluated DEV005, DEV006, DEV007 and DEV008.
+- Preserved all four previous development answers.
+- Complete two-hop evidence coverage: 4/4 (100%).
+- Unnecessarily deferred development inputs: 0/4 (0%).
+
+### Limitations
+
+- Evidence completeness does not guarantee semantic correctness.
+- Known semantic false positive P104 remains unresolved.
+- Controlled tests are derived from development examples.
+- Sealed test data was not evaluated.
+
+Status: PASS

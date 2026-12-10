@@ -1,0 +1,5 @@
+record_id,day13_status,day14_status,day13_answer,day14_answer,path_count,evidence_count,complete_two_hop_evidence,response_unchanged
+DEV005,supported_candidate,supported_candidate,"Thermal conductivity, Temperature","Thermal conductivity, Temperature",2,2,True,True
+DEV006,supported_candidate,supported_candidate,Seismicity,Seismicity,2,2,True,True
+DEV007,supported_candidate,supported_candidate,Elemental composition,Elemental composition,4,3,True,True
+DEV008,supported_candidate,supported_candidate,Elemental composition,Elemental composition,2,3,True,True
