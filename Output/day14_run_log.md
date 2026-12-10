@@ -35,7 +35,7 @@ and records the affected record ID and failure reason.
 
 ### Base Git Revision
 
-02790a972df4b22a8783839819ae55926e4fd35d
+e0d4ae51c888d052f22601bfce076543fd9cf7b4
 
 Status: PASS
 
@@ -112,3 +112,52 @@ Status: PASS
 - Sealed test data was not evaluated.
 
 Status: PASS
+
+## Task 4 - Regression Cases and Reproducibility
+
+### Deliverables
+
+- Documented the final evidence acceptance decision rule.
+- Created nine reusable regression cases.
+- Implemented a standalone regression runner.
+- Reproduced all nine regression cases successfully.
+- Verified deterministic output using SHA-256.
+- Reproduced the historical Day 13 failure using Git.
+- Verified the current safe fallback.
+- Verified sealed test integrity.
+- Prepared the Day 14 handoff.
+
+### Implementation Revision
+
+e0d4ae51c888d052f22601bfce076543fd9cf7b4
+
+### Regression Command
+
+python Output/run_day14_regression.py --cases Output/regression_cases.csv --output Output/day14_regression_results.jsonl
+
+### Regression Output SHA256
+
+be762e5a238be4e42eca7ef6f7917e7b92783849a4607d65002709e843a8e0d3
+
+### Final Results
+
+| Metric | Result |
+|---|---|
+| Controlled evaluation | 9/9 PASS |
+| Regression replay | 9/9 PASS |
+| Structured development coverage | 4/4 (100%) |
+| Unnecessarily deferred development inputs | 0/4 |
+| Unnecessarily deferred controlled inputs | 0/2 |
+| Unsafe controlled acceptances | 0 |
+| Deterministic replay | PASS |
+| Sealed test integrity | PASS |
+
+### Remaining Limitations
+
+- Semantic false positive P104 remains unresolved.
+- Evidence completeness is not semantic accuracy.
+- Sealed test performance has not been evaluated.
+
+Task 4 Status: PASS
+
+Day 14 Status: ALL FOUR TASKS COMPLETED

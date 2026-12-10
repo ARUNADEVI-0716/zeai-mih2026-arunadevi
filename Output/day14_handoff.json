@@ -1,0 +1,68 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "day": 14,
+  "title": "Test Failure Handling",
+  "base_revision": "02790a972df4b22a8783839819ae55926e4fd35d",
+  "implementation_revision": "e0d4ae51c888d052f22601bfce076543fd9cf7b4",
+  "implementation_fingerprints": {
+    "src/evidence_guard.py": "18ad7f96b7704aebc3b2540f3c1105a26ee432380bb45962cb18531199084d28",
+    "src/run_inference.py": "3d673e2d875ce3996b976dd2ffc5e649f4bbb35531c003519f40858ce55b199a",
+    "src/graph_reasoning.py": "b1e926719844fe795d64b51af662670967cab86b78ad4d26a1652166ca7a5dcd"
+  },
+  "selected_model": "linear",
+  "component": "typed_graph_reasoning_with_evidence_guard",
+  "task_status": {
+    "task_1": "PASS",
+    "task_2": "PASS",
+    "task_3": "PASS",
+    "task_4": "PASS"
+  },
+  "development_metrics": {
+    "controlled_cases_passed": 9,
+    "controlled_cases_total": 9,
+    "regression_cases_passed": 9,
+    "regression_cases_total": 9,
+    "complete_two_hop_answers": 4,
+    "total_structured_dev_questions": 4,
+    "two_hop_coverage": 1.0,
+    "unnecessarily_deferred_dev_inputs": 0,
+    "valid_dev_inputs": 4,
+    "unnecessarily_deferred_controlled_inputs": 0,
+    "valid_controlled_inputs": 2,
+    "unsafe_controlled_acceptances": 0
+  },
+  "sample_ids": {
+    "normal": "D14_T001",
+    "missing_edge": "D14_T002",
+    "missing_source": "D14_T003",
+    "alternative_valid_path": "D14_T007",
+    "required_source_missing": "D14_T008",
+    "partial_answer_prevention": "D14_T009",
+    "development": [
+      "DEV005",
+      "DEV006",
+      "DEV007",
+      "DEV008"
+    ]
+  },
+  "reproducibility": {
+    "command": "python Output/run_day14_regression.py --cases Output/regression_cases.csv --output Output/day14_regression_results.jsonl",
+    "regression_output_sha256": "be762e5a238be4e42eca7ef6f7917e7b92783849a4607d65002709e843a8e0d3",
+    "deterministic_replay": true,
+    "historical_failure_reproduced": true
+  },
+  "sealed_test": {
+    "evaluated": false,
+    "integrity_verified": true,
+    "sha256": "031efee06b137b1366351cbe59748f0734e37695eaa6c004d53eff423a4033d0"
+  },
+  "known_limitations": [
+    "Known semantic false positive P104 remains unresolved.",
+    "Evidence completeness does not guarantee semantic correctness.",
+    "Repeated failure reasons may occur.",
+    "Only four structured development questions were evaluated.",
+    "Sealed semantic evaluation remains pending."
+  ],
+  "next_day_ready": true
+}

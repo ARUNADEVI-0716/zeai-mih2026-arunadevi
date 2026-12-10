@@ -1,0 +1,44 @@
+{
+  "project_id": "P03",
+  "day": 14,
+  "component": "evidence_guard",
+  "selected_model": "linear",
+  "decision_policy": {
+    "supported_candidate": [
+      "Input satisfies the inference contract.",
+      "Every requested observable has at least one complete two-hop path.",
+      "Both graph hops contain valid evidence references.",
+      "Both source cards contain a card ID, passage and source URL."
+    ],
+    "insufficient_evidence": [
+      "A required graph edge is unavailable.",
+      "No complete evidence-backed path remains.",
+      "A required source card is missing.",
+      "A required source passage or URL is missing.",
+      "At least one requested observable cannot be supported."
+    ],
+    "invalid_input": [
+      "Required input fields are missing or invalid."
+    ]
+  },
+  "alternative_path_policy": "Discard incomplete paths and retain complete paths.",
+  "partial_answer_policy": "Do not return partial answers when a required observable is unsupported.",
+  "development_results": {
+    "controlled_cases_passed": 9,
+    "controlled_cases_total": 9,
+    "two_hop_coverage_numerator": 4,
+    "two_hop_coverage_denominator": 4,
+    "two_hop_coverage": 1.0,
+    "unnecessarily_deferred_dev_inputs": 0,
+    "valid_dev_inputs": 4,
+    "unnecessarily_deferred_controlled_inputs": 0,
+    "valid_controlled_inputs": 2,
+    "unsafe_controlled_acceptances": 0
+  },
+  "limitations": [
+    "Evidence completeness does not guarantee semantic correctness.",
+    "Known semantic false positive P104 remains unresolved.",
+    "Repeated failure reasons may occur across candidate paths.",
+    "Sealed test performance has not been evaluated."
+  ]
+}
