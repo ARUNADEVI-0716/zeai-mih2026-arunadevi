@@ -116,6 +116,22 @@ with traceable evidence for each relationship.
 - Reproduced all three example responses through standalone execution.
 - Recorded implementation fingerprints and execution commands.
 - Verified previous artifact and sealed test integrity.
+
+### Day 14 - Test Failure Handling
+
+- Identified failure scenarios involving missing graph relationships
+  and missing source evidence.
+- Implemented an evidence guard to validate graph paths and source
+  information before returning answers.
+- Added safe failure handling and structured failure logging.
+- Tested normal, borderline, missing-evidence, and invalid-input cases.
+- Preserved valid alternative paths when other paths contained
+  incomplete evidence.
+- Passed all 9 controlled evaluation cases.
+- Maintained evidence coverage for all 4 structured development questions.
+- Recorded zero unnecessary deferrals across the 4 development questions.
+- Created reusable regression cases and a standalone replay script.
+- Verified deterministic regression results and sealed test integrity.
   
 ## Project Structure
 
@@ -491,6 +507,33 @@ The missing-edge scenario returned insufficient evidence without modifying the o
 | External sealed data isolation | PASS |
 | Sealed test evaluation | Not performed |
 
+## Day 14 - Failure Handling Regression
+
+Run the regression replay:
+
+    python Output/run_day14_regression.py
+
+### Validation Results
+
+| Metric | Result |
+|---|---|
+| Controlled evaluation | 9/9 PASS |
+| Regression replay | 9/9 PASS |
+| Structured development evidence coverage | 4/4 (100%) |
+| Unnecessary development deferrals | 0/4 |
+| Unsafe acceptances in controlled cases | 0 |
+| Deterministic replay | PASS |
+| Sealed query integrity | PASS |
+| Sealed model partition integrity | PASS |
+| Sealed test evaluation | Not performed |
+
+### Known Limitations
+
+- The known P104 semantic false positive remains unresolved.
+- Evidence validation confirms evidence availability and completeness,
+  but does not guarantee semantic correctness.
+- Sealed test semantic review remains pending.
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -562,6 +605,20 @@ The missing-edge scenario returned insufficient evidence without modifying the o
 | Output/day13_reproducibility_manifest.json | Implementation fingerprints and run commands |
 | Output/day13_task4_summary.json | Final reproducibility summary |
 | Output/day13_run_log.md | Day 13 implementation log |
+| Output/day14_failure_spec.json | Selected failure scenarios and expected behaviour |
+| Output/day14_task1_summary.json | Failure identification results |
+| Output/day14_failure_log.csv | Structured failure records and reasons |
+| Output/day14_task2_summary.json | Evidence guard implementation results |
+| Output/day14_controlled_evaluation.csv | Controlled failure evaluation results |
+| Output/day14_dev_evaluation.csv | Development evaluation results |
+| Output/day14_dev_responses.jsonl | Development inference responses |
+| Output/day14_task3_summary.json | Failure handling evaluation summary |
+| Output/day14_decision_rule.json | Evidence validation and response decision rules |
+| Output/regression_cases.csv | Nine reusable regression test cases |
+| Output/run_day14_regression.py | Standalone regression replay script |
+| Output/day14_regression_results.jsonl | Regression replay results |
+| Output/day14_handoff.json | Reproducibility and implementation handoff |
+| Output/day14_run_log.md | Day 14 implementation and validation log |
 
 ## Sealed Evaluation
 
