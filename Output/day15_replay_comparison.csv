@@ -1,0 +1,4 @@
+record_id,scenario,expected_status,observed_status,expected_answer,observed_answer,record_id_match,question_match,status_match,answer_match,expected_complete_evidence,observed_complete_evidence,evidence_match,observable_coverage_valid,no_partial_evidence,exact_output_match,comparison_type,validation
+TRACE001,normal_two_hop,supported_candidate,supported_candidate,ChaSTE,ChaSTE,True,True,True,True,True,True,True,True,True,True,full_output,PASS
+D14_T007,alternative_valid_path,supported_candidate,supported_candidate,Elemental composition,Elemental composition,True,True,True,True,True,True,True,True,True,,regression_contract,PASS
+D14_T002,missing_second_edge,insufficient_evidence,insufficient_evidence,Insufficient evidence,Insufficient evidence,True,True,True,True,False,False,True,True,True,,regression_contract,PASS

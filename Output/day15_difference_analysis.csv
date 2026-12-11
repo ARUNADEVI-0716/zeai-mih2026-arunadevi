@@ -1,0 +1,4 @@
+record_id,scenario,controlled_change,expected_effect,observed_effect,unexpected_difference,corrective_action,validation
+TRACE001,normal_two_hop,None,Return ChaSTE with complete evidence,ChaSTE returned with SENT005 and SENT001,False,Not required,PASS
+D14_T007,alternative_valid_path,Remove SENT037,Retain a complete alternative path,Elemental composition returned with SENT006 and SENT004,False,Not required,PASS
+D14_T002,missing_second_edge,Remove BE002,Return insufficient evidence,Insufficient evidence returned without partial paths or evidence,False,Not required,PASS

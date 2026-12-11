@@ -1,0 +1,46 @@
+{
+  "project_id": "P03",
+  "day": 15,
+  "task": 3,
+  "base_revision": "f92a8bcdcb79274dbde5ad03e9bea1feeed2dadf",
+  "selected_model": "linear_baseline",
+  "records_compared": 3,
+  "records_passed": 3,
+  "historical_exact_matches": 1,
+  "historical_exact_comparisons": 1,
+  "regression_contract_matches": 2,
+  "regression_contract_comparisons": 2,
+  "metrics": {
+    "total_replay_records": 3,
+    "passed_replay_records": 3,
+    "replay_validation_rate": 1.0,
+    "complete_two_hop_answers": 2,
+    "all_replay_coverage_denominator": 3,
+    "all_replay_two_hop_coverage": 0.6666666666666666,
+    "expected_supported_records": 2,
+    "supported_records_with_complete_evidence": 2,
+    "supported_record_coverage": 1.0,
+    "controlled_unsupported_records": 1,
+    "unsafe_acceptances": 0,
+    "unnecessary_deferrals": 0,
+    "deterministic_replay": true,
+    "sealed_test_used": false
+  },
+  "source_traceability": {
+    "evidence_records_verified": 4,
+    "validation": "PASS"
+  },
+  "unexpected_differences": 0,
+  "corrective_graph_changes_required": false,
+  "missing_second_edge_handling": "PASS",
+  "alternative_path_recovery": "PASS",
+  "reproducibility": {
+    "exact_record_match": true,
+    "checksum_match": true,
+    "output_sha256": "b1aa10e5cc15992ede9fd81177b328bd9393e107243dd8e8dbf43d347c77c67c"
+  },
+  "original_graph_preserved": true,
+  "model_retrained": false,
+  "sealed_test_used": false,
+  "validation": "PASS"
+}

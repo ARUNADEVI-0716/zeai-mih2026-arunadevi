@@ -1,0 +1,5 @@
+record_id,hop,edge_id,sentence_id,card_id,passage_match,source_url_match,card_id_match,validation
+TRACE001,1,BE008,SENT005,C005,True,True,True,PASS
+TRACE001,2,BE002,SENT001,C001,True,True,True,PASS
+D14_T007,1,BE010,SENT006,C006,True,True,True,PASS
+D14_T007,2,BE006,SENT004,C004,True,True,True,PASS
