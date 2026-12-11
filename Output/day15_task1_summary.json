@@ -1,0 +1,116 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "day": 15,
+  "task": 1,
+  "base_revision": "f92a8bcdcb79274dbde5ad03e9bea1feeed2dadf",
+  "selected_model": "linear_baseline",
+  "asset_count": 21,
+  "asset_group_counts": {
+    "linear_model": 8,
+    "neural_model": 5,
+    "retrieval_indexes": 8
+  },
+  "asset_inventory": "Output/day15_asset_inventory.csv",
+  "pipeline_dependencies": [
+    {
+      "path": "src/run_inference.py",
+      "sha256": "3d673e2d875ce3996b976dd2ffc5e649f4bbb35531c003519f40858ce55b199a",
+      "size_bytes": 9554
+    },
+    {
+      "path": "src/inference_contract.py",
+      "sha256": "85c669ae6e76a394ecafb79ebb83ce71fa745e47f1e6483c8ba901dfd00c3008",
+      "size_bytes": 2133
+    },
+    {
+      "path": "src/graph_reasoning.py",
+      "sha256": "b1e926719844fe795d64b51af662670967cab86b78ad4d26a1652166ca7a5dcd",
+      "size_bytes": 5645
+    },
+    {
+      "path": "src/evidence_guard.py",
+      "sha256": "18ad7f96b7704aebc3b2540f3c1105a26ee432380bb45962cb18531199084d28",
+      "size_bytes": 1306
+    },
+    {
+      "path": "Output/model/load_baseline.py",
+      "sha256": "16b552dba1ea9717e49e3b442444e759b169dd9bbae2667fca25d6ce6af756d3",
+      "size_bytes": 2932
+    },
+    {
+      "path": "Output/model_dev.csv",
+      "sha256": "f2e5793662889f9cb267b669366abcb1e7bce44895606cb6786e52d3ff7bbf89",
+      "size_bytes": 1500
+    },
+    {
+      "path": "Output/pair_features.csv",
+      "sha256": "9d135839b3aa3ce299f104d6f4e796583f572d17d161207a2579ccf04dc3116f",
+      "size_bytes": 22178
+    },
+    {
+      "path": "Output/baseline_edges.csv",
+      "sha256": "8b7970d1be2f3ee322b57bba7bae482e09728efd992e6d1fa62d514ab02a82aa",
+      "size_bytes": 3149
+    },
+    {
+      "path": "Output/neural_edges.csv",
+      "sha256": "1f4f3dbb99b4205ee461b3bf03aa2dd9d3604c0ea8a4d1d3f1bf4c76f939ab04",
+      "size_bytes": 2956
+    },
+    {
+      "path": "Output/cards.jsonl",
+      "sha256": "4148139e2695924badfbe77a65bfe22bd16ab5821bae07947d5143da95ada737",
+      "size_bytes": 36093
+    },
+    {
+      "path": "Output/day12_component_config.json",
+      "sha256": "a1cd1734f26f6715f454795649d1565e81ab5df08ef19e3bfe586c26f3a3f3ec",
+      "size_bytes": 1920
+    },
+    {
+      "path": "Output/day13_inference_contract.json",
+      "sha256": "31b1a25a2fd9343c5b7d187da06b4c92953df51aa3e0e05546408fee7217d84e",
+      "size_bytes": 1507
+    },
+    {
+      "path": "Output/day14_decision_rule.json",
+      "sha256": "255a30c1fcd46d2eec2ab1ddd5220584ca314d6dacf74ce88cd03b1289840704",
+      "size_bytes": 1704
+    },
+    {
+      "path": "Output/run_day13_pipeline.py",
+      "sha256": "b7d11e7c3defc66d4838917576af5be0cd34ad5e6948fbc502763e9f7b57a4ba",
+      "size_bytes": 4039
+    },
+    {
+      "path": "Output/run_day14_regression.py",
+      "sha256": "808375ae3e34e83ff5085704a09a10719bfd2e9d65535fc9c852946868eaf2f2",
+      "size_bytes": 4168
+    }
+  ],
+  "reference_commands": {
+    "normal_inference": "python src/run_inference.py --input Output/day13_demo_input.json --output Output/day15_normal_cli_output.json",
+    "day13_reference_replay": "python Output/run_day13_pipeline.py --examples Output/examples.jsonl --output Output/day15_day13_reference_replay.jsonl",
+    "day14_reference_regression": "python Output/run_day14_regression.py --cases Output/regression_cases.csv --output Output/day15_day14_reference_replay.jsonl"
+  },
+  "replay_input_file": "Output/day15_replay_inputs.jsonl",
+  "replay_input_count": 3,
+  "replay_record_ids": [
+    "TRACE001",
+    "D14_T007",
+    "D14_T002"
+  ],
+  "expected_status_counts": {
+    "supported_candidate": 2,
+    "insufficient_evidence": 1
+  },
+  "missing_second_edge_case": "D14_T002",
+  "removed_edge_id": "BE002",
+  "evaluation_scope": "development_and_controlled_cases",
+  "sealed_test_used": false,
+  "model_retrained": false,
+  "original_graph_modified": false,
+  "fresh_process_replay_completed": false,
+  "validation": "PASS"
+}
