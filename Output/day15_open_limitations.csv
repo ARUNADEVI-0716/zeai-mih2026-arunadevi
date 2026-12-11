@@ -1,0 +1,10 @@
+limitation_id,area,description,next_step,status
+L01,Dataset size,The development partition contains only 26 candidate relation pairs.,Evaluate generalization using the approved held-out evaluation procedure.,OPEN
+L02,Semantic correctness,Source traceability does not guarantee semantic relation correctness. Day 12 identified P104 as a false positive.,Review semantic relation errors separately from structural evidence validation.,OPEN
+L03,Question interpretation,"The current inference contract uses structured spacecraft, instrument and observable IDs.",Improve natural language entity resolution and question-to-graph mapping.,OPEN
+L04,Evaluation scope,Day 15 replay uses three selected historical and controlled development cases.,Do not interpret replay success as general model accuracy.,OPEN
+L05,Sealed evaluation,The sealed test partition remains unevaluated.,Preserve test protection until evaluation is explicitly authorized.,OPEN
+L06,Retrieval integration,The selected replay pipeline uses saved features and structured inputs. Lexical and dense indexes are retained as supporting assets.,Evaluate end-to-end retrieval integration separately.,OPEN
+L07,Sealed dataset,No carries examples in sealed model partition.,Address through the approved evaluation procedure.,OPEN
+L08,Sealed dataset,Complete two-hop evaluation is unavailable.,Address through the approved evaluation procedure.,OPEN
+L09,Sealed dataset,Original candidate-pair dataset contains held-out annotations.,Address through the approved evaluation procedure.,OPEN

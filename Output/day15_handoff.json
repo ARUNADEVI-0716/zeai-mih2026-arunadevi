@@ -1,0 +1,57 @@
+{
+  "project_id": "P03",
+  "from_day": 15,
+  "to_day": 16,
+  "checkpoint_revision": "754ebb01af6d2bd4c5fe229077d39330df71ff84",
+  "branch": "project-implementation",
+  "selected_model": "linear_baseline",
+  "manifest": "Output/week3_manifest.md",
+  "checkpoint_inventory": "Output/day15_checkpoint_inventory.csv",
+  "replay_command": "python Output/run_day15_replay.py --inputs Output/day15_replay_inputs.jsonl --output Output/day15_replay_outputs.jsonl",
+  "replay_record_ids": [
+    "TRACE001",
+    "D14_T007",
+    "D14_T002"
+  ],
+  "replay_metrics": {
+    "total_replay_records": 3,
+    "passed_replay_records": 3,
+    "replay_validation_rate": 1.0,
+    "complete_two_hop_answers": 2,
+    "all_replay_coverage_denominator": 3,
+    "all_replay_two_hop_coverage": 0.6666666666666666,
+    "expected_supported_records": 2,
+    "supported_records_with_complete_evidence": 2,
+    "supported_record_coverage": 1.0,
+    "controlled_unsupported_records": 1,
+    "unsafe_acceptances": 0,
+    "unnecessary_deferrals": 0,
+    "deterministic_replay": true,
+    "sealed_test_used": false
+  },
+  "replay_output_sha256": "b1aa10e5cc15992ede9fd81177b328bd9393e107243dd8e8dbf43d347c77c67c",
+  "checkpoint_artifact_count": 57,
+  "sealed_integrity": "PASS",
+  "sealed_test_evaluated": false,
+  "open_limitations": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09"
+  ],
+  "next_steps": [
+    "Reuse frozen implementation",
+    "Demonstrate normal two-hop reasoning",
+    "Return both source passages",
+    "Demonstrate alternative path recovery",
+    "Demonstrate missing second edge handling",
+    "Explain metric denominators",
+    "Preserve sealed test protection"
+  ],
+  "validation": "PASS"
+}
