@@ -132,6 +132,21 @@ with traceable evidence for each relationship.
 - Recorded zero unnecessary deferrals across the 4 development questions.
 - Created reusable regression cases and a standalone replay script.
 - Verified deterministic regression results and sealed test integrity.
+
+### Day 15 - Checkpoint the Working Pipeline
+
+- Inventoried 21 fitted and supporting assets with SHA-256 fingerprints.
+- Selected three representative replay records covering normal reasoning, alternative path recovery and missing-second-edge handling.
+- Executed the integrated inference pipeline in a fresh Python process using saved artifacts.
+- Verified all three replay records against their expected results.
+- Validated all four returned source evidence records.
+- Achieved 100% replay validation and 100% coverage among expected-supported records.
+- Recorded overall complete two-hop coverage of 66.67% across three replay inputs, including one intentionally unsupported case.
+- Confirmed deterministic replay through identical JSON outputs and SHA-256 fingerprints.
+- Verified original graph preservation and fitted asset integrity.
+- Verified sealed query and model partition integrity without performing sealed test evaluation.
+- Froze the Week 3 implementation revision and generated the checkpoint manifest.
+- Documented open limitations and prepared the Day 16 handoff.
   
 ## Project Structure
 
@@ -619,6 +634,20 @@ Run the regression replay:
 | Output/day14_regression_results.jsonl | Regression replay results |
 | Output/day14_handoff.json | Reproducibility and implementation handoff |
 | Output/day14_run_log.md | Day 14 implementation and validation log |
+| Output/run_day15_replay.py | Reusable fresh-process replay runner |
+| Output/day15_asset_inventory.csv | Fitted and supporting asset inventory |
+| Output/day15_replay_inputs.jsonl | Representative replay inputs |
+| Output/day15_replay_outputs.jsonl | Fresh-process replay responses |
+| Output/day15_replay_comparison.csv | Expected and observed output comparison |
+| Output/day15_replay_metrics.json | Controlled replay evaluation metrics |
+| Output/day15_reproducibility.json | Deterministic replay verification |
+| Output/day15_checkpoint_inventory.csv | Frozen checkpoint artifact inventory |
+| Output/day15_sealed_integrity.json | Sealed test integrity verification |
+| Output/day15_open_limitations.csv | Remaining project limitations |
+| Output/week3_manifest.md | Week 3 checkpoint manifest |
+| Output/day15_handoff.json | Day 16 handoff |
+| Output/day15_final_run_log.md | Completed Day 15 execution log |
+| Practice/day15_workbook.ipynb | Day 15 practice workbook |
 
 ## Sealed Evaluation
 
