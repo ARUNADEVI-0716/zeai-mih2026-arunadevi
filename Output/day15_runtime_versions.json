@@ -1,0 +1,10 @@
+{
+  "python": "3.11.9",
+  "python_executable": "C:\\Users\\cs212\\Downloads\\day 1 - python and data handling -20261123T052205Z-1-001\\.venv\\Scripts\\python.exe",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "scikit-learn": "1.9.1",
+  "joblib": "1.6.0",
+  "scipy": "1.17.1"
+}

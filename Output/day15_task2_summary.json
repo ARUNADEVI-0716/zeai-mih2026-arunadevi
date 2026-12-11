@@ -1,0 +1,48 @@
+{
+  "project_id": "P03",
+  "day": 15,
+  "task": 2,
+  "base_revision": "f92a8bcdcb79274dbde5ad03e9bea1feeed2dadf",
+  "selected_model": "linear_baseline",
+  "fresh_process": true,
+  "execution_command": "\"C:\\Users\\cs212\\Downloads\\day 1 - python and data handling -20261123T052205Z-1-001\\.venv\\Scripts\\python.exe\" C:\\Users\\cs212\\Downloads\\zeai-mih2026-arunadevi\\Output\\run_day15_replay.py --inputs C:\\Users\\cs212\\Downloads\\zeai-mih2026-arunadevi\\Output\\day15_replay_inputs.jsonl --output C:\\Users\\cs212\\Downloads\\zeai-mih2026-arunadevi\\Output\\day15_replay_outputs.jsonl",
+  "runtime_versions": {
+    "python": "3.11.9",
+    "python_executable": "C:\\Users\\cs212\\Downloads\\day 1 - python and data handling -20261123T052205Z-1-001\\.venv\\Scripts\\python.exe",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "scipy": "1.17.1"
+  },
+  "exit_code": 0,
+  "stderr_empty": true,
+  "records_executed": 3,
+  "record_ids": [
+    "TRACE001",
+    "D14_T007",
+    "D14_T002"
+  ],
+  "observed_status_counts": {
+    "supported_candidate": 2,
+    "insufficient_evidence": 1
+  },
+  "pipeline_summary": {
+    "candidate_count": 26,
+    "predicted_edge_count": 18,
+    "accepted_edge_count": 16,
+    "rejected_edge_count": 2
+  },
+  "asset_integrity": {
+    "verified": 21,
+    "unchanged": 21
+  },
+  "original_graph_preserved": true,
+  "replay_output": "Output/day15_replay_outputs.jsonl",
+  "replay_output_sha256": "b1aa10e5cc15992ede9fd81177b328bd9393e107243dd8e8dbf43d347c77c67c",
+  "model_retrained": false,
+  "sealed_test_used": false,
+  "detailed_output_comparison_completed": false,
+  "validation": "PASS"
+}
