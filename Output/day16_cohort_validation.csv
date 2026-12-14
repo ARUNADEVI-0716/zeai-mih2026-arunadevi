@@ -1,0 +1,14 @@
+check,status
+development_count_26,PASS
+unique_development_ids,PASS
+development_split_only,PASS
+development_family_match,PASS
+registered_ids_match,PASS
+baseline_ids_match,PASS
+neural_ids_match,PASS
+baseline_unique_ids,PASS
+neural_unique_ids,PASS
+baseline_dev_only,PASS
+neural_dev_only,PASS
+no_training_overlap,PASS
+no_sealed_overlap,PASS

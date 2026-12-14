@@ -1,0 +1,131 @@
+{
+  "project_id": "P03",
+  "day": 16,
+  "task": 1,
+  "evaluation_split": "dev",
+  "base_revision": "6b40cd711d187f01c5b0f003499d3c9ec2243b6f",
+  "candidate_revision": "754ebb01af6d2bd4c5fe229077d39330df71ff84",
+  "comparison": {
+    "baseline": "Day 10 NumPy linear classifier",
+    "candidate": "Day 15 frozen linear inference pipeline",
+    "additional_comparison": "Day 11 neural model"
+  },
+  "relation_evaluation": {
+    "denominator": 26,
+    "unit": "candidate relation pair",
+    "classes": [
+      "carries",
+      "measures",
+      "unrelated"
+    ],
+    "record_ids": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P015",
+      "P016",
+      "P017",
+      "P018",
+      "P101",
+      "P102",
+      "P103",
+      "P104",
+      "P105",
+      "P106",
+      "P107",
+      "P108"
+    ],
+    "metrics": [
+      "accuracy",
+      "macro_f1",
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1"
+    ]
+  },
+  "triple_evaluation": {
+    "gold_denominator": 11,
+    "unit": "unique subject-relation-object triple",
+    "deduplicate": true,
+    "metrics": [
+      "complete_triple_matches",
+      "triple_precision",
+      "triple_recall",
+      "triple_f1"
+    ],
+    "precision_denominator": "unique predicted triples",
+    "recall_denominator": "unique gold triples"
+  },
+  "retrieval_evaluation": {
+    "metric": "hit_at_3",
+    "registered_query_count": 12,
+    "query_ids": [
+      "DEV001",
+      "DEV002",
+      "DEV003",
+      "DEV004",
+      "DEV005",
+      "DEV006",
+      "DEV007",
+      "DEV008",
+      "DEV009",
+      "DEV010",
+      "DEV011",
+      "DEV012"
+    ],
+    "selected_method": "dense",
+    "reference_value": 1.0,
+    "source": "Day 9 frozen retrieval evaluation",
+    "recomputed": false,
+    "denominator_policy": "Verify original eligible-query denominator before reporting recomputed Hit@3"
+  },
+  "two_hop_evaluation": {
+    "metric": "complete_two_hop_answer_fraction",
+    "denominator": 4,
+    "query_ids": [
+      "DEV005",
+      "DEV006",
+      "DEV007",
+      "DEV008"
+    ],
+    "require_all_expected_observables": true,
+    "require_both_hops_supported": true,
+    "require_source_evidence": true,
+    "include_unanswered_questions": true,
+    "query_mapping": "manual_structured_mapping",
+    "observable_targets_preselected": true
+  },
+  "development_families": [
+    "F01"
+  ],
+  "training_overlap": 0,
+  "sealed_overlap": 0,
+  "gold_labels_used_for": "evaluation_only",
+  "sealed_test_evaluated": false,
+  "model_retraining": false,
+  "validation": "PASS",
+  "input_fingerprints": {
+    "model_dev.csv": "f2e5793662889f9cb267b669366abcb1e7bce44895606cb6786e52d3ff7bbf89",
+    "model_train.csv": "b78d8b385e5fc54a609cabe11a093a6a73fdb969f5b0950e4c8667f6a3f4eaa4",
+    "split_ids.csv": "1e6236f9d62af389694f5e62edd083d8017e8acdc29615e8eccd917cace9db38",
+    "baseline_predictions.csv": "7ded5deccca2b19756081a0cf858219064ef1243db1ec32e1a43c866fa584f2c",
+    "baseline_edges.csv": "8b7970d1be2f3ee322b57bba7bae482e09728efd992e6d1fa62d514ab02a82aa",
+    "neural_predictions.csv": "8bfdca35adc48c094ee233c1a52b71b2f404b452923b9cb1f5472c3b94601690",
+    "neural_edges.csv": "1f4f3dbb99b4205ee461b3bf03aa2dd9d3604c0ea8a4d1d3f1bf4c76f939ab04",
+    "dev_queries.csv": "370cf8bd713af89f4d67a3161d83816aeb8323e6151ec94e8d5a3f1463be61c5",
+    "day12_two_hop_inputs.csv": "8949b12941ae7160874615a4c465eeaeddb97cae0208fea0d24414d759bfd8d8",
+    "day15_handoff.json": "6b240ffa04bc8c45ccff7ea9bfaad228a2e72a9f96ff0751ee08aaec69da313a",
+    "sealed_manifest.json": "4ee91a5d5042720e21cda70867688b26b4c134f592b9a070a09c08e4668b2d4b"
+  }
+}

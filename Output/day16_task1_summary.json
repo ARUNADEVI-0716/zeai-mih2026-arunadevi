@@ -1,0 +1,25 @@
+{
+  "day": 16,
+  "task": 1,
+  "objective": "Lock metrics, denominator and comparison cohort",
+  "development_pairs": 26,
+  "positive_relation_pairs": 15,
+  "unique_gold_triples": 11,
+  "development_queries": 12,
+  "two_hop_queries": 4,
+  "class_distribution": {
+    "unrelated": 11,
+    "measures": 9,
+    "carries": 6
+  },
+  "cohort_checks_passed": 13,
+  "cohort_checks_total": 13,
+  "baseline_alignment": "PASS",
+  "neural_alignment": "PASS",
+  "training_overlap": 0,
+  "sealed_overlap": 0,
+  "candidate_revision": "754ebb01af6d2bd4c5fe229077d39330df71ff84",
+  "selected_model": "linear_baseline",
+  "sealed_test_evaluated": false,
+  "status": "PASS"
+}
