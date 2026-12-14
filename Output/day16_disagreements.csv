@@ -1,0 +1,5 @@
+pair_id,subject_id,object_id,sentence_id,family_id,actual_relation,split,reference_prediction,baseline_prediction,baseline_confidence,neural_prediction,neural_confidence,baseline_correct,neural_correct,fresh_linear_prediction,fresh_prediction_match,candidate_prediction,candidate_correct,candidate_changed,comparison_outcome
+P015,SC_VIKRAM,OBS_LUNAR_TEMP,SENT005,F01,unrelated,dev,unrelated,measures,0.5094054081687847,measures,0.4551394214865547,False,False,measures,True,unrelated,True,True,candidate_improved
+P101,SC_VIKRAM,INS_ILSA,SENT036,F01,carries,dev,unrelated,carries,0.6148091176822257,unrelated,0.8968369544331388,True,False,carries,True,carries,True,False,both_correct
+P104,INS_CHASTE,OBS_SEISMICITY,SENT036,F01,unrelated,dev,unrelated,measures,0.9067448553923727,measures,0.9936628435205274,False,False,measures,True,measures,False,False,both_incorrect
+P108,SC_PRAGYAN,OBS_ELEMENTAL_COMP,SENT037,F01,unrelated,dev,unrelated,measures,0.6261852038741862,carries,0.43206688216944256,False,False,measures,True,unrelated,True,True,candidate_improved

@@ -1,0 +1,13 @@
+check,status
+all_development_records_grouped,PASS
+pooled_baseline_accuracy_matches,PASS
+pooled_neural_accuracy_matches,PASS
+pooled_candidate_accuracy_matches,PASS
+disagreements_identified,PASS
+remaining_failure_identified,PASS
+failure_source_traceable,PASS
+failure_type_validation_traced,PASS
+failure_source_validation_traced,PASS
+failure_clause_boundary_identified,PASS
+failure_artifacts_saved,PASS
+no_sealed_record_overlap,PASS

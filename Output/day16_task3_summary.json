@@ -1,0 +1,28 @@
+{
+  "day": 16,
+  "task": 3,
+  "objective": "Group-wise evaluation and failure diagnosis",
+  "grouping": "actual_relation",
+  "development_records": 26,
+  "relation_groups": 3,
+  "disagreement_records": 4,
+  "disagreement_ids": [
+    "P015",
+    "P101",
+    "P104",
+    "P108"
+  ],
+  "candidate_improved_records": 2,
+  "candidate_regressed_records": 0,
+  "remaining_candidate_errors": 1,
+  "highest_priority_failure": "P104",
+  "failure_category": "cross_clause_semantic_relation_error",
+  "primary_failure_stage": "model",
+  "contributing_stage": "graph_decision_logic",
+  "model_retrained": false,
+  "decision_logic_modified": false,
+  "sealed_test_evaluated": false,
+  "validation_checks_passed": 12,
+  "validation_checks_total": 12,
+  "status": "PASS"
+}
