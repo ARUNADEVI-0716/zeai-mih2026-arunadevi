@@ -1,0 +1,87 @@
+{
+  "project": "P03 Space Mission Knowledge Graph",
+  "day": 16,
+  "next_day": 17,
+  "base_revision": "6b40cd711d187f01c5b0f003499d3c9ec2243b6f",
+  "frozen_candidate_revision": "754ebb01af6d2bd4c5fe229077d39330df71ff84",
+  "selected_model": "linear_baseline",
+  "evaluation_split": "dev",
+  "evaluation_family": "F01",
+  "relation_record_count": 26,
+  "baseline_accuracy": 0.8846153846153846,
+  "candidate_accuracy": 0.9615384615384616,
+  "candidate_macro_f1": 0.9665831244778612,
+  "candidate_triple_f1": 0.9565217391304348,
+  "complete_two_hop_answers": 4,
+  "two_hop_question_count": 4,
+  "two_hop_answer_fraction": 1.0,
+  "improved_record_ids": [
+    "P015",
+    "P108"
+  ],
+  "regressed_record_ids": [],
+  "remaining_failure_ids": [
+    "P104"
+  ],
+  "highest_priority_failure": {
+    "pair_id": "P104",
+    "edge_id": "BE014",
+    "sentence_id": "SENT036",
+    "expected_relation": "unrelated",
+    "observed_relation": "measures",
+    "category": "cross_clause_semantic_relation_error",
+    "priority": "high"
+  },
+  "proposed_day17_action": "Investigate relation-aware clause-level semantic evidence validation.",
+  "recommended_regression_records": [
+    {
+      "pair_id": "P104",
+      "expected_relation": "unrelated",
+      "purpose": "Correct semantic false positive"
+    },
+    {
+      "pair_id": "P101",
+      "expected_relation": "carries",
+      "purpose": "Preserve valid cross-clause edge"
+    },
+    {
+      "pair_id": "P102",
+      "expected_relation": "measures",
+      "purpose": "Preserve valid same-clause edge"
+    },
+    {
+      "pair_id": "P103",
+      "expected_relation": "unrelated",
+      "purpose": "Preserve correct negative prediction"
+    }
+  ],
+  "next_day_constraints": [
+    "Preserve the Day 16 benchmark.",
+    "Evaluate on development data only.",
+    "Do not reject every cross-clause relationship.",
+    "Measure newly introduced errors.",
+    "Preserve valid two-hop answers.",
+    "Do not tune using sealed test labels."
+  ],
+  "artifact_fingerprints": {
+    "benchmark.csv": "26ddb56baad17a9d27d95bd80c60e5f10343c03487ef8f4cece212f0584150d7",
+    "day16_evaluation_contract.json": "008f2009a226273161b76d8b1d1324222be46ffb33f1c983c16293b66e5ae69a",
+    "day16_comparison_cohort.csv": "b5c743fe71d3bd1a1c5d419ca54639c97570b2aaed1b29721f1b68dd0be9ffef",
+    "day16_paired_predictions.csv": "323f90f720bd28b90170f75b989c6127fa7c27f725b6d6947bb18683a98cc17a",
+    "day16_group_counts.csv": "0fb965fba60d23156ab1b2c4e41e4f02952f6e704bb62ce4b47127e801573fed",
+    "day16_failure_notes.md": "e09c5d3efda6a47d5419922bf5c0d3ab06e6ad3d9b4438f55eea8c76aa35e217",
+    "day16_failure_diagnosis.json": "7efdf1077afb736e1e6d0463045755559dadd693b5ad8bb3372a5192903a7c45",
+    "day16_failure_context.csv": "bfba980026e93f81e80ef0e0337854684e69c63e7199f6ee62fdea2eee12102f",
+    "day16_two_hop_metric.json": "67ab7fc71d61c3f47653b71111043c885b32e4fbe10817aa53bad7aacad07dd9",
+    "day16_candidate_responses.jsonl": "8f25f4c95223c9aac7e56a4a88c76c156ddb4f3e4783bad403aa61ad0dcc8718",
+    "day16_demo_outputs.jsonl": "b1aa10e5cc15992ede9fd81177b328bd9393e107243dd8e8dbf43d347c77c67c",
+    "day16_demo_validation.csv": "53b0457abc3ee1fc107840f238f224d32fcd0920a961d590eb67c0fd4040a081",
+    "day16_sealed_integrity.json": "5471b9fa42915554db0aa6a94704bc4c3e67d100a8e21a5a5f7cf351128c194c",
+    "day16_run_log.md": "23eb9aed12a059f3cc5b67643edc7d88dfdd5bbad1786c197915ffeeca06ec8d"
+  },
+  "sealed_integrity": "PASS",
+  "sealed_test_evaluated": false,
+  "model_retrained": false,
+  "decision_logic_modified": false,
+  "handoff_status": "READY"
+}

@@ -1,0 +1,4 @@
+record_id,scenario,observed_status,response_matches_frozen,pipeline_matches_frozen,original_graph_preserved,validation
+TRACE001,normal_two_hop,supported_candidate,True,True,True,PASS
+D14_T007,alternative_valid_path,supported_candidate,True,True,True,PASS
+D14_T002,missing_second_edge,insufficient_evidence,True,True,True,PASS

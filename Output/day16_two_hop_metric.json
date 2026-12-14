@@ -1,0 +1,19 @@
+{
+  "metric": "fraction_of_answers_with_two_supported_hops",
+  "evaluation_split": "dev",
+  "evaluation_family": "F01",
+  "query_ids": [
+    "DEV005",
+    "DEV006",
+    "DEV007",
+    "DEV008"
+  ],
+  "numerator": 4,
+  "denominator": 4,
+  "fraction": 1.0,
+  "denominator_definition": "All four locked structured development questions, including unanswered or incomplete cases.",
+  "numerator_definition": "Questions with complete answers for all expected observables supported by two valid graph edges and source evidence.",
+  "demonstration_cases_included": false,
+  "sealed_queries_included": false,
+  "end_to_end_natural_language_evaluation": false
+}

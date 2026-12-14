@@ -1,0 +1,4 @@
+relation,record_count,baseline_correct,neural_correct,candidate_correct,baseline_accuracy,neural_accuracy,candidate_accuracy,improved_records,regressed_records,remaining_errors,record_ids,remaining_failure_ids,split,family_id
+carries,6,6,5,6,1.0,0.8333333333333334,1.0,0,0,0,P013;P016;P017;P101;P105;P106,,dev,F01
+measures,9,9,9,9,1.0,1.0,1.0,0,0,0,P001;P002;P004;P006;P007;P009;P010;P102;P107,,dev,F01
+unrelated,11,8,8,10,0.7272727272727273,0.7272727272727273,0.9090909090909091,2,0,1,P003;P005;P008;P011;P012;P014;P015;P018;P103;P104;P108,P104,dev,F01
