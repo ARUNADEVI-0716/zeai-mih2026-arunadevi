@@ -1,0 +1,10 @@
+model,relation,precision,recall,f1,support
+day10_linear_baseline,carries,1.0,1.0,1.0,6
+day10_linear_baseline,measures,0.75,1.0,0.8571428571428571,9
+day10_linear_baseline,unrelated,1.0,0.7272727272727273,0.8421052631578947,11
+day11_neural,carries,0.8333333333333334,0.8333333333333334,0.8333333333333334,6
+day11_neural,measures,0.8181818181818182,1.0,0.9,9
+day11_neural,unrelated,0.8888888888888888,0.7272727272727273,0.8,11
+day15_frozen_candidate,carries,1.0,1.0,1.0,6
+day15_frozen_candidate,measures,0.9,1.0,0.9473684210526315,9
+day15_frozen_candidate,unrelated,1.0,0.9090909090909091,0.9523809523809523,11

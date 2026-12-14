@@ -1,0 +1,7 @@
+metric,day10_saved,day16_recomputed,difference,status
+accuracy,0.8846153846153846,0.8846153846153846,0.0,PASS
+macro_f1,0.899749373433584,0.899749373433584,0.0,PASS
+complete_triple_matches,11.0,11.0,0.0,PASS
+triple_precision,0.7857142857142857,0.7857142857142857,0.0,PASS
+triple_recall,1.0,1.0,0.0,PASS
+triple_f1,0.88,0.88,0.0,PASS

@@ -1,0 +1,17 @@
+pair_id,relation,confidence,subject_id,object_id,subject_type,object_type,sentence_id,family_id,edge_id,source_url,split,run_id,graph_version
+P001,measures,0.753445026263622,INS_CHASTE,OBS_THERMAL_CONDUCTIVITY,Instrument,Observable,SENT001,F01,BE001,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P002,measures,0.7090835834098498,INS_CHASTE,OBS_LUNAR_TEMP,Instrument,Observable,SENT001,F01,BE002,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P004,measures,0.8393079154212928,INS_ILSA,OBS_SEISMICITY,Instrument,Observable,SENT002,F01,BE003,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P006,measures,0.7701850217477928,INS_LP,OBS_PLASMA_DENSITY,Instrument,Observable,SENT003,F01,BE004,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P007,measures,0.7101212195444122,INS_LP,OBS_PLASMA_VARIATION,Instrument,Observable,SENT003,F01,BE005,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P009,measures,0.8612200274054997,INS_APXS,OBS_ELEMENTAL_COMP,Instrument,Observable,SENT004,F01,BE006,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P010,measures,0.837366432719155,INS_LIBS,OBS_ELEMENTAL_COMP,Instrument,Observable,SENT004,F01,BE007,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P013,carries,0.9296072122121802,SC_VIKRAM,INS_CHASTE,Spacecraft,Instrument,SENT005,F01,BE008,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P016,carries,0.869206998720118,SC_PRAGYAN,INS_APXS,Spacecraft,Instrument,SENT006,F01,BE010,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P017,carries,0.8001311450448114,SC_PRAGYAN,INS_LIBS,Spacecraft,Instrument,SENT006,F01,BE011,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P101,carries,0.6148091176822257,SC_VIKRAM,INS_ILSA,Spacecraft,Instrument,SENT036,F01,BE012,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P102,measures,0.8393079154212928,INS_ILSA,OBS_SEISMICITY,Instrument,Observable,SENT036,F01,BE013,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P104,measures,0.9067448553923727,INS_CHASTE,OBS_SEISMICITY,Instrument,Observable,SENT036,F01,BE014,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P105,carries,0.869206998720118,SC_PRAGYAN,INS_APXS,Spacecraft,Instrument,SENT037,F01,BE015,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P106,carries,0.8001311450448114,SC_PRAGYAN,INS_LIBS,Spacecraft,Instrument,SENT037,F01,BE016,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1
+P107,measures,0.8612200274054997,INS_APXS,OBS_ELEMENTAL_COMP,Instrument,Observable,SENT037,F01,BE017,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1

@@ -1,0 +1,5 @@
+query_id,spacecraft_id,instrument_id,expected_observables,supported_observables,status,total_paths,valid_supported_paths,candidate_complete_supported_answer,baseline_complete_supported_answer,neural_complete_supported_answer
+DEV005,SC_VIKRAM,INS_CHASTE,"['OBS_LUNAR_TEMP', 'OBS_THERMAL_CONDUCTIVITY']","['OBS_LUNAR_TEMP', 'OBS_THERMAL_CONDUCTIVITY']",supported_candidate,2,2,True,False,False
+DEV006,SC_VIKRAM,INS_ILSA,['OBS_SEISMICITY'],['OBS_SEISMICITY'],supported_candidate,2,2,True,False,False
+DEV007,SC_PRAGYAN,INS_APXS,['OBS_ELEMENTAL_COMP'],['OBS_ELEMENTAL_COMP'],supported_candidate,4,4,True,False,False
+DEV008,SC_PRAGYAN,INS_LIBS,['OBS_ELEMENTAL_COMP'],['OBS_ELEMENTAL_COMP'],supported_candidate,2,2,True,False,False

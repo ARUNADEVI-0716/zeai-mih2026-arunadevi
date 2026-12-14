@@ -1,0 +1,12 @@
+check,status
+locked_inputs_unchanged,PASS
+checkpoint_integrity,PASS
+same_development_cohort,PASS
+unique_record_ids,PASS
+baseline_metrics_reproduced,PASS
+fresh_linear_predictions_reproduced,PASS
+candidate_edge_accounting,PASS
+all_two_hop_questions_evaluated,PASS
+retrieval_denominator_verified,PASS
+benchmark_files_saved,PASS
+no_sealed_record_overlap,PASS

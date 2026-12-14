@@ -1,0 +1,3 @@
+method,evaluated_queries,hits_at_3,hit_at_3,registered_queries,unsupported_queries,evaluation_split,evaluation_source,fresh_retrieval_execution
+dense,8,8,1.0,12,4,dev,saved_retrieval_results_recomputed_metrics,False
+lexical,8,5,0.625,12,4,dev,saved_retrieval_results_recomputed_metrics,False

@@ -1,0 +1,4 @@
+model,gold_triples,predicted_triples,complete_triple_matches,false_positive_triples,missing_triples,triple_precision,triple_recall,triple_f1
+day10_linear_baseline,11,14,11,3,0,0.7857142857142857,1.0,0.88
+day11_neural,11,13,10,3,1,0.7692307692307693,0.9090909090909091,0.8333333333333333
+day15_frozen_candidate,11,12,11,1,0,0.9166666666666666,1.0,0.9565217391304348
