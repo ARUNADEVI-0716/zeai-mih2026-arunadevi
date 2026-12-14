@@ -147,6 +147,27 @@ with traceable evidence for each relationship.
 - Verified sealed query and model partition integrity without performing sealed test evaluation.
 - Froze the Week 3 implementation revision and generated the checkpoint manifest.
 - Documented open limitations and prepared the Day 16 handoff.
+
+### Day 16 - Benchmark and Diagnose
+
+- Locked the original Day 10 evaluation metrics, denominators and development cohort.
+- Verified record alignment across all 26 development candidate pairs.
+- Verified frozen checkpoint integrity and input fingerprints.
+- Reproduced the original linear baseline predictions and metrics.
+- Compared the linear baseline, neural model and frozen Day 15 candidate.
+- Achieved 96.15% relation accuracy and 96.66% macro F1 with the frozen candidate.
+- Evaluated complete supported two-hop answers across four structured development questions.
+- Performed group-wise evaluation and paired prediction analysis.
+- Corrected two incorrect predictions through existing graph validation without introducing new errors.
+- Identified P104 as the highest-priority remaining semantic relation failure.
+- Traced the failure to the original source passage, model predictions and graph decision logic.
+- Generated benchmark.csv, group counts and detailed failure notes.
+- Reproduced all three frozen demonstration responses in a fresh Python process.
+- Verified sealed query and model partition integrity.
+- Successfully executed the complete notebook in a fresh Jupyter kernel.
+- Passed all 53 validation checks across the four assigned tasks.
+- Preserved the frozen model and decision logic without retraining or modification.
+- Prepared the Day 17 handoff.
   
 ## Project Structure
 
@@ -247,6 +268,22 @@ The standalone replay script reproduces valid-input, missing-field and missing-e
 Controlled edge removal is performed only on a temporary graph copy for validation.
 
 All three example responses were reproduced exactly without retraining the model or modifying the original graph.
+
+## Run the Day 16 Benchmark
+
+Execute the complete benchmark notebook from the project root using PowerShell:
+
+    python -m jupyter nbconvert --to notebook --execute Practice/day16_workbook.ipynb --output day16_replay.ipynb --output-dir "$env:TEMP" --ExecutePreprocessor.timeout=600
+
+The notebook verifies the frozen evaluation cohort, reproduces the baseline metrics, evaluates the frozen candidate and generates the benchmark and failure analysis artifacts.
+
+## Replay the Frozen Candidate Demonstration
+
+    python Output/run_day15_replay.py --inputs Output/day15_replay_inputs.jsonl --output Output/day16_demo_outputs.jsonl
+
+The demonstration covers normal two-hop reasoning, alternative valid path recovery and missing-second-edge handling.
+
+All three responses match the frozen Day 15 outputs without modifying the original graph.
 
 ## Current Results
 
@@ -549,6 +586,175 @@ Run the regression replay:
   but does not guarantee semantic correctness.
 - Sealed test semantic review remains pending.
 
+## Day 16 - Benchmark and Diagnose
+
+### Evaluation Cohort
+
+| Parameter | Value |
+| --- | --- |
+| Evaluation split | Development |
+| Mission family | Chandrayaan-3 (F01) |
+| Relation records | 26 |
+| Unique gold triples | 11 |
+| Structured two-hop questions | 4 |
+| Training overlap | 0 |
+| Sealed overlap | 0 |
+| Selected model | Linear baseline with typed graph reasoning and evidence guard |
+
+### Benchmark Results
+
+| Metric | Day 10 Linear | Day 11 Neural | Frozen Day 15 Candidate |
+| --- | ---: | ---: | ---: |
+| Correct predictions | 23/26 | 22/26 | 25/26 |
+| Relation accuracy | 88.46% | 84.62% | 96.15% |
+| Macro F1 | 89.97% | 84.44% | 96.66% |
+| Unique predicted triples | 14 | 13 | 12 |
+| Complete triple matches | 11/11 | 10/11 | 11/11 |
+| False-positive triples | 3 | 3 | 1 |
+| Missing triples | 0 | 1 | 0 |
+| Triple precision | 78.57% | 76.92% | 91.67% |
+| Triple recall | 100% | 90.91% | 100% |
+| Triple F1 | 88.00% | 83.33% | 95.65% |
+| Complete two-hop answers | 0/4 | 0/4 | 4/4 |
+
+The frozen candidate achieved an accuracy improvement of 7.69 percentage points compared with the original linear baseline.
+
+The baseline and neural two-hop results represent the component-off configuration, where graph joining was not enabled.
+
+The linear baseline predictions were freshly reproduced, while the neural metrics were recomputed from saved predictions.
+
+### Group-wise Evaluation
+
+| Relation | Records | Linear Correct | Neural Correct | Candidate Correct |
+| --- | ---: | ---: | ---: | ---: |
+| carries | 6 | 6 | 5 | 6 |
+| measures | 9 | 9 | 9 | 9 |
+| unrelated | 11 | 8 | 8 | 10 |
+| Total | 26 | 23 | 22 | 25 |
+
+The candidate correctly classified all carries and measures records.
+
+The unrelated class accuracy improved from 72.73% to 90.91%.
+
+The pooled group accuracy matched the overall benchmark accuracy of 25/26 (96.15%).
+
+### Paired Prediction Outcomes
+
+| Outcome | Count |
+| --- | ---: |
+| Both baseline and candidate correct | 23 |
+| Candidate improved | 2 |
+| Candidate regressed | 0 |
+| Both baseline and candidate incorrect | 1 |
+
+The improved records were P015 and P108.
+
+P104 remains the highest-priority semantic relation failure.
+
+### Highest-Priority Failure Diagnosis
+
+| Parameter | Observation |
+| --- | --- |
+| Pair ID | P104 |
+| Edge ID | BE014 |
+| Sentence ID | SENT036 |
+| Expected relation | unrelated |
+| Predicted relation | measures |
+| Linear confidence | 90.67% |
+| Neural confidence | 99.37% |
+| Failure category | Cross-clause semantic relation error |
+| Priority | High |
+
+Both models incorrectly associated ChaSTE with seismicity.
+
+The source passage describes ChaSTE as measuring thermal conductivity and temperature, while ILSA measures seismicity.
+
+The incorrect relationship passed entity type and source-record validation but lacked semantic support.
+
+The primary failure was identified as semantic relation classification, with a contributing limitation in graph decision logic.
+
+Individual feature contributions were not experimentally isolated.
+
+P101 is a valid carries relationship that crosses a semicolon. Therefore, rejecting all cross-clause relationships would introduce unnecessary errors.
+
+### Supported Two-Hop Answer Evaluation
+
+| Metric | Result |
+| --- | --- |
+| Structured development questions | 4 |
+| Complete supported answers | 4 |
+| Supported answer fraction | 100% |
+| Evaluation IDs | DEV005, DEV006, DEV007, DEV008 |
+
+The numerator includes questions with complete answers for all expected observables, supported by both required graph relationships and their source evidence.
+
+The denominator includes all four locked structured development questions, including incomplete or unanswered cases.
+
+The demonstration cases and sealed queries are excluded from this denominator.
+
+This result does not establish end-to-end natural language question-answering accuracy.
+
+### Historical Retrieval Reference
+
+| Metric | Lexical | Dense |
+| --- | ---: | ---: |
+| Answerable development queries | 8 | 8 |
+| Hit@3 successful queries | 5 | 8 |
+| Hit@3 | 62.50% | 100% |
+
+The retrieval metrics were recomputed from previously saved evaluation results. Fresh retrieval execution was not performed.
+
+### Demonstration Verification
+
+| Record ID | Scenario | Observed Status | Validation |
+| --- | --- | --- | --- |
+| TRACE001 | Normal two-hop reasoning | supported_candidate | PASS |
+| D14_T007 | Alternative valid path | supported_candidate | PASS |
+| D14_T002 | Missing second edge | insufficient_evidence | PASS |
+
+The normal demonstration returned ChaSTE as the instrument on Vikram that measures lunar temperature, supported by SENT005 and SENT001.
+
+When the required second edge was removed, the pipeline returned insufficient evidence.
+
+All three fresh demonstration responses matched the frozen Day 15 outputs.
+
+### Day 16 Reproducibility and Integrity
+
+| Validation | Result |
+| --- | --- |
+| Locked development cohort | 26/26 PASS |
+| Baseline prediction reproduction | 26/26 PASS |
+| Frozen input fingerprints | 11/11 PASS |
+| Frozen checkpoint verification | 57/57 validated |
+| Fresh demonstration execution | 3/3 PASS |
+| Frozen response comparison | 3/3 PASS |
+| Original graph preservation | PASS |
+| Sealed query checksum | PASS |
+| Sealed model partition checksum | PASS |
+| Development and sealed overlap | 0 |
+| Fresh notebook execution | PASS |
+| Model retraining | Not performed |
+| Decision logic modification | Not performed |
+| Sealed test evaluation | Not performed |
+
+The checkpoint verification included 56 exact artifact matches and one verified documentation-only update.
+
+### Day 16 Validation Summary
+
+| Task | Checks Passed | Status |
+| --- | ---: | --- |
+| Task 1 - Lock evaluation cohort | 13/13 | PASS |
+| Task 2 - Paired benchmark evaluation | 11/11 | PASS |
+| Task 3 - Group-wise failure diagnosis | 12/12 | PASS |
+| Task 4 - Final benchmark and handoff | 17/17 | PASS |
+| Total | 53/53 | PASS |
+
+All four assigned tasks were completed successfully.
+
+The complete notebook was executed again using a fresh Jupyter kernel, and all 53 validation checks passed.
+
+The Day 17 handoff is ready.
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -648,6 +854,47 @@ Run the regression replay:
 | Output/day15_handoff.json | Day 16 handoff |
 | Output/day15_final_run_log.md | Completed Day 15 execution log |
 | Practice/day15_workbook.ipynb | Day 15 practice workbook |
+| Practice/day15_workbook.ipynb | Day 15 practice workbook |
+| Practice/day16_workbook.ipynb | Day 16 executed practice and implementation notebook |
+| Output/day16_evaluation_contract.json | Locked evaluation metrics, denominators and fingerprints |
+| Output/day16_comparison_cohort.csv | Frozen development comparison records |
+| Output/day16_cohort_validation.csv | Cohort and split validation results |
+| Output/day16_two_hop_cohort.csv | Locked structured two-hop questions |
+| Output/day16_task1_summary.json | Evaluation cohort validation summary |
+| Output/day16_checkpoint_validation.csv | Frozen checkpoint artifact verification |
+| Output/benchmark.csv | Primary Day 16 benchmark deliverable |
+| Output/day16_paired_predictions.csv | Record-level paired prediction comparison |
+| Output/day16_relation_benchmark.csv | Relation classification evaluation |
+| Output/day16_class_benchmark.csv | Class-level precision, recall and F1 |
+| Output/day16_triple_benchmark.csv | Exact directed triple evaluation |
+| Output/day16_question_benchmark.csv | Structured two-hop question evaluation |
+| Output/day16_candidate_accepted_edges.csv | Accepted candidate graph relationships |
+| Output/day16_candidate_rejected_edges.csv | Rejected candidate graph relationships |
+| Output/day16_baseline_reproduction.csv | Original baseline metric verification |
+| Output/day16_retrieval_reference.csv | Historical retrieval metric verification |
+| Output/day16_candidate_responses.jsonl | Candidate development inference responses |
+| Output/day16_task2_validation.csv | Paired benchmark validation results |
+| Output/day16_task2_summary.json | Benchmark execution summary |
+| Output/day16_group_benchmark.csv | Relation group performance comparison |
+| Output/day16_disagreements.csv | Prediction disagreement records |
+| Output/day16_failure_context.csv | Related records from the failure source passage |
+| Output/day16_failure_analysis.csv | Detailed semantic failure analysis |
+| Output/day16_failure_diagnosis.json | Structured diagnosis of P104 |
+| Output/day16_task3_validation.csv | Group-wise evaluation validation |
+| Output/day16_task3_summary.json | Failure diagnosis summary |
+| Output/day16_group_counts.csv | Final group counts and associated record IDs |
+| Output/day16_failure_notes.md | Highest-priority failure and proposed improvement |
+| Output/day16_sealed_integrity.json | Sealed file checksum verification |
+| Output/day16_final_input_validation.csv | Final frozen input integrity verification |
+| Output/day16_demo_outputs.jsonl | Fresh-process demonstration outputs |
+| Output/day16_demo_validation.csv | Frozen demonstration reproducibility results |
+| Output/day16_two_hop_metric.json | Two-hop metric definition and denominator |
+| Output/day16_run_log.md | Execution commands, results and observations |
+| Output/day16_handoff.json | Day 17 handoff and artifact fingerprints |
+| Output/day16_task4_validation.csv | Final benchmark and handoff validation |
+| Output/day16_summary.json | Consolidated Day 16 completion summary |
+| Output/day14_demo_results.jsonl | Day 14 controlled demonstration results |
+| Output/day15_demo_outputs.jsonl | Day 15 frozen demonstration results |
 
 ## Sealed Evaluation
 
@@ -665,6 +912,12 @@ Day 13 verification confirmed that the original sealed query and model partition
 
 The sealed files remain outside the working repository and were not used for inference evaluation or model tuning.
 
+Day 16 verification confirmed that both sealed query and model partition SHA-256 fingerprints remain unchanged.
+
+The development and sealed evaluation cohorts have no overlapping record IDs.
+
+No sealed records were parsed, no sealed predictions were generated, and no sealed test evaluation was performed during benchmarking.
+
 ## Limitations
 
 - The sealed partition contains no carries examples.
@@ -677,8 +930,8 @@ The sealed files remain outside the working repository and were not used for inf
 - Missing-field and missing-edge rejection have been validated, but general unsupported natural language query rejection remains unevaluated.
 - The pretrained embedding model revision is not pinned.
 - Reproducibility has been verified in the current environment.
-- Full notebook reruns and detailed raw-source verification
-  remain pending.
+- The complete Day 16 notebook has been successfully reproduced in a fresh Jupyter kernel.
+- Detailed raw-source verification remains pending.
 
 - Relation models were trained using only 73 candidate pairs.
 - Development evaluation covers a single mission family.
@@ -706,19 +959,43 @@ The sealed files remain outside the working repository and were not used for inf
 - Exact replay validation is limited to three saved inference scenarios.
 - Complete two-hop evidence coverage does not guarantee semantic answer correctness.
 
+- The frozen candidate retains one semantic relation error across the 26 development records.
+- P104 incorrectly associates ChaSTE with seismicity despite high model confidence.
+- Structural graph validation cannot establish clause-level semantic support.
+- Rejecting every cross-clause relationship may remove valid graph edges.
+- Individual feature contributions to the P104 failure have not been experimentally isolated.
+- Historical retrieval metrics were verified without fresh retrieval execution.
+- The 100% supported two-hop answer fraction applies only to the four structured development questions.
+- Generalization to unseen mission families remains unevaluated.
+
 ## Next Stage
 
-Day 14 - Continue Project Implementation
+Day 17 - Investigate the Highest-Priority Failure
 
-- Review the official Day 14 project brief and workbook.
-- Continue using the validated Day 13 inference pipeline.
-- Reuse the selected linear model with typed graph reasoning.
-- Preserve frozen dataset splits and implementation fingerprints.
-- Retain saved example records for regression testing.
-- Review remaining semantic relationship errors.
-- Maintain source traceability and insufficient-evidence handling.
+- Review the official Day 17 project brief and workbook.
+- Reuse the frozen Day 15 candidate and Day 16 benchmark.
+- Investigate the remaining P104 semantic relation failure.
+- Explore relation-aware, clause-level semantic evidence validation.
+- Preserve valid cross-clause relationships such as P101.
+- Preserve valid same-clause relationships such as P102.
+- Retain correct unrelated predictions such as P103.
+- Compare any proposed improvement against the frozen development benchmark.
+- Measure corrected predictions and newly introduced errors.
+- Maintain existing supported two-hop answers.
+- Preserve source traceability and insufficient-evidence handling.
+- Maintain frozen dataset splits and sealed test protection.
 - Evaluate sealed data only when explicitly authorized.
 
-The linear model with typed graph reasoning remains the selected configuration based on development evidence.
+The linear model with typed graph reasoning and evidence validation remains the selected configuration.
 
-The integrated inference pipeline has been validated through standalone execution and exact example replay.
+The frozen candidate achieved 96.15% relation classification accuracy, 96.66% macro F1 and 95.65% triple F1 on the locked development cohort.
+
+All four structured development questions produced complete supported two-hop answers.
+
+All 53 Day 16 validation checks passed, including fresh-kernel reproducibility and sealed test integrity.
+
+No model retraining or decision logic modification was performed during Day 16.
+
+Day 16 Status: COMPLETED
+
+Day 17 Handoff: READY
