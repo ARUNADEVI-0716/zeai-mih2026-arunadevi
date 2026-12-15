@@ -168,6 +168,25 @@ with traceable evidence for each relationship.
 - Passed all 53 validation checks across the four assigned tasks.
 - Preserved the frozen model and decision logic without retraining or modification.
 - Prepared the Day 17 handoff.
+
+### Day 17 - Stress-test One Weakness
+
+- Loaded and verified the frozen Day 16 candidate.
+- Selected missing second-hop relationships as the assigned stress condition.
+- Defined six paired stress cases covering four structured development questions.
+- Reproduced all four original development responses.
+- Removed selected measures relationships from temporary graph copies.
+- Compared original and disturbed decisions, answers and evidence paths.
+- Successfully passed all six controlled stress cases.
+- Recorded four necessary decision changes and zero unnecessary reviews.
+- Preserved both supported answers when alternative evidence paths remained available.
+- Implemented a reusable missing-second-edge transformation module.
+- Prepared a correction proposal with measurable success conditions.
+- Documented the remaining P104 semantic relation weakness.
+- Verified original graph preservation and frozen artifact integrity.
+- Verified the original sealed query checksum without performing sealed evaluation.
+- Successfully executed the complete notebook in a fresh Jupyter kernel.
+- Preserved the frozen model and inference logic without retraining or modification.
   
 ## Project Structure
 
@@ -284,6 +303,22 @@ The notebook verifies the frozen evaluation cohort, reproduces the baseline metr
 The demonstration covers normal two-hop reasoning, alternative valid path recovery and missing-second-edge handling.
 
 All three responses match the frozen Day 15 outputs without modifying the original graph.
+
+## Run the Day 17 Stress Tests
+
+Execute the complete stress-test notebook from the project root using PowerShell:
+
+```powershell
+python -m jupyter nbconvert --to notebook --execute Practice/day17_workbook.ipynb --output day17_replay.ipynb --output-dir "$env:TEMP" --ExecutePreprocessor.timeout=600
+```
+
+The notebook loads the frozen candidate, executes original and disturbed graph inputs, calculates stress-test metrics and generates the correction proposal.
+
+The reusable transformation is available in `src/stress_transform.py`.
+
+The transformation removes selected second-hop relationships from temporary graph copies without modifying the original graph.
+
+The original Day 9 sealed query file must be available in the external Week 2 materials directory for checksum verification.
 
 ## Current Results
 
@@ -755,6 +790,161 @@ The complete notebook was executed again using a fresh Jupyter kernel, and all 5
 
 The Day 17 handoff is ready.
 
+## Day 17 - Stress-test One Weakness
+
+### Stress-test Configuration
+
+| Parameter | Value |
+| --- | --- |
+| Selected model | Linear baseline with typed graph reasoning and evidence guard |
+| Evaluation split | Development |
+| Mission family | Chandrayaan-3 (F01) |
+| Development relation records | 26 |
+| Structured development questions | 4 |
+| Accepted graph edges | 16 |
+| Stress condition | Missing second edge |
+| Paired stress cases | 6 |
+| Model retraining | Not performed |
+| Decision logic modification | Not performed |
+
+The experiment removes selected measures relationships from temporary copies of the accepted graph.
+
+The underlying factual relationships remain unchanged, while query answerability depends on the availability of complete supporting evidence.
+
+### Paired Stress-test Results
+
+| Stress ID | Query ID | Removed Edges | Original Paths | Modified Paths | Modified Decision | Result |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| D17_S001 | DEV005 | BE002 | 2 | 0 | insufficient_evidence | PASS |
+| D17_S002 | DEV006 | BE003 | 2 | 1 | supported_candidate | PASS |
+| D17_S003 | DEV006 | BE003, BE013 | 2 | 0 | insufficient_evidence | PASS |
+| D17_S004 | DEV007 | BE017 | 4 | 2 | supported_candidate | PASS |
+| D17_S005 | DEV007 | BE006, BE017 | 4 | 0 | insufficient_evidence | PASS |
+| D17_S006 | DEV008 | BE007 | 2 | 0 | insufficient_evidence | PASS |
+
+All six original stress inputs produced supported answers.
+
+Four modified inputs correctly returned insufficient evidence because the required second-hop relationships were unavailable.
+
+Two modified inputs preserved their original answers because alternative valid evidence paths remained available.
+
+### Stress-test Evaluation Metrics
+
+| Metric | Result |
+| --- | --- |
+| Total stress cases | 6 |
+| Passed cases | 6/6 |
+| Failed cases | 0 |
+| Decision flips | 4 |
+| Decision flip rate | 66.67% (4/6) |
+| Necessary review rate | 100% (4/4) |
+| Unnecessary review rate | 0% (0/2) |
+| Missed reviews | 0 |
+| Supported answer preservation | 100% (2/2) |
+| Stress-test success rate | 100% (6/6) |
+
+The decision flip rate measures changes between original and disturbed decisions. It does not represent an error rate.
+
+All four observed decision changes were expected and necessary.
+
+The six stress cases form a separate robustness evaluation cohort and do not replace the original four-question two-hop evaluation denominator.
+
+### Missing Second-edge Demonstration
+
+| Parameter | Observation |
+| --- | --- |
+| Stress ID | D17_S001 |
+| Query ID | DEV005 |
+| Spacecraft | Vikram |
+| Instrument | ChaSTE |
+| Original answer | Thermal conductivity, Temperature |
+| First-hop edge | BE008 |
+| Second-hop edges | BE001, BE002 |
+| Removed edge | BE002 |
+| Original status | supported_candidate |
+| Modified status | insufficient_evidence |
+| Failure reason | Required graph edge is unavailable: OBS_LUNAR_TEMP |
+| Validation | PASS |
+
+The original response contained complete supporting evidence for both requested observables.
+
+Removing BE002 prevented the pipeline from supporting the temperature relationship.
+
+The pipeline correctly returned insufficient evidence instead of providing an incomplete answer.
+
+### Alternative Evidence Recovery
+
+For D17_S002, removing BE003 preserved the alternative second-hop relationship BE013.
+
+The pipeline retained the original seismicity answer.
+
+For D17_S004, removing BE017 preserved alternative evidence through BE006.
+
+The pipeline retained the original elemental composition answer.
+
+These results demonstrate that removing one relationship does not necessarily make a query unanswerable when another valid evidence path remains available.
+
+### Reusable Stress Transformation
+
+The reusable transformation is implemented in `src/stress_transform.py`.
+
+The `remove_second_edges()` function:
+
+- Creates a deep copy of the accepted graph edges.
+- Validates the selected edge identifiers.
+- Ensures that only measures relationships are removed.
+- Removes the specified second-hop relationships.
+- Preserves the original graph.
+
+Reusable transformation replay: 6/6 PASS.
+
+### Correction Proposal
+
+No incorrect missing-edge handling behaviour was observed in the six controlled stress cases.
+
+The proposed action is to preserve the existing evidence guard and alternative-path lookup mechanism and include the six stress cases in future regression testing.
+
+The remaining P104 semantic relation error requires a separate improvement.
+
+The proposed correction is relation-aware clause-level semantic validation to determine whether an instrument and observable are associated within the relevant source clause.
+
+| Proposed Success Condition | Target |
+| --- | --- |
+| P104 relation correction | unrelated |
+| Newly introduced development errors | 0 |
+| Development relation accuracy | 26/26 (100%) |
+| Complete supported two-hop answers | 4/4 |
+| Missing-edge regression cases | 6/6 PASS |
+| Necessary review rate | 100% |
+| Unnecessary review rate | 0% |
+| Supported answer preservation | 100% |
+
+These are proposed success conditions, not achieved evaluation results.
+
+The semantic correction has not been implemented or evaluated.
+
+### Day 17 Reproducibility and Integrity
+
+| Validation | Result |
+| --- | --- |
+| Original candidate response replay | 4/4 PASS |
+| Paired stress-test validation | 6/6 PASS |
+| Reusable transformation replay | 6/6 PASS |
+| Original graph preservation | PASS |
+| Day 16 artifact integrity | PASS |
+| Sealed query checksum | PASS |
+| Required artifact validation | 10/10 PASS |
+| Fresh notebook execution | PASS |
+| Model retraining | Not performed |
+| Decision logic modification | Not performed |
+| Sealed test evaluation | Not performed |
+
+All four assigned tasks were completed successfully.
+
+The complete Day 17 notebook was executed in a fresh Jupyter kernel using the existing Python environment.
+
+The results demonstrate correct missing-second-edge handling across the six controlled development cases.
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -895,6 +1085,17 @@ The Day 17 handoff is ready.
 | Output/day16_summary.json | Consolidated Day 16 completion summary |
 | Output/day14_demo_results.jsonl | Day 14 controlled demonstration results |
 | Output/day15_demo_outputs.jsonl | Day 15 frozen demonstration results |
+| Practice/day17_workbook.ipynb | Day 17 executed practice and implementation notebook |
+| src/stress_transform.py | Reusable missing-second-edge transformation |
+| Output/day17_stress_spec.json | Stress condition and experiment specification |
+| Output/stress_pairs.csv | Primary Day 17 paired stress-test deliverable |
+| Output/day17_paired_responses.jsonl | Original and disturbed inference responses |
+| Output/day17_stress_metrics.json | Stress-test evaluation metrics |
+| Output/day17_stress_analysis.csv | Individual stress-case analysis |
+| Output/day17_limitations.csv | Remaining technical limitations |
+| Output/day17_correction_proposal.json | Proposed correction and measurable success conditions |
+| Output/day17_sealed_integrity.json | Sealed query checksum verification |
+| Output/day17_run_log.md | Execution commands, results and reproducibility log |
 
 ## Sealed Evaluation
 
@@ -917,6 +1118,14 @@ Day 16 verification confirmed that both sealed query and model partition SHA-256
 The development and sealed evaluation cohorts have no overlapping record IDs.
 
 No sealed records were parsed, no sealed predictions were generated, and no sealed test evaluation was performed during benchmarking.
+
+Day 17 verification confirmed that the original Day 9 sealed query SHA-256 fingerprint remains unchanged.
+
+All six stress cases were constructed exclusively from the existing development cohort.
+
+No sealed test questions or judgments were used for stress testing, correction proposal development or model tuning.
+
+The sealed query file remains outside the working repository and is required for checksum verification during notebook replay.
 
 ## Limitations
 
@@ -968,34 +1177,45 @@ No sealed records were parsed, no sealed predictions were generated, and no seal
 - The 100% supported two-hop answer fraction applies only to the four structured development questions.
 - Generalization to unseen mission families remains unevaluated.
 
+- Day 17 stress testing covers only six controlled cases from four structured development questions.
+- Only the missing-second-edge disturbance was evaluated during Day 17.
+- The 100% stress-test success rate does not establish robustness against all possible graph disturbances.
+- The proposed clause-level semantic correction has not been implemented or evaluated.
+- The Day 17 notebook has been successfully reproduced in a fresh Jupyter kernel using the existing environment.
+- A completely independent installation from a fresh GitHub clone remains unverified.
+- Sealed query integrity verification depends on the external Week 2 materials directory.
+
 ## Next Stage
 
-Day 17 - Investigate the Highest-Priority Failure
+Day 18 - Pending Official Task Brief
 
-- Review the official Day 17 project brief and workbook.
-- Reuse the frozen Day 15 candidate and Day 16 benchmark.
-- Investigate the remaining P104 semantic relation failure.
-- Explore relation-aware, clause-level semantic evidence validation.
-- Preserve valid cross-clause relationships such as P101.
-- Preserve valid same-clause relationships such as P102.
-- Retain correct unrelated predictions such as P103.
-- Compare any proposed improvement against the frozen development benchmark.
-- Measure corrected predictions and newly introduced errors.
-- Maintain existing supported two-hop answers.
-- Preserve source traceability and insufficient-evidence handling.
+- Review the official Day 18 project brief and workbook.
+- Reuse the frozen candidate and Day 17 stress-test results.
+- Preserve the original development benchmark and evaluation denominators.
+- Retain the six missing-second-edge cases for regression testing.
+- Investigate the proposed semantic relation correction when required by the assigned tasks.
+- Preserve valid relationships and complete supported two-hop answers.
+- Maintain source traceability and insufficient-evidence handling.
+- Verify project dependencies and reproducibility in an independent environment.
 - Maintain frozen dataset splits and sealed test protection.
 - Evaluate sealed data only when explicitly authorized.
 
-The linear model with typed graph reasoning and evidence validation remains the selected configuration.
+The linear baseline with typed graph reasoning and evidence validation remains the selected configuration.
 
-The frozen candidate achieved 96.15% relation classification accuracy, 96.66% macro F1 and 95.65% triple F1 on the locked development cohort.
+The frozen candidate retains 96.15% relation classification accuracy, 96.66% macro F1 and 95.65% triple F1 on the locked development cohort.
 
-All four structured development questions produced complete supported two-hop answers.
+All four original structured development questions produced complete supported two-hop answers.
 
-All 53 Day 16 validation checks passed, including fresh-kernel reproducibility and sealed test integrity.
+All six missing-second-edge stress cases passed.
 
-No model retraining or decision logic modification was performed during Day 16.
+The necessary review rate was 100%, the unnecessary review rate was 0%, and supported answer preservation was 100%.
 
-Day 16 Status: COMPLETED
+The reusable stress transformation, correction proposal and required output artifacts were generated successfully.
 
-Day 17 Handoff: READY
+Fresh-kernel reproducibility and sealed query integrity verification passed.
+
+No model retraining or inference logic modification was performed during Day 17.
+
+Day 17 Status: COMPLETED
+
+Day 18 Preparation: READY
