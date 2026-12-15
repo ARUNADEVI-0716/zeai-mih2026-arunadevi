@@ -1,0 +1,7 @@
+stress_id,query_id,transformation,removed_edges,original_status,disturbed_status,expected_status,original_answer,disturbed_answer,original_path_count,disturbed_path_count,decision_changed,answer_preserved,removed_edge_reused,validation
+D17_S001,DEV005,missing_second_edge,BE002,supported_candidate,insufficient_evidence,insufficient_evidence,"Thermal conductivity, Temperature",Insufficient evidence,2,0,True,False,False,PASS
+D17_S002,DEV006,missing_second_edge,BE003,supported_candidate,supported_candidate,supported_candidate,Seismicity,Seismicity,2,1,False,True,False,PASS
+D17_S003,DEV006,missing_second_edge,BE003;BE013,supported_candidate,insufficient_evidence,insufficient_evidence,Seismicity,Insufficient evidence,2,0,True,False,False,PASS
+D17_S004,DEV007,missing_second_edge,BE017,supported_candidate,supported_candidate,supported_candidate,Elemental composition,Elemental composition,4,2,False,True,False,PASS
+D17_S005,DEV007,missing_second_edge,BE006;BE017,supported_candidate,insufficient_evidence,insufficient_evidence,Elemental composition,Insufficient evidence,4,0,True,False,False,PASS
+D17_S006,DEV008,missing_second_edge,BE007,supported_candidate,insufficient_evidence,insufficient_evidence,Elemental composition,Insufficient evidence,2,0,True,False,False,PASS
