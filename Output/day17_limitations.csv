@@ -1,0 +1,4 @@
+limitation_id,category,observation,current_handling,status
+D17_L001,missing_second_edge,Removing all required second-hop paths makes the query unanswerable.,insufficient_evidence,handled_in_tested_cases
+D17_L002,semantic_relation_error,P104 incorrectly associates ChaSTE with seismicity.,Structural and source validation do not detect this semantic mismatch.,unresolved
+D17_L003,evaluation_coverage,Stress testing covers six controlled cases from four development questions.,development_only_evaluation,limited_coverage

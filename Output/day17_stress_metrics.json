@@ -1,0 +1,16 @@
+{
+  "total_stress_cases": 6,
+  "decision_flips": 4,
+  "decision_flip_rate": 0.6666666666666666,
+  "expected_reviews": 4,
+  "necessary_reviews": 4,
+  "necessary_review_rate": 1.0,
+  "unnecessary_reviews": 0,
+  "unnecessary_review_rate": 0.0,
+  "missed_reviews": 0,
+  "preserved_supported_answers": 2,
+  "supported_answer_preservation_rate": 1.0,
+  "passed_cases": 6,
+  "failed_cases": 0,
+  "stress_test_success_rate": 1.0
+}
