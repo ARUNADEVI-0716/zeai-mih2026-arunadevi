@@ -187,7 +187,112 @@ with traceable evidence for each relationship.
 - Verified the original sealed query checksum without performing sealed evaluation.
 - Successfully executed the complete notebook in a fresh Jupyter kernel.
 - Preserved the frozen model and inference logic without retraining or modification.
-  
+
+## Interactive User Interface — ASTRA-KG
+
+An interactive Streamlit application was developed to provide a user-friendly interface for the existing Space Mission Knowledge Graph inference pipeline.
+
+### Features
+
+- Natural language question input.
+- Automatic conversion of questions into structured JSON records.
+- Integration with the trained linear baseline model.
+- Typed two-hop knowledge graph reasoning.
+- Answer generation with source citations.
+- Visualization of predicted graph relationships.
+- Supporting evidence passages for each graph hop.
+- Inspection of structured JSON input and inference output.
+- Mission dataset overview and dataset split visualization.
+- Insufficient evidence handling and unsupported question validation.
+
+### System Workflow
+
+```mermaid
+flowchart TD
+    A[User Question] --> B[Question Parser]
+    B --> C[Structured JSON Input]
+    C --> D[Frozen Inference Pipeline]
+    D --> E[Typed Graph Reasoning]
+    E --> F[Evidence Validation]
+    F --> G[Answer and Decision Status]
+    G --> H[Streamlit Interface]
+    H --> I[Graph Relationships]
+    H --> J[Evidence and Citations]
+    H --> K[JSON Input and Output]
+```
+
+### Implementation Files
+
+| File | Description |
+|---|---|
+| `app.py` | Streamlit application and inference integration |
+| `src/question_parser.py` | Natural language question processing |
+| `src/ui_query.py` | Query validation and UI adapter |
+| `ui/index.html` | Frontend layout |
+| `ui/style.css` | Interface styling |
+| `ui/app.js` | Frontend interactions and result visualization |
+| `ui/hero.png` | Hero illustration |
+| `ui/missions/` | Five illustrative mission images |
+| `requirements-ui.txt` | Streamlit dependency |
+| `ui_smoke_test.py` | Automated UI backend validation |
+
+### Running the Application
+
+Activate the Python virtual environment and install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-ui.txt
+```
+
+Launch the application:
+
+```bash
+python -m streamlit run app.py
+```
+
+Open `http://localhost:8501` in a browser.
+
+### Example Queries
+
+| Question | Expected Answer or Decision |
+|---|---|
+| What does APXS carried by Pragyan measure? | Elemental composition |
+| What does ILSA carried by Vikram measure? | Seismicity |
+| What does LIBS carried by Pragyan measure? | Elemental composition |
+| Which instrument on Vikram measures lunar temperature? | ChaSTE |
+| What does APXS carried by Vikram measure? | Insufficient evidence |
+| What is the population of Mars? | Unsupported question |
+
+### Validation Results
+
+The UI backend was tested against the existing saved inference pipeline using:
+
+```bash
+python ui_smoke_test.py
+```
+
+| Validation Category | Passed | Failed |
+|---|---:|---:|
+| Supported questions | 4 | 0 |
+| Missing evidence handling | 1 | 0 |
+| Unsupported question rejection | 3 | 0 |
+| Known semantic error review flag | 1 | 0 |
+| **Total** | **9** | **0** |
+
+All nine automated UI backend smoke tests passed.
+
+### Scope and Limitations
+
+- Live inference is restricted to the Chandrayaan-3 development graph.
+- Natural language processing supports defined question patterns rather than unrestricted conversational queries.
+- Answers use locally prepared evidence, not live web searches.
+- The known P104 semantic relation error is flagged for manual review without modifying the original prediction.
+- Mission images are AI-generated illustrations for visual presentation.
+- The trained model, frozen benchmark artifacts and sealed evaluation dataset remain unchanged.
+
+The user interface serves as a presentation and interaction layer over the existing implementation without changing the underlying model or graph reasoning logic.
+
 ## Project Structure
 
 - src/ - Reusable implementation code
