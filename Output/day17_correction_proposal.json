@@ -1,0 +1,53 @@
+{
+  "project_id": "P03",
+  "day": 17,
+  "stress_condition": "missing_second_edge",
+  "observed_results": {
+    "stress_cases": 6,
+    "passed_cases": 6,
+    "decision_flip_rate": 0.6666666666666666,
+    "necessary_reviews": 4,
+    "unnecessary_reviews": 0,
+    "preserved_answers": 2
+  },
+  "missing_edge_correction": {
+    "proposal": "Preserve the existing evidence guard and alternative-path lookup. Add the six paired stress cases to the regression suite.",
+    "reason": "No missing-edge handling failure was observed in the tested cases.",
+    "success_conditions": {
+      "stress_cases_passed": "6/6",
+      "necessary_review_rate": 1.0,
+      "unnecessary_review_rate": 0.0,
+      "supported_answer_preservation_rate": 1.0
+    }
+  },
+  "remaining_semantic_weakness": {
+    "pair_id": "P104",
+    "edge_id": "BE014",
+    "sentence_id": "SENT036",
+    "incorrect_relation": "ChaSTE measures seismicity",
+    "expected_relation": "unrelated",
+    "proposal": "Investigate relation-aware clause-level semantic validation for measures edges. Check whether the instrument and observable are associated within the relevant clause.",
+    "constraints": [
+      "Do not reject all cross-clause relationships.",
+      "Preserve valid carries relationships.",
+      "Use development data only.",
+      "Do not tune using sealed test labels."
+    ],
+    "regression_records": {
+      "P104": "unrelated",
+      "P101": "carries",
+      "P102": "measures",
+      "P103": "unrelated"
+    },
+    "measurable_success_conditions": {
+      "P104_corrected": true,
+      "new_relation_errors": 0,
+      "target_relation_accuracy": 1.0,
+      "complete_two_hop_answers": "4/4",
+      "missing_edge_regression": "6/6"
+    }
+  },
+  "proposal_implemented": false,
+  "model_retrained": false,
+  "sealed_test_evaluated": false
+}
