@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTRA-KG — Space Mission Knowledge Graph</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div id="app-shell" class="relative min-h-[1024px] overflow-x-hidden bg-gradient-to-b from-surface-bright via-surface to-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle sunlit atmospheric light washes for frosted glass refraction -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-32 left-1/4 w-[640px] h-[420px] rounded-full bg-secondary-container/40 blur-3xl"></div>
+      <div class="absolute top-48 -right-24 w-[520px] h-[520px] rounded-full bg-accent/10 blur-3xl"></div>
+      <div class="absolute bottom-24 -left-24 w-[480px] h-[480px] rounded-full bg-secondary-container/30 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Frosted Glass Top Navigation -->
+    <header class="sticky top-0 z-40 px-gutter-md md:px-gutter-xl pt-gutter-md">
+      <nav aria-label="Primary navigation" class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md px-gutter-lg py-3 rounded-full bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_10px_30px_-10px_rgba(0,40,142,0.10)]">
+        <a href="#top" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full pr-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">◉</span>
+          </span>
+          <span class="flex items-baseline gap-2">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">ASTRA-KG</span>
+            <span data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-on-surface-variant">Mission Intelligence</span>
+          </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#demo" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition duration-state-change ease-state-change">Live Query</a>
+          <a href="#missions" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition duration-state-change ease-state-change">Mission Dataset</a>
+          <a class="font-label text-label-lg text-on-surface-variant hover:text-primary" href="#knowledge-base">Knowledge Base</a>
+          <a href="#pipeline" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition duration-state-change ease-state-change">Graph Pipeline</a>
+        </div>
+
+        <a href="#demo" class="mobile-query-link" aria-label="Go to live query">Live Query ↗</a>
+      </nav>
+    </header>
+
+    <main id="top" class="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+      <!-- Hero Section -->
+      <section class="pt-12 pb-16 md:pt-16 md:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="w-fit">
+            <!-- COMPONENT: chip-with-icon -->
+            <a href="#demo" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/60 text-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)] hover:bg-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">✦</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Chandrayaan-3 Interactive Dataset Live</span>
+            </a>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Space Mission Knowledge Graph, grounded in official evidence.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            ASTRA-KG links spacecraft, instruments, and scientific observables using trained relation classification, graph reasoning and source evidence. Try the Chandrayaan-3 development graph in the live workspace.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+            <!-- COMPONENT: button-primary -->
+            <a href="#demo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-on-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_12px_28px_-8px_rgba(0,40,142,0.45)] hover:bg-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">▶</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ask a Question</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#missions" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-lowest/80 backdrop-blur-xl border border-outline-variant/60 text-on-surface shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_8px_20px_-8px_rgba(0,40,142,0.12)] hover:bg-surface-container-lowest hover:border-primary/40 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Mission Dataset</span>
+            </a>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-outline-variant/40">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Project source agencies:</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface px-3 py-1 rounded-full bg-surface-container-lowest/80 border border-outline-variant/40">NASA</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface px-3 py-1 rounded-full bg-surface-container-lowest/80 border border-outline-variant/40">ESA</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface px-3 py-1 rounded-full bg-surface-container-lowest/80 border border-outline-variant/40">ISRO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Glossy Glass Visual -->
+        <div class="lg:col-span-5">
+          <div class="relative p-3 rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_20px_50px_-15px_rgba(0,40,142,0.16)]">
+            <div class="relative overflow-hidden rounded-lg bg-surface-container-low">
+              <img src="hero.png" alt="Translucent frosted-glass orbital spacecraft lens in bright studio light" class="w-full h-72 sm:h-80 object-cover">
+            </div>
+            <div class="mt-3 p-4 rounded-md bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/40 flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">5 mission families in dataset</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Local evidence &amp; predicted graph edges</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container whitespace-nowrap tabular-nums">
+                Development graph
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Chandrayaan-3 Live Query Demo Section -->
+      <section id="demo" class="py-12 md:py-16">
+        <div class="p-6 md:p-10 rounded-xl bg-surface-container-lowest/75 backdrop-blur-2xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_20px_50px_-15px_rgba(0,40,142,0.12)] flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">›_</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Interactive Demo · Chandrayaan-3 Development Dataset</span>
+              </div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Query Vikram, Pragyan, and onboard payloads
+              </h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/50 text-on-surface-variant w-fit">
+              Local prepared evidence · No live web search
+            </span>
+          </div>
+
+          <!-- Query Input Bar -->
+          <form id="demo-query-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col">
+              <span class="sr-only">Ask a question about Chandrayaan-3</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-on-surface-variant pointer-events-none">⌕</span>
+                <input id="demo-query-input" type="search" value="" maxlength="500" autocomplete="off" required placeholder="What does APXS carried by Pragyan measure?" class="w-full pl-11 pr-4 py-3.5 rounded-full bg-surface-container-lowest/95 border border-outline-variant/70 text-on-surface font-body text-body-md placeholder:text-on-surface-variant/70 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_6px_18px_-6px_rgba(0,40,142,0.08)] focus:border-primary focus:ring-2 focus:ring-accent/30 focus:outline-none transition duration-state-change ease-state-change">
+              </div>
+            </label>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_10px_24px_-8px_rgba(0,40,142,0.45)] hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change ease-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">↗</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Run Query</span>
+            </button>
+          </form>
+
+          <!-- Sample Query Chips -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mr-1">Try instrument queries:</span>
+            <button type="button" data-sample-key="chaste" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="sample-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest/90 text-on-surface border border-outline-variant/60 font-label text-label-lg transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">ChaSTE temperature</span>
+            </button>
+            <button type="button" data-sample-key="libs" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="sample-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest/90 border border-outline-variant/60 text-on-surface hover:border-primary/50 font-label text-label-lg transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">LIBS composition</span>
+            </button>
+            <button type="button" data-sample-key="ilsa" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="sample-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest/90 border border-outline-variant/60 text-on-surface hover:border-primary/50 font-label text-label-lg transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">ILSA seismicity</span>
+            </button>
+            <button type="button" data-sample-key="apxs" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="sample-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest/90 border border-outline-variant/60 text-on-surface hover:border-primary/50 font-label text-label-lg transition duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">APXS composition</span>
+            </button>
+          </div>
+
+          <div id="query-help" class="query-help">Try “What does [instrument] carried by [spacecraft] measure?” or “Which instrument on [spacecraft] measures [observable]?”</div>
+          <div id="demo-warning" class="warning-panel" role="alert" hidden></div>
+          <div id="demo-result-question" class="result-question" aria-live="polite"></div>
+          <!-- Output Tabs & Panel -->
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-4 pt-2">
+            <div role="tablist" aria-label="RAG output views" class="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-surface-container-low/90 border border-outline-variant/50 w-fit">
+              <button role="tab" id="tab-answer" aria-selected="true" aria-controls="panel-answer" tabindex="0" class="demo-tab inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">✦</span>
+                <span data-design-text-token="label-lg">Answer &amp; Citations</span>
+              </button>
+              <button role="tab" id="tab-graph" aria-selected="false" aria-controls="panel-graph" tabindex="-1" class="demo-tab inline-flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">⌘</span>
+                <span data-design-text-token="label-lg">Predicted Graph Triples</span>
+              </button>
+              <button role="tab" id="tab-passages" aria-selected="false" aria-controls="panel-passages" tabindex="-1" class="demo-tab inline-flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">▤</span>
+                <span data-design-text-token="label-lg">Evidence Passages</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Answer -->
+            <div role="tabpanel" id="panel-answer" aria-labelledby="tab-answer" tabindex="0" class="p-6 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="demo-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+                  Ready to query
+                </span>
+                <span data-design-text-token="label-sm" id="demo-counts" class="font-label text-label-sm text-on-surface-variant tabular-nums">
+                  No inference run yet
+                </span>
+              </div>
+              <p role="status" aria-live="polite" id="demo-answer-text" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">Enter a supported question or choose an example to run the actual Python inference pipeline.</p>
+              <div class="pt-3 border-t border-outline-variant/40 flex flex-wrap items-center gap-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Source links:</span>
+                <div id="demo-source-url" class="source-links font-mono text-mono-md text-primary">No sources yet</div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Graph Triples -->
+            <div role="tabpanel" id="panel-graph" aria-labelledby="tab-graph" tabindex="0" hidden class="p-6 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Extracted Knowledge Graph Relationships</span>
+              <div id="demo-graph" class="graph-paths"></div><div id="demo-triples-list" class="grid grid-cols-1 md:grid-cols-3 gap-3"><div class="empty">Run a query to display its graph paths.</div></div>
+            </div>
+
+            <!-- Panel 3: Passages -->
+            <div role="tabpanel" id="panel-passages" aria-labelledby="tab-passages" tabindex="0" hidden class="p-6 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Supporting source passages by hop</span>
+              <div id="demo-passage-text" class="evidence-list"><p class="empty">Run a query to inspect both source passages.</p></div>
+            </div>
+          </div>
+          <details id="debug-output" class="json-details" hidden>
+            <summary>Inspect JSON input and output</summary>
+            <div class="json-grid"><div><h3>Structured input</h3><pre id="input-json"></pre></div><div><h3>Inference output</h3><pre id="output-json"></pre></div></div>
+            <button id="download-json" class="download-button" type="button">Download inference JSON ↓</button>
+          </details>
+        </div>
+      </section>
+
+      <!-- Indexed Space Missions Section -->
+      <section id="missions" class="py-12 md:py-16 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Indexed Knowledge Base</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Five mission families in the project dataset
+            </h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md">
+            Training: JWST, Hubble and Perseverance. Development: Chandrayaan-3. Held-out evaluation: Aditya-L1 (not available for live querying). Mission artwork is illustrative, not documentary photography.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Mission 1: Chandrayaan-3 (Featured Active Demo) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-4 p-6 rounded-lg bg-surface-container-lowest/85 backdrop-blur-xl border border-primary/30 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_16px_40px_-12px_rgba(0,40,142,0.16)]">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">ISRO · Active Demo</span>
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">✓</span>
+              </div>
+              <img class="mission-image" src="missions/chandrayaan3.webp" alt="Concept illustration of Vikram lander and Pragyan rover on the Moon" loading="lazy" decoding="async">
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Chandrayaan-3</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vikram Lander &amp; Pragyan Rover</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
+                South-pole thermal, seismic, and elemental composition data from ChaSTE, ILSA, APXS, and LIBS.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-outline-variant/40 flex flex-wrap gap-1.5">
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">ChaSTE</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">ILSA</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">APXS</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">LIBS</span>
+            </div>
+          </article>
+
+          <!-- Mission 2: JWST -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-4 p-6 rounded-lg bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_12px_36px_-12px_rgba(0,40,142,0.10)]">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant">NASA · ESA · CSA</span>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">◈</span>
+              </div>
+              <img class="mission-image" src="missions/jwst.webp" alt="Concept illustration of the James Webb Space Telescope" loading="lazy" decoding="async">
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">James Webb Space Telescope</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sun-Earth L2 Infrared Observatory</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Training mission family; not available for this live inference demo.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-outline-variant/40 flex flex-wrap gap-1.5">
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">NIRCam</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">NIRSpec</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">MIRI</span>
+            </div>
+          </article>
+
+          <!-- Mission 3: Hubble -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-4 p-6 rounded-lg bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_12px_36px_-12px_rgba(0,40,142,0.10)]">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant">NASA · ESA</span>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">◎</span>
+              </div>
+              <img class="mission-image" src="missions/hubble.webp" alt="Concept illustration of the Hubble Space Telescope above Earth" loading="lazy" decoding="async">
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Hubble Space Telescope</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Low Earth Orbit · UV to Near-IR</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Training mission family; not available for this live inference demo.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-outline-variant/40 flex flex-wrap gap-1.5">
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">WFC3</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">COS</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">ACS</span>
+            </div>
+          </article>
+
+          <!-- Mission 4: Mars Perseverance -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-4 p-6 rounded-lg bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_12px_36px_-12px_rgba(0,40,142,0.10)]">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant">NASA</span>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">◇</span>
+              </div>
+              <img class="mission-image" src="missions/perseverance.webp" alt="Concept illustration of Perseverance on Mars" loading="lazy" decoding="async">
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Mars Perseverance Rover</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Jezero Crater Astrobiology</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Training mission family; not available for this live inference demo.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-outline-variant/40 flex flex-wrap gap-1.5">
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">SHERLOC</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">PIXL</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">MOXIE</span>
+            </div>
+          </article>
+
+          <!-- Mission 5: Aditya-L1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-4 p-6 rounded-lg bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_12px_36px_-12px_rgba(0,40,142,0.10)]">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant">ISRO</span>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">☼</span>
+              </div>
+              <img class="mission-image" src="missions/aditya-l1.webp" alt="Concept illustration of the Aditya-L1 solar observatory" loading="lazy" decoding="async">
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Aditya-L1</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sun-Earth L1 Solar Observatory</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Held-out evaluation mission family; excluded from live inference.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-outline-variant/40 flex flex-wrap gap-1.5">
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">VELC</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">SUIT</span>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface">ASPEX</span>
+            </div>
+          </article>
+
+          <!-- Dataset split summary -->
+          <article class="h-full flex flex-col justify-between gap-4 p-6 rounded-lg bg-surface-container-low/80 backdrop-blur-xl border border-outline-variant/50 mission-split-card">
+            <div class="flex flex-col gap-3">
+              <h3 class="font-headline text-title-lg text-on-surface">Dataset split</h3>
+              <div class="mission-split-chart" aria-label="Three training families, one development family, one held-out family">
+                <div class="split-part split-train"></div><div class="split-part split-dev"></div><div class="split-part split-held"></div>
+              </div>
+              <div class="mission-split-row"><span><i class="split-dot split-train"></i>Training</span><strong>3 families</strong></div>
+              <div class="mission-split-row"><span><i class="split-dot split-dev"></i>Development</span><strong>1 family</strong></div>
+              <div class="mission-split-row"><span><i class="split-dot split-held"></i>Held-out</span><strong>1 family</strong></div>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">Only the Chandrayaan-3 development graph is accessible in the query workspace. The held-out evaluation remains protected.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="knowledge-base" class="py-12 md:py-16">
+        <div class="kb-section">
+          <div class="flex flex-col gap-2"><span class="font-label text-label-lg text-primary">Development graph · F01</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg">Explore the active knowledge graph</h2>
+            <p class="font-body text-body-md text-on-surface-variant" id="kb-summary">Loading the existing model and graph…</p></div>
+          <details class="json-details"><summary>Browse predicted graph edges</summary>
+            <div class="table-scroll"><table class="kb-table"><thead><tr><th>Subject</th><th>Relation</th><th>Object</th><th>Edge ID</th></tr></thead><tbody id="kb-rows"></tbody></table></div>
+          </details>
+          <p class="query-help">Predicted edges are experimental candidates. The original graph retains the P104 ChaSTE–seismicity error for transparent review.</p>
+        </div>
+      </section>
+      <!-- How ASTRA-KG Works (Graph RAG Pipeline) -->
+      <section id="pipeline" class="py-12 md:py-16 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Graph RAG Architecture</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            From mission passages to evidence-linked answers
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full p-6 rounded-lg bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_12px_32px_-12px_rgba(0,40,142,0.10)] flex flex-col gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined" aria-hidden="true">▤</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Curate Mission Documents</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Curate source-linked passages from NASA, ESA, and ISRO mission briefs covering spacecraft, payloads, and objectives.
+            </p>
+          </article>
+
+          <article class="h-full p-6 rounded-lg bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_12px_32px_-12px_rgba(0,40,142,0.10)] flex flex-col gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined" aria-hidden="true">⌘</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Build Knowledge Graph</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Extract structured relationships linking rovers, landers, and telescopes to their instruments and measured observables.
+            </p>
+          </article>
+
+          <article class="h-full p-6 rounded-lg bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),0_12px_32px_-12px_rgba(0,40,142,0.10)] flex flex-col gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined" aria-hidden="true">✓</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Return evidence-linked candidates</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Map supported natural-language questions to entity IDs; traverse the predicted development graph and validate source records before returning candidate answers.
+            </p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-8 border-t border-outline-variant/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">ASTRA-KG</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">· Space Mission Knowledge Graph</span>
+      </div>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+        P03 · ZeAI Soft Internship · Arunadevi M
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+
+
+</body></html>
