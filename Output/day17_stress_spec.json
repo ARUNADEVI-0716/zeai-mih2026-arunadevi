@@ -1,0 +1,75 @@
+{
+  "project_id": "P03",
+  "day": 17,
+  "task": 1,
+  "stress_condition": "missing_second_edge",
+  "selected_model": "linear_baseline",
+  "frozen_revision": "754ebb01af6d2bd4c5fe229077d39330df71ff84",
+  "evaluation_split": "dev",
+  "transformation": "Remove selected measures edges from a temporary copy of the accepted graph.",
+  "expected_label_policy": {
+    "factual_relation": "unchanged",
+    "alternative_path_available": "supported_candidate",
+    "no_valid_path": "insufficient_evidence"
+  },
+  "stress_case_count": 6,
+  "expected_review_count": 4,
+  "expected_supported_count": 2,
+  "stress_cases": [
+    {
+      "stress_id": "D17_S001",
+      "query_id": "DEV005",
+      "removed_edges": [
+        "BE002"
+      ],
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "stress_id": "D17_S002",
+      "query_id": "DEV006",
+      "removed_edges": [
+        "BE003"
+      ],
+      "expected_status": "supported_candidate"
+    },
+    {
+      "stress_id": "D17_S003",
+      "query_id": "DEV006",
+      "removed_edges": [
+        "BE003",
+        "BE013"
+      ],
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "stress_id": "D17_S004",
+      "query_id": "DEV007",
+      "removed_edges": [
+        "BE017"
+      ],
+      "expected_status": "supported_candidate"
+    },
+    {
+      "stress_id": "D17_S005",
+      "query_id": "DEV007",
+      "removed_edges": [
+        "BE006",
+        "BE017"
+      ],
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "stress_id": "D17_S006",
+      "query_id": "DEV008",
+      "removed_edges": [
+        "BE007"
+      ],
+      "expected_status": "insufficient_evidence"
+    }
+  ],
+  "day16_artifact_integrity": "PASS",
+  "model_retrained": false,
+  "decision_logic_modified": false,
+  "sealed_test_evaluated": false,
+  "validation": "PASS"
+}
