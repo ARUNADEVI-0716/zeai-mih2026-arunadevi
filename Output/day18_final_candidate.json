@@ -101,5 +101,6 @@
     "Output/day18_two_hop_results.csv": "321de7afa0d7b1fbf0bfeb1117f6c2fbc440353c80e77776a17679ad1effab74",
     "Output/day18_stress_regression.csv": "6293b1842bb51df0387fa78fb966eca89cfa79e9bef28b5ac76bc4d63b6f0cdf"
   },
-  "status": "FROZEN_PENDING_GIT_COMMIT"
+  "status": "FROZEN",
+  "frozen_git_revision": "aa04d6d90c7aae1795033df83edb7d09dd714b3f"
 }
