@@ -1,0 +1,72 @@
+{
+  "project_id": "P03",
+  "project_title": "Space Mission Knowledge Graph",
+  "day": 18,
+  "candidate_id": "P03_D18_final_v1",
+  "frozen_git_revision": "aa04d6d90c7aae1795033df83edb7d09dd714b3f",
+  "selected_setting": "B - Improved",
+  "selected_model": "linear_baseline",
+  "development": {
+    "family": "F01",
+    "pairs": 26,
+    "correct": 26,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "complete_two_hop_answers": "4/4",
+    "stress_regression": "6/6",
+    "new_relation_errors": 0
+  },
+  "sealed_relation_evaluation": {
+    "family": "F05",
+    "pairs": 21,
+    "correct": 21,
+    "accuracy": 1.0,
+    "macro_f1": 0.6666666666666666,
+    "weighted_f1": 1.0,
+    "accepted_edges": 12,
+    "rejected_edges": 0,
+    "class_support": {
+      "carries": 0,
+      "measures": 12,
+      "unrelated": 9
+    }
+  },
+  "sealed_retrieval_evaluation": {
+    "method": "dense",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "ranking_scope": "full_corpus",
+    "total_queries": 12,
+    "answerable_queries_evaluated": 8,
+    "unsupported_queries": 4,
+    "hit_at_1": 0.75,
+    "hit_at_3": 1.0,
+    "mrr_at_3": 0.8541666666666666,
+    "development_ranking_replay": "8/8",
+    "unsupported_rejection_evaluated": false
+  },
+  "evaluation_integrity": {
+    "training_overlap": 0,
+    "development_overlap": 0,
+    "model_retrained": false,
+    "rules_modified_after_freeze": false,
+    "retrieval_index_rebuilt": false,
+    "sealed_integrity": "PASS",
+    "frozen_asset_integrity": "PASS",
+    "retrieval_asset_integrity": "PASS"
+  },
+  "limitations": [
+    "Sealed evaluation contains only 21 relation pairs.",
+    "No carries examples exist in the sealed partition.",
+    "Three-class macro F1 includes the absent carries class.",
+    "Complete sealed two-hop evaluation is unavailable.",
+    "Unsupported question rejection was not evaluated.",
+    "Semantic validation is a clause-level heuristic.",
+    "Evidence validation depends on annotated candidate-pair membership.",
+    "Sealed semantic review remains pending confirmation.",
+    "Retrieval metrics measure evidence retrieval, not final answer correctness.",
+    "Retrieval was evaluated separately using existing Day 9 assets.",
+    "Results do not establish performance on arbitrary unseen missions."
+  ],
+  "sealed_test_evaluated": true,
+  "evaluation_status": "COMPLETED"
+}
