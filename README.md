@@ -188,6 +188,28 @@ with traceable evidence for each relationship.
 - Successfully executed the complete notebook in a fresh Jupyter kernel.
 - Preserved the frozen model and inference logic without retraining or modification.
 
+### Day 18 - Select and Evaluate the Final Model
+
+- Reviewed the Day 17 correction proposal and remaining semantic relation error.
+- Selected relation-aware clause-level semantic validation.
+- Implemented a reusable semantic validation module for `measures` relationships.
+- Compared the original and improved pipelines using the same 26 development candidate pairs.
+- Corrected the remaining P104 semantic relation error without introducing new errors.
+- Improved development relation accuracy from 96.15% to 100%.
+- Preserved all four complete supported two-hop development answers.
+- Successfully passed all six missing-second-edge stress regression cases.
+- Selected the improved linear model with typed graph reasoning, evidence validation and semantic validation.
+- Froze the final candidate configuration and recorded 24 asset fingerprints.
+- Evaluated the frozen candidate using the original 21 sealed relation pairs.
+- Achieved 100% sealed relation accuracy and 100% weighted F1.
+- Reproduced all eight reference development dense retrieval rankings.
+- Evaluated the existing dense retrieval method separately using sealed queries.
+- Achieved 100% Hit@3 for all eight answerable sealed queries.
+- Generated final evaluation metrics, classification reports and the final summary.
+- Verified frozen candidate, sealed data and retrieval index integrity.
+- Successfully verified all 12 final deliverables.
+- Preserved the frozen candidate without model retraining or post-evaluation tuning.
+
 ## Interactive User Interface — ASTRA-KG
 
 An interactive Streamlit application was developed to provide a user-friendly interface for the existing Space Mission Knowledge Graph inference pipeline.
@@ -287,7 +309,7 @@ All nine automated UI backend smoke tests passed.
 - Live inference is restricted to the Chandrayaan-3 development graph.
 - Natural language processing supports defined question patterns rather than unrestricted conversational queries.
 - Answers use locally prepared evidence, not live web searches.
-- The known P104 semantic relation error is flagged for manual review without modifying the original prediction.
+- The Day 17 UI implementation flags the known P104 semantic relation error for manual review. The Day 18 final candidate corrects this error through clause-level semantic validation, but integration of the improved candidate with the existing UI requires verification.
 - Mission images are AI-generated illustrations for visual presentation.
 - The trained model, frozen benchmark artifacts and sealed evaluation dataset remain unchanged.
 
@@ -424,6 +446,32 @@ The reusable transformation is available in `src/stress_transform.py`.
 The transformation removes selected second-hop relationships from temporary graph copies without modifying the original graph.
 
 The original Day 9 sealed query file must be available in the external Week 2 materials directory for checksum verification.
+
+### Day 18 Final Candidate and Evaluation
+
+The Day 18 implementation is available in `Practice/day18_workbook.ipynb`.
+
+The final candidate reuses the saved linear baseline model and training-fitted preprocessing with additional clause-level semantic validation.
+
+Reusable implementation modules:
+
+| File | Purpose |
+|---|---|
+| `src/semantic_guard.py` | Relation-aware clause-level semantic validation |
+| `src/final_pipeline.py` | Improved inference pipeline |
+| `src/final_evaluation.py` | Partition-level relation evaluation |
+
+The frozen candidate configuration is available in `Output/day18_final_candidate.json`.
+
+The consolidated evaluation results are available in `Output/day18_final_summary.json`.
+
+The original sealed model partition and query files are maintained outside the working repository.
+
+Sealed relation and retrieval evaluations have already been completed. Execution markers prevent accidental repeated sealed evaluation.
+
+The complete Day 18 notebook should not be executed again without an explicitly authorized evaluation protocol.
+
+Individual sealed predictions and ground-truth labels are retained locally and excluded from Git tracking.
 
 ## Current Results
 
@@ -1050,6 +1098,150 @@ The complete Day 17 notebook was executed in a fresh Jupyter kernel using the ex
 
 The results demonstrate correct missing-second-edge handling across the six controlled development cases.
 
+### Day 18 - Final Model Selection and Evaluation
+
+#### Final Candidate Configuration
+
+| Parameter | Value |
+|---|---|
+| Selected setting | B - Improved |
+| Selected model | Linear baseline |
+| Second component | Typed graph reasoning |
+| Evidence validation | Enabled |
+| Semantic validation | Enabled |
+| Prediction strategy | Argmax |
+| Development family | Chandrayaan-3 (F01) |
+| Sealed family | Aditya-L1 (F05) |
+| Frozen asset fingerprints | 24 |
+| Model retraining | Not performed |
+| Post-evaluation tuning | Not performed |
+
+**Frozen Git revision:** `aa04d6d90c7aae1795033df83edb7d09dd714b3f`
+
+#### Development Performance Comparison
+
+| Metric | Original Candidate | Improved Candidate |
+|---|---:|---:|
+| Evaluated relation pairs | 26 | 26 |
+| Correct predictions | 25 | 26 |
+| Relation accuracy | 96.15% | 100% |
+| Macro F1 | 0.966583 | 1.000000 |
+| Accepted edge records | 16 | 15 |
+| Rejected edge records | 2 | 3 |
+| Complete supported two-hop answers | 4/4 | 4/4 |
+
+The improved candidate corrected P104 by rejecting the semantically unsupported ChaSTE-to-seismicity relationship.
+
+The additional validation applies to `measures` relationships and checks whether explicitly identified entities occur within the same relevant clause.
+
+Valid `carries` relationships are preserved.
+
+No new development relation errors were introduced.
+
+#### Stress Regression Validation
+
+| Metric | Result |
+|---|---:|
+| Total stress cases | 6 |
+| Passed cases | 6/6 |
+| Failed cases | 0 |
+| Necessary reviews | 4/4 |
+| Unnecessary reviews | 0/2 |
+| Supported answer preservation | 2/2 |
+| Stress regression success rate | 100% |
+
+The semantic improvement preserved the existing missing-edge handling and alternative evidence recovery capabilities.
+
+#### Sealed Relation Evaluation
+
+The final candidate was frozen before evaluating the original sealed relation partition.
+
+| Metric | Result |
+|---|---:|
+| Sealed relation pairs | 21 |
+| Correct predictions | 21 |
+| Incorrect predictions | 0 |
+| Relation accuracy | 100% |
+| Macro F1 | 0.666667 |
+| Weighted F1 | 1.000000 |
+| Accepted edge records | 12 |
+| Rejected edge records | 0 |
+| Sealed-training pair-ID overlap | 0 |
+| Sealed-development pair-ID overlap | 0 |
+
+#### Sealed Class-wise Evaluation
+
+| Relation | Support | Correct Predictions |
+|---|---:|---:|
+| carries | 0 | 0 |
+| measures | 12 | 12 |
+| unrelated | 9 | 9 |
+| Total | 21 | 21 |
+
+The fixed three-class macro F1 calculation assigns zero F1 to the absent `carries` class.
+
+Therefore, the sealed macro F1 is 0.666667 despite all available relation predictions being correct.
+
+#### Sealed Confusion Matrix
+
+| Actual / Predicted | carries | measures | unrelated |
+|---|---:|---:|---:|
+| carries | 0 | 0 | 0 |
+| measures | 0 | 12 | 0 |
+| unrelated | 0 | 0 | 9 |
+
+#### Dense Retrieval Evaluation
+
+The existing all-MiniLM-L6-v2 dense retrieval method was evaluated separately using the saved sentence embeddings.
+
+All eight reference development rankings were reproduced exactly before sealed retrieval evaluation.
+
+The evaluation uses normalized embeddings and full-corpus similarity ranking.
+
+| Metric | Development | Sealed |
+|---|---:|---:|
+| Total queries | 12 | 12 |
+| Answerable queries evaluated | 8 | 8 |
+| Hit@1 | 75% | 75% |
+| Hit@3 | 100% | 100% |
+| MRR@3 | 0.833333 | 0.854167 |
+
+All eight answerable sealed queries retrieved acceptable evidence within the top three results.
+
+The four unsupported sealed queries were processed, but unsupported-question rejection was not evaluated.
+
+No retrieval index rebuilding or embedding model fine-tuning was performed.
+
+#### Final Performance Comparison
+
+| Metric | Development | Sealed |
+|---|---:|---:|
+| Relation accuracy | 100% | 100% |
+| Macro F1 | 1.000000 | 0.666667 |
+| Retrieval Hit@1 | 75% | 75% |
+| Retrieval Hit@3 | 100% | 100% |
+| Retrieval MRR@3 | 0.833333 | 0.854167 |
+
+These results measure relation classification and evidence retrieval separately. They do not establish unrestricted end-to-end natural language question-answering accuracy.
+
+#### Day 18 Reproducibility and Integrity
+
+| Validation | Result |
+|---|---|
+| Frozen candidate asset integrity | 24/24 PASS |
+| Sealed model partition checksum | PASS |
+| Sealed query checksum | PASS |
+| Retrieval index integrity | 7/7 PASS |
+| Development retrieval ranking replay | 8/8 PASS |
+| Final deliverable verification | 12/12 PASS |
+| Post-evaluation asset changes | None |
+| Model retraining | Not performed |
+| Post-evaluation tuning | Not performed |
+| Sealed relation evaluation | COMPLETED |
+| Sealed retrieval evaluation | COMPLETED |
+
+All four Day 18 technical tasks were completed successfully.
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -1201,126 +1393,136 @@ The results demonstrate correct missing-second-edge handling across the six cont
 | Output/day17_correction_proposal.json | Proposed correction and measurable success conditions |
 | Output/day17_sealed_integrity.json | Sealed query checksum verification |
 | Output/day17_run_log.md | Execution commands, results and reproducibility log |
+| `Practice/day18_workbook.ipynb` | Day 18 practice and implementation notebook |
+| `src/semantic_guard.py` | Reusable clause-level semantic validation |
+| `src/final_pipeline.py` | Improved inference pipeline |
+| `src/final_evaluation.py` | Reusable partition-level evaluation |
+| `Output/day18_improvement_spec.json` | Selected improvement and acceptance criteria |
+| `Output/day18_task1_summary.json` | Improvement selection summary |
+| `Output/day18_relation_comparison.csv` | Original and improved relation comparison |
+| `Output/day18_development_metrics.csv` | Development performance metrics |
+| `Output/day18_semantic_audit.csv` | Semantic validation audit |
+| `Output/day18_two_hop_results.csv` | Development two-hop evaluation |
+| `Output/day18_stress_regression.csv` | Stress regression results |
+| `Output/day18_final_accepted_edges.csv` | Final accepted development relationships |
+| `Output/day18_final_rejected_edges.csv` | Final rejected development relationships |
+| `Output/day18_final_candidate.json` | Frozen final candidate configuration |
+| `Output/day18_final_metrics.csv` | Final relation evaluation metrics |
+| `Output/day18_final_retrieval_metrics.csv` | Development and sealed retrieval metrics |
+| `Output/day18_sealed_class_report.csv` | Aggregate sealed classification report |
+| `Output/day18_sealed_confusion_matrix.csv` | Sealed evaluation confusion matrix |
+| `Output/day18_sealed_execution.json` | Sealed relation evaluation execution record |
+| `Output/day18_sealed_retrieval_execution.json` | Sealed retrieval evaluation execution record |
+| `Output/day18_final_summary.json` | Consolidated final evaluation summary |
 
 ## Sealed Evaluation
 
-The sealed evaluation contains 12 questions and 21 candidate
-relation pairs from the held-out Aditya-L1 mission family.
+The sealed evaluation contains 12 questions and 21 candidate relation pairs from the held-out Aditya-L1 mission family.
 
-Private evaluation files are maintained outside the working
-repository. Their revision, counts and SHA-256 fingerprints
-are recorded in the sealed manifest.
+Private evaluation files are maintained outside the working repository. Their revision, counts and SHA-256 fingerprints are recorded in `Output/sealed_manifest.json`.
 
-Sealed questions and judgments must not be used for training,
-retrieval tuning or prompt construction.
+Sealed questions and judgments must not be used for training, retrieval tuning or prompt construction.
 
-Day 13 verification confirmed that the original sealed query and model partition SHA-256 fingerprints remain unchanged.
+During Days 9–17, the sealed evaluation data was protected from model selection and development evaluation.
 
-The sealed files remain outside the working repository and were not used for inference evaluation or model tuning.
+On Day 18, the improved final candidate was selected using development data and frozen before sealed evaluation.
 
-Day 16 verification confirmed that both sealed query and model partition SHA-256 fingerprints remain unchanged.
+The frozen candidate was evaluated on all 21 sealed relation pairs without model retraining or decision-rule modification.
 
-The development and sealed evaluation cohorts have no overlapping record IDs.
+### Sealed Evaluation Results
 
-No sealed records were parsed, no sealed predictions were generated, and no sealed test evaluation was performed during benchmarking.
+| Metric | Result |
+|---|---:|
+| Relation pairs evaluated | 21 |
+| Correct predictions | 21 |
+| Relation accuracy | 100% |
+| Macro F1 | 0.666667 |
+| Weighted F1 | 1.000000 |
+| Total retrieval queries | 12 |
+| Answerable retrieval queries evaluated | 8 |
+| Retrieval Hit@1 | 75% |
+| Retrieval Hit@3 | 100% |
+| Retrieval MRR@3 | 0.854167 |
 
-Day 17 verification confirmed that the original Day 9 sealed query SHA-256 fingerprint remains unchanged.
+The sealed partition contains no `carries` examples. Complete sealed two-hop answering and unsupported-question rejection remain unevaluated.
 
-All six stress cases were constructed exclusively from the existing development cohort.
+The existing dense retrieval method was evaluated separately without rebuilding the index or fine-tuning the embedding model.
 
-No sealed test questions or judgments were used for stress testing, correction proposal development or model tuning.
+Post-evaluation verification confirmed that the original sealed query and model partition SHA-256 fingerprints remained unchanged.
 
-The sealed query file remains outside the working repository and is required for checksum verification during notebook replay.
+All frozen candidate asset fingerprints and retrieval index checksums were verified successfully.
+
+Individual sealed predictions and ground-truth labels are retained locally and excluded from Git tracking. Aggregate evaluation metrics and execution records are available in the repository.
+
+No post-evaluation tuning was performed.
+
+**Sealed relation evaluation: COMPLETED**
+
+**Sealed retrieval evaluation: COMPLETED**
 
 ## Limitations
 
-- The sealed partition contains no carries examples.
+- The relation models were trained using only 73 candidate pairs.
+- Development evaluation covers a single mission family with 26 relation pairs.
+- Sealed relation evaluation covers a single held-out mission family with 21 relation pairs.
+- The sealed partition contains no `carries` examples.
 - Complete sealed two-hop evaluation is unavailable.
+- Unsupported-question rejection was not evaluated on sealed queries.
 - Private sealed semantic review remains unconfirmed.
 - Predicted-graph leakage verification remains pending.
 - Upstream annotation independence is not fully verified.
 - Original candidate-pair data contains held-out annotations.
+- Evidence validation depends on annotated candidate-pair membership.
 - Training-only TF-IDF may miss unseen mission-specific terms.
-- Missing-field and missing-edge rejection have been validated, but general unsupported natural language query rejection remains unevaluated.
-- The pretrained embedding model revision is not pinned.
-- Reproducibility has been verified in the current environment.
-- The complete Day 16 notebook has been successfully reproduced in a fresh Jupyter kernel.
-- Detailed raw-source verification remains pending.
-
-- Relation models were trained using only 73 candidate pairs.
-- Development evaluation covers a single mission family.
 - Binary bag-of-words features discard word order.
-- The neural model shows possible overfitting.
-- The neural model does not outperform the linear baseline overall.
-- High prediction confidence does not guarantee correctness.
-- Multi-instrument sentences can cause relation association errors.
-- Predicted graph edges require semantic review.
-- Sealed test model performance remains unknown.
-
-
-- Typed validation cannot identify all semantic errors.
-- P104 remains an incorrect ChaSTE-to-seismicity relationship.
-- The neural model misses the Vikram-to-ILSA relationship.
-- Source traceability does not guarantee semantic correctness.
-- Two-hop evaluation uses manually structured query inputs.
-- Observable targets are specified before graph traversal.
-- Only four two-hop development questions were evaluated.
-- The results do not establish end-to-end natural language QA accuracy.
-
-- The integrated inference pipeline requires structured entity IDs.
-- Natural language entity mapping is not automated.
-- Controlled graph-edge removal is used only for reproducibility testing.
-- Exact replay validation is limited to three saved inference scenarios.
-- Complete two-hop evidence coverage does not guarantee semantic answer correctness.
-
-- The frozen candidate retains one semantic relation error across the 26 development records.
-- P104 incorrectly associates ChaSTE with seismicity despite high model confidence.
-- Structural graph validation cannot establish clause-level semantic support.
-- Rejecting every cross-clause relationship may remove valid graph edges.
-- Individual feature contributions to the P104 failure have not been experimentally isolated.
-- Historical retrieval metrics were verified without fresh retrieval execution.
-- The 100% supported two-hop answer fraction applies only to the four structured development questions.
-- Generalization to unseen mission families remains unevaluated.
-
-- Day 17 stress testing covers only six controlled cases from four structured development questions.
-- Only the missing-second-edge disturbance was evaluated during Day 17.
-- The 100% stress-test success rate does not establish robustness against all possible graph disturbances.
-- The proposed clause-level semantic correction has not been implemented or evaluated.
-- The Day 17 notebook has been successfully reproduced in a fresh Jupyter kernel using the existing environment.
-- A completely independent installation from a fresh GitHub clone remains unverified.
-- Sealed query integrity verification depends on the external Week 2 materials directory.
+- The pretrained embedding model revision is not pinned.
+- Detailed raw-source verification remains pending.
+- The neural model shows possible overfitting and does not outperform the linear baseline overall.
+- High prediction confidence does not guarantee semantic correctness.
+- Source traceability does not independently guarantee semantic correctness.
+- The P104 semantic relation error was corrected on Day 18 using clause-level semantic validation.
+- Clause-level semantic validation remains heuristic-based and may reject valid cross-clause relationships.
+- Individual feature contributions to the original P104 failure have not been experimentally isolated.
+- Predicted graph relationships require further semantic review.
+- Two-hop evaluation uses manually structured query inputs with predefined observable targets.
+- Only four structured development two-hop questions were evaluated.
+- The natural language interface supports defined question patterns rather than unrestricted conversational queries.
+- Retrieval success does not independently establish final answer correctness.
+- The six controlled stress cases cover only missing-second-edge disturbances.
+- Controlled stress-test success does not establish robustness against all possible graph disturbances.
+- Exact historical replay validation is limited to three saved inference scenarios.
+- The Day 18 final candidate has not yet been verified through a completely independent installation from a fresh GitHub clone.
+- Integration of the Day 18 final candidate with the existing user interface requires verification.
+- Sealed integrity verification depends on the original external sealed evaluation files.
+- Generalization to arbitrary unseen mission families remains unverified.
+- The reported 100% relation accuracy applies only to the evaluated development and sealed cohorts and does not establish unrestricted end-to-end question-answering accuracy.
 
 ## Next Stage
 
-Day 18 - Pending Official Task Brief
+### Day 19 - Preparation for Final Project Validation
 
-- Review the official Day 18 project brief and workbook.
-- Reuse the frozen candidate and Day 17 stress-test results.
-- Preserve the original development benchmark and evaluation denominators.
-- Retain the six missing-second-edge cases for regression testing.
-- Investigate the proposed semantic relation correction when required by the assigned tasks.
-- Preserve valid relationships and complete supported two-hop answers.
-- Maintain source traceability and insufficient-evidence handling.
-- Verify project dependencies and reproducibility in an independent environment.
-- Maintain frozen dataset splits and sealed test protection.
-- Evaluate sealed data only when explicitly authorized.
+- Review the official Day 19 project brief and workbook.
+- Preserve the selected final candidate and completed sealed evaluation results.
+- Verify project dependencies and execution in an independent environment.
+- Validate the integration of the final candidate with the existing user interface.
+- Verify supported questions, evidence traceability and insufficient-evidence handling.
+- Prepare reproducible project execution instructions.
+- Review final project artifacts and documented limitations.
+- Maintain sealed evaluation protection and prevent unauthorized repeated evaluation.
+- Prepare the project for final demonstration and submission.
 
-The linear baseline with typed graph reasoning and evidence validation remains the selected configuration.
+The selected final candidate is the linear baseline with typed graph reasoning, evidence validation and clause-level semantic validation.
 
-The frozen candidate retains 96.15% relation classification accuracy, 96.66% macro F1 and 95.65% triple F1 on the locked development cohort.
+The improved pipeline achieved 100% development relation accuracy and 100% sealed relation accuracy.
 
-All four original structured development questions produced complete supported two-hop answers.
+All four structured development two-hop questions and all six stress regression cases passed.
 
-All six missing-second-edge stress cases passed.
+The existing dense retrieval method achieved 100% Hit@3 for answerable development and sealed queries.
 
-The necessary review rate was 100%, the unnecessary review rate was 0%, and supported answer preservation was 100%.
+Frozen candidate integrity, sealed data integrity, retrieval index integrity and final deliverable verification passed.
 
-The reusable stress transformation, correction proposal and required output artifacts were generated successfully.
+No model retraining or post-evaluation tuning was performed.
 
-Fresh-kernel reproducibility and sealed query integrity verification passed.
+**Day 18 Technical Status: COMPLETED**
 
-No model retraining or inference logic modification was performed during Day 17.
-
-Day 17 Status: COMPLETED
-
-Day 18 Preparation: READY
+**Day 19 Preparation: READY**
