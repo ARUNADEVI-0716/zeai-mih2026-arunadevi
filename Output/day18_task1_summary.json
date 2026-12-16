@@ -1,0 +1,17 @@
+{
+  "project_id": "P03",
+  "day": 18,
+  "task": 1,
+  "selected_improvement": "Relation-aware clause-level semantic validation",
+  "target_pair": "P104",
+  "day17_stress_cases_passed": 6,
+  "day17_stress_cases_failed": 0,
+  "expected_benefit_documented": true,
+  "acceptable_tradeoff_documented": true,
+  "acceptance_criteria_defined": true,
+  "sealed_query_integrity": true,
+  "sealed_model_integrity": true,
+  "sealed_test_evaluated": false,
+  "improvement_implemented": false,
+  "status": "PASS"
+}

@@ -1,0 +1,43 @@
+{
+  "project_id": "P03",
+  "day": 18,
+  "task": 1,
+  "improvement_id": "D18_IMP001",
+  "selected_improvement": "Relation-aware clause-level semantic validation",
+  "base_candidate": "linear_baseline",
+  "base_revision": "754ebb01af6d2bd4c5fe229077d39330df71ff84",
+  "development_family": "F01",
+  "target_relation": "measures",
+  "motivation": {
+    "source": "Output/day17_correction_proposal.json",
+    "pair_id": "P104",
+    "edge_id": "BE014",
+    "sentence_id": "SENT036",
+    "incorrect_relation": "ChaSTE measures seismicity",
+    "expected_relation": "unrelated"
+  },
+  "expected_benefit": "Reduce false-positive semantic relationships",
+  "acceptable_tradeoff": "Additional validation overhead without new relation errors or loss of supported answers",
+  "constraints": {
+    "preserve_carries": true,
+    "preserve_evidence_guard": true,
+    "preserve_alternative_path_lookup": true,
+    "allow_hardcoded_pair_corrections": false,
+    "model_retraining_required": false,
+    "development_only": true
+  },
+  "acceptance_criteria": {
+    "P104_corrected": true,
+    "new_relation_errors": 0,
+    "target_relation_accuracy": 1.0,
+    "complete_two_hop_answers": "4/4",
+    "missing_edge_regression": "6/6",
+    "necessary_review_rate": 1.0,
+    "unnecessary_review_rate": 0.0,
+    "supported_answer_preservation_rate": 1.0
+  },
+  "implementation_status": "planned",
+  "sealed_test_evaluated": false,
+  "freeze_before_sealed_evaluation": true,
+  "status": "improvement_selected"
+}
