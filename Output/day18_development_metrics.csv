@@ -1,0 +1,3 @@
+setting,development_pairs,correct_predictions,accuracy,macro_f1
+original,26,25,0.9615384615384616,0.9665831244778612
+improved,26,26,1.0,1.0

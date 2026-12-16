@@ -1,0 +1,4 @@
+pair_id,relation,confidence,subject_id,object_id,subject_type,object_type,sentence_id,family_id,edge_id,source_url,split,run_id,graph_version,rejection_reason
+P015,measures,0.5094054081687847,SC_VIKRAM,OBS_LUNAR_TEMP,Spacecraft,Observable,SENT005,F01,BE009,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1,invalid_relation_type
+P108,measures,0.6261852038741862,SC_PRAGYAN,OBS_ELEMENTAL_COMP,Spacecraft,Observable,SENT037,F01,BE018,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1,invalid_relation_type
+P104,measures,0.9067448553923727,INS_CHASTE,OBS_SEISMICITY,Instrument,Observable,SENT036,F01,BE014,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,dev,P03_D13_integrated_v1,integrated_v1,cross_clause_semantic_mismatch

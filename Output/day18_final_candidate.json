@@ -1,0 +1,105 @@
+{
+  "project_id": "P03",
+  "day": 18,
+  "task": 2,
+  "candidate_id": "P03_D18_final_v1",
+  "selected_setting": "B - Improved",
+  "selected_model": "linear_baseline",
+  "components": {
+    "typed_graph_reasoning": true,
+    "evidence_guard": true,
+    "semantic_guard": true,
+    "alternative_path_lookup": true
+  },
+  "prediction_policy": {
+    "classifier_decision": "argmax",
+    "additional_confidence_threshold": null,
+    "rejected_relationship": "unrelated",
+    "model_retrained": false
+  },
+  "splits": {
+    "training": [
+      "F02",
+      "F03",
+      "F04"
+    ],
+    "development": [
+      "F01"
+    ],
+    "sealed": [
+      "F05"
+    ]
+  },
+  "development_results": {
+    "relation_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "correct_relations": "26/26",
+    "complete_two_hop_answers": "4/4",
+    "missing_edge_regression": "6/6",
+    "new_relation_errors": 0,
+    "necessary_review_rate": 1.0,
+    "unnecessary_review_rate": 0.0,
+    "supported_answer_preservation_rate": 1.0
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "sealed_evaluation_policy": {
+    "evaluate_once": true,
+    "allow_model_tuning": false,
+    "allow_rule_changes": false,
+    "allow_threshold_changes": false,
+    "relation_metrics": [
+      "accuracy",
+      "macro_f1",
+      "per_class_metrics"
+    ],
+    "macro_f1_labels": [
+      "carries",
+      "measures",
+      "unrelated"
+    ],
+    "zero_division": 0,
+    "complete_two_hop_evaluation_available": false
+  },
+  "limitations": [
+    "Semantic guard is a deterministic clause-level heuristic.",
+    "Development results do not establish unseen-data performance.",
+    "Sealed partition contains no carries examples.",
+    "Complete sealed two-hop evaluation is unavailable.",
+    "Sealed semantic review remains pending confirmation.",
+    "Original candidate-pair dataset contains held-out annotations."
+  ],
+  "sealed_manifest_revision": "Day9-v1.0",
+  "sealed_test_evaluated": false,
+  "asset_fingerprints": {
+    "src/semantic_guard.py": "ff81c23bf70d58b3dc4922be4e3e470ee5efe890c4b0178df18f3ac2aaef6392",
+    "src/final_pipeline.py": "09b8cfce98d31804fb5078c1753bacbafe15c7a59f27e46e417c51c3053d8513",
+    "src/final_evaluation.py": "eddad88ae9b168c766b8b2721fc9bac1d74f98ba72a01fcbb7472d108db82c44",
+    "src/graph_reasoning.py": "b1e926719844fe795d64b51af662670967cab86b78ad4d26a1652166ca7a5dcd",
+    "src/run_inference.py": "3d673e2d875ce3996b976dd2ffc5e649f4bbb35531c003519f40858ce55b199a",
+    "src/evidence_guard.py": "18ad7f96b7704aebc3b2540f3c1105a26ee432380bb45962cb18531199084d28",
+    "src/inference_contract.py": "85c669ae6e76a394ecafb79ebb83ce71fa745e47f1e6483c8ba901dfd00c3008",
+    "src/stress_transform.py": "bbb3d67074ab2d2edc8f27d7d59c50fce068a4c8fb570a7e28fab8c79e62974f",
+    "Output/model/load_baseline.py": "16b552dba1ea9717e49e3b442444e759b169dd9bbae2667fca25d6ce6af756d3",
+    "Output/model/baseline_weights.npz": "1499e80cc5c3480775b96cbb4fa0314a8448e5293775a65d56d6db83a458a6f7",
+    "Output/model/preprocessing.json": "9e245e10516fb77e2259790a9b6605a4e4c3e5e9dea76039408f278fe5325b13",
+    "Output/experiment_spec.json": "450e7955641fd20702ad5bdd73d7899dff622ed335c7527a8e24348024cb9ca8",
+    "Output/day12_component_config.json": "a1cd1734f26f6715f454795649d1565e81ab5df08ef19e3bfe586c26f3a3f3ec",
+    "Output/pair_features.csv": "9d135839b3aa3ce299f104d6f4e796583f572d17d161207a2579ccf04dc3116f",
+    "Output/cards.jsonl": "4148139e2695924badfbe77a65bfe22bd16ab5821bae07947d5143da95ada737",
+    "Output/model_dev.csv": "f2e5793662889f9cb267b669366abcb1e7bce44895606cb6786e52d3ff7bbf89",
+    "Output/baseline_edges.csv": "8b7970d1be2f3ee322b57bba7bae482e09728efd992e6d1fa62d514ab02a82aa",
+    "Output/split_ids.csv": "1e6236f9d62af389694f5e62edd083d8017e8acdc29615e8eccd917cace9db38",
+    "Output/sealed_manifest.json": "4ee91a5d5042720e21cda70867688b26b4c134f592b9a070a09c08e4668b2d4b",
+    "Output/day18_improvement_spec.json": "c36c30e7072bed78d1b3b79870c82b2e56b1f1fbba2660a8d04df541c625e1b4",
+    "Output/day18_development_metrics.csv": "30ff3cce2f1e127093d287a697522eb6bfa21678a5cadaca6d69e4816346912a",
+    "Output/day18_relation_comparison.csv": "af78b5406bb3c10a2f5dad4de82b59c75c99679d8e2c737607b8465109f0b54d",
+    "Output/day18_two_hop_results.csv": "321de7afa0d7b1fbf0bfeb1117f6c2fbc440353c80e77776a17679ad1effab74",
+    "Output/day18_stress_regression.csv": "6293b1842bb51df0387fa78fb966eca89cfa79e9bef28b5ac76bc4d63b6f0cdf"
+  },
+  "status": "FROZEN_PENDING_GIT_COMMIT"
+}

@@ -1,0 +1,17 @@
+edge_id,pair_id,relation,accepted,reason
+BE001,P001,measures,True,no_explicit_clause_boundary
+BE002,P002,measures,True,no_explicit_clause_boundary
+BE003,P004,measures,True,no_explicit_clause_boundary
+BE004,P006,measures,True,no_explicit_clause_boundary
+BE005,P007,measures,True,no_explicit_clause_boundary
+BE006,P009,measures,True,no_explicit_clause_boundary
+BE007,P010,measures,True,no_explicit_clause_boundary
+BE008,P013,carries,True,relation_not_targeted
+BE010,P016,carries,True,relation_not_targeted
+BE011,P017,carries,True,relation_not_targeted
+BE012,P101,carries,True,relation_not_targeted
+BE013,P102,measures,True,shared_clause
+BE014,P104,measures,False,cross_clause_semantic_mismatch
+BE015,P105,carries,True,relation_not_targeted
+BE016,P106,carries,True,relation_not_targeted
+BE017,P107,measures,True,no_explicit_clause_boundary

@@ -1,0 +1,7 @@
+stress_id,query_id,removed_edges,expected_status,observed_status,answer_preserved,removed_edge_reused,passed
+D17_S001,DEV005,BE002,insufficient_evidence,insufficient_evidence,False,False,True
+D17_S002,DEV006,BE003,supported_candidate,supported_candidate,True,False,True
+D17_S003,DEV006,BE003;BE013,insufficient_evidence,insufficient_evidence,False,False,True
+D17_S004,DEV007,BE017,supported_candidate,supported_candidate,True,False,True
+D17_S005,DEV007,BE006;BE017,insufficient_evidence,insufficient_evidence,False,False,True
+D17_S006,DEV008,BE007,insufficient_evidence,insufficient_evidence,False,False,True

@@ -1,0 +1,5 @@
+query_id,original_status,improved_status,original_answer,improved_answer,answer_preserved,complete_evidence,complete_answer
+DEV005,supported_candidate,supported_candidate,"Thermal conductivity, Temperature","Thermal conductivity, Temperature",True,True,True
+DEV006,supported_candidate,supported_candidate,Seismicity,Seismicity,True,True,True
+DEV007,supported_candidate,supported_candidate,Elemental composition,Elemental composition,True,True,True
+DEV008,supported_candidate,supported_candidate,Elemental composition,Elemental composition,True,True,True
