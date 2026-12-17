@@ -230,44 +230,44 @@ with traceable evidence for each relationship.
 
 ## Interactive User Interface — ASTRA-KG
 
-An interactive Streamlit application was developed to provide a user-friendly interface for the existing Space Mission Knowledge Graph inference pipeline.
+### Interactive User Interface — ASTRA-KG
 
-### Features
+An interactive Streamlit application provides a user-friendly interface for the Space Mission Knowledge Graph.
+
+The application is integrated with the frozen final inference candidate `P03_D18_final_v1` (Setting B - Improved).
+
+#### Features
 
 - Natural language question input.
 - Automatic conversion of questions into structured JSON records.
 - Integration with the trained linear baseline model.
 - Typed two-hop knowledge graph reasoning.
+- Evidence validation and clause-level semantic validation.
+- Alternative evidence-path recovery.
 - Answer generation with source citations.
 - Visualization of predicted graph relationships.
 - Supporting evidence passages for each graph hop.
 - Inspection of structured JSON input and inference output.
 - Mission dataset overview and dataset split visualization.
-- Insufficient evidence handling and unsupported question validation.
+- Insufficient-evidence handling and unsupported-question validation.
 
-### System Workflow
+#### System Workflow
 
-```mermaid
-flowchart TD
-    A[User Question] --> B[Question Parser]
-    B --> C[Structured JSON Input]
-    C --> D[Frozen Inference Pipeline]
-    D --> E[Typed Graph Reasoning]
-    E --> F[Evidence Validation]
-    F --> G[Answer and Decision Status]
-    G --> H[Streamlit Interface]
-    H --> I[Graph Relationships]
-    H --> J[Evidence and Citations]
-    H --> K[JSON Input and Output]
-```
+Natural Language Question → Query Validation → Structured Input → Final Inference Pipeline → Typed Graph Reasoning → Evidence-backed Answer → Interactive Visualization
 
-### Implementation Files
+The application loads the final candidate using `initialize_final_pipeline()` and executes structured queries using `run_final_inference()`.
+
+The previously identified P104 semantic error is rejected by the final pipeline before graph reasoning.
+
+#### Implementation Files
 
 | File | Description |
 |---|---|
-| `app.py` | Streamlit application and inference integration |
+| `app.py` | Streamlit application and final inference integration |
 | `src/question_parser.py` | Natural language question processing |
 | `src/ui_query.py` | Query validation and UI adapter |
+| `src/final_pipeline.py` | Frozen final inference pipeline |
+| `src/semantic_guard.py` | Clause-level semantic validation |
 | `ui/index.html` | Frontend layout |
 | `ui/style.css` | Interface styling |
 | `ui/app.js` | Frontend interactions and result visualization |
@@ -276,7 +276,7 @@ flowchart TD
 | `requirements-ui.txt` | Streamlit dependency |
 | `ui_smoke_test.py` | Automated UI backend validation |
 
-### Running the Application
+#### Running the Application
 
 Activate the Python virtual environment and install the required dependencies:
 
@@ -291,9 +291,9 @@ Launch the application:
 python -m streamlit run app.py
 ```
 
-Open `http://localhost:8501` in a browser.
+Open http://localhost:8501 in a browser.
 
-### Example Queries
+#### Example Queries
 
 | Question | Expected Answer or Decision |
 |---|---|
@@ -301,12 +301,14 @@ Open `http://localhost:8501` in a browser.
 | What does ILSA carried by Vikram measure? | Seismicity |
 | What does LIBS carried by Pragyan measure? | Elemental composition |
 | Which instrument on Vikram measures lunar temperature? | ChaSTE |
+| What does ChaSTE carried by Vikram measure? | Temperature, Thermal conductivity |
+| Which instrument on Vikram measures seismicity? | ILSA |
 | What does APXS carried by Vikram measure? | Insufficient evidence |
 | What is the population of Mars? | Unsupported question |
 
-### Validation Results
+#### Automated Validation Results
 
-The UI backend was tested against the existing saved inference pipeline using:
+The UI backend was tested against the frozen final inference candidate using:
 
 ```bash
 python ui_smoke_test.py
@@ -315,23 +317,76 @@ python ui_smoke_test.py
 | Validation Category | Passed | Failed |
 |---|---:|---:|
 | Supported questions | 4 | 0 |
-| Missing evidence handling | 1 | 0 |
-| Unsupported question rejection | 3 | 0 |
-| Known semantic error review flag | 1 | 0 |
-| **Total** | **9** | **0** |
+| Insufficient-evidence handling | 1 | 0 |
+| Unsupported-question rejection | 3 | 0 |
+| P104 semantic error correction | 1 | 0 |
+| Reverse seismicity reasoning | 1 | 0 |
+| Final candidate configuration | 1 | 0 |
+| Final graph validation | 1 | 0 |
+| **Total** | **12** | **0** |
 
-All nine automated UI backend smoke tests passed.
+All 12 automated UI backend smoke tests passed.
 
-### Scope and Limitations
+#### Final Graph Configuration
+
+| Parameter | Value |
+|---|---|
+| Candidate ID | P03_D18_final_v1 |
+| Selected setting | B - Improved |
+| Selected model | Linear baseline |
+| Semantic validation | Enabled |
+| Predicted edge records | 18 |
+| Accepted edge records | 15 |
+| Rejected edge records | 3 |
+| P104 unsupported relationship | Rejected |
+
+The final graph excludes the incorrect ChaSTE-to-seismicity relationship.
+
+ChaSTE correctly returns temperature and thermal conductivity, while ILSA is returned for seismicity.
+
+#### Manual UI Verification
+
+| Validation | Result |
+|---|---|
+| Application loading | PASS |
+| Example question responses | PASS |
+| Both source passages displayed | PASS |
+| Graph visualization | PASS |
+| Absence of incorrect P104 review warnings | PASS |
+| Final graph edge counts | PASS |
+| **Total** | **6/6 PASS** |
+
+#### Post-Integration Reproducibility
+
+| Validation | Result |
+|---|---|
+| Automated UI backend smoke tests | 12/12 PASS |
+| Manual UI verification | 6/6 PASS |
+| Standalone release replay | 2/2 PASS |
+| Expected and observed release outputs | Exact match |
+| Frozen candidate asset integrity | 24/24 PASS |
+| Frozen asset modifications | None |
+| Model retraining | Not performed |
+| Sealed test reevaluation | Not performed |
+| Existing UI design | Preserved |
+
+All 24 registered frozen candidate assets matched their original SHA-256 fingerprints exactly after UI integration.
+
+The standalone supported two-hop and missing-second-edge demonstration outputs remained identical to the saved expected outputs.
+
+#### Scope and Limitations
 
 - Live inference is restricted to the Chandrayaan-3 development graph.
 - Natural language processing supports defined question patterns rather than unrestricted conversational queries.
 - Answers use locally prepared evidence, not live web searches.
-- The Day 17 UI implementation flags the known P104 semantic relation error for manual review. The Day 18 final candidate corrects this error through clause-level semantic validation, but integration of the improved candidate with the existing UI requires verification.
+- Clause-level semantic validation is a heuristic and does not guarantee correctness for arbitrary unseen relationships.
+- Defensive manual-review safeguards remain available for unexpected recurrence of the previously identified P104 error.
 - Mission images are AI-generated illustrations for visual presentation.
-- The trained model, frozen benchmark artifacts and sealed evaluation dataset remain unchanged.
+- UI validation was performed using the existing Python environment.
+- Fresh-clone and clean-environment UI execution have not yet been verified.
+- The trained model, frozen candidate assets and sealed evaluation dataset remain unchanged.
 
-The user interface serves as a presentation and interaction layer over the existing implementation without changing the underlying model or graph reasoning logic.
+The user interface serves as a presentation and interaction layer over the frozen final inference pipeline without modifying the underlying model or reasoning logic.
 
 ## Project Structure
 
@@ -1733,7 +1788,8 @@ No post-evaluation tuning was performed.
 - The optional Streamlit UI and retrieval-index rebuilding were outside the Day 19 rehearsal scope.
 - Source redistribution permissions remain unverified.
 - No explicit project license was identified.
-- Integration of the Day 18 final candidate with the existing user interface requires verification.
+- Integration of the frozen final candidate with the existing user interface has been successfully verified through 12 automated backend tests and six manual UI checks.
+- Clean-environment UI execution remains unverified.
 - Sealed integrity verification depends on the original external sealed evaluation files.
 - Generalization to arbitrary unseen mission families remains unverified.
 - The reported 100% relation accuracy applies only to the evaluated development and sealed cohorts and does not establish unrestricted end-to-end question-answering accuracy.
@@ -1745,6 +1801,8 @@ No post-evaluation tuning was performed.
 - Review the official Day 20 project brief and workbook.
 - Preserve the frozen final candidate and completed sealed evaluation results.
 - Execute the packaged standalone inference demonstration.
+- Demonstrate the interactive ASTRA-KG application integrated with the frozen final inference candidate.
+- Present the corrected P104 relationship, evidence-backed answers and UI validation results.
 - Demonstrate a supported two-hop answer with both source passages.
 - Demonstrate safe insufficient-evidence handling when the required second edge is missing.
 - Explain the complete supported two-hop answer denominator.
@@ -1770,12 +1828,22 @@ All 24 frozen candidate assets and all 19 required submission files were success
 
 No model retraining, frozen candidate modification or sealed test reevaluation was performed.
 
-**Day 18 Technical Status: COMPLETED**
+**Day 18 Technical Status:** COMPLETED
 
-**Day 19 Technical Status: COMPLETED**
+**Day 19 Technical Status:** COMPLETED
 
-**Clean Environment Rehearsal: PASS**
+**Clean Environment Rehearsal:** PASS
 
-**Final Release Candidate: READY**
+**Final Candidate UI Integration:** COMPLETED
 
-**Day 20 Demonstration: READY**
+**Automated UI Backend Validation:** 12/12 PASS
+
+**Manual UI Verification:** 6/6 PASS
+
+**Post-Integration Release Replay:** 2/2 PASS
+
+**Frozen Candidate Asset Integrity:** 24/24 PASS
+
+**Final Release Candidate:** READY
+
+**Day 20 Demonstration:** READY
