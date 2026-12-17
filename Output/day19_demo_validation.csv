@@ -1,0 +1,11 @@
+check,passed
+improved_setting_selected,True
+semantic_guard_enabled,True
+normal_status_correct,True
+normal_answer_correct,True
+both_source_passages_available,True
+missing_edge_status_correct,True
+missing_edge_answer_correct,True
+removed_edge_not_reused,True
+original_graph_preserved,True
+stress_edge_removed,True

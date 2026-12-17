@@ -1,0 +1,19 @@
+{
+  "project_id": "P03",
+  "day": 19,
+  "task": 2,
+  "candidate_id": "P03_D18_final_v1",
+  "model_card_sections": 6,
+  "required_files": 6,
+  "available_files": 6,
+  "demo_checks_passed": 10,
+  "demo_checks_total": 10,
+  "standalone_scenarios": 2,
+  "standalone_exact_match": true,
+  "standalone_replay": "PASS",
+  "clean_environment_rehearsed": false,
+  "model_retrained": false,
+  "frozen_candidate_modified": false,
+  "sealed_test_rerun": false,
+  "status": "PASS"
+}
