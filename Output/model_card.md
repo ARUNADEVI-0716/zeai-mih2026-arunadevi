@@ -149,7 +149,31 @@ Output/day19_expected_output.json
 Current-environment standalone replay: PASS.
 Exact output match: True.
 
-Clean-environment rehearsal: Pending Task 3.
+Clean-environment rehearsal: PASS.
+Python version: 3.11.9.
+Dependency installation: PASS.
+Dependency compatibility: PASS.
+Exact demonstration output agreement: 2/2.
+Post-replay frozen asset integrity: 24/24 PASS.
+Installation duration: 294.47 seconds.
+Inference duration: 1.82 seconds.
+
+Clean environment dependencies:
+- NumPy: 2.4.6
+- Pandas: 3.1.2
+- Scikit-learn: 1.9.1
+- SciPy: 1.17.1
+- Joblib: 1.6.0
+- JupyterLab: 4.7.0
+
+Rehearsal evidence:
+Output/day19_clean_run_log.md
+
+Exact installed dependencies:
+Output/day19_clean_requirements.txt
+
+The optional Streamlit UI and retrieval-index rebuilding
+were outside the clean-environment rehearsal scope.
 
 The reproduction command does not retrain the model,
 modify the frozen graph or rerun the sealed evaluation.
