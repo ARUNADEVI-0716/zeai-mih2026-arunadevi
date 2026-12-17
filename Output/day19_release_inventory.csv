@@ -1,0 +1,91 @@
+asset,relative_path,version,source_or_license,replay_status
+Linear model,Output/model/baseline_weights.npz,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Linear model,Output/model/config.json,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Linear model,Output/model/development_ids.csv,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Linear model,Output/model/feature_order.json,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Linear model,Output/model/load_baseline.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Linear model,Output/model/preprocessing.json,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Linear model,Output/model/README.md,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Linear model,Output/model/replay_features.csv,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Neural model,Output/neural_model/config.json,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; comparison only
+Neural model,Output/neural_model/feature_order.json,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; comparison only
+Neural model,Output/neural_model/load_neural.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; comparison only
+Neural model,Output/neural_model/neural_weights.npz,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; comparison only
+Neural model,Output/neural_model/preprocessing.json,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; comparison only
+Retrieval indexes,Output/indexes/dense_embeddings.npy,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Retrieval indexes,Output/indexes/dense_source_manifest.csv,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Retrieval indexes,Output/indexes/fact_sentences.csv,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Retrieval indexes,Output/indexes/index_checksums.json,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Retrieval indexes,Output/indexes/index_metadata.json,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Retrieval indexes,Output/indexes/lexical_matrix.npz,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Retrieval indexes,Output/indexes/lexical_source_manifest.csv,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Retrieval indexes,Output/indexes/lexical_vectorizer.joblib,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Reusable code,src/build_features.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Reusable code,src/build_search_indexes.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Reusable code,src/evidence_guard.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Reusable code,src/final_evaluation.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Reusable code,src/final_pipeline.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Reusable code,src/graph_reasoning.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Reusable code,src/inference_contract.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Reusable code,src/parse_cards.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Reusable code,src/question_parser.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Reusable code,src/run_graph_reasoning.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Reusable code,src/run_inference.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Reusable code,src/semantic_guard.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Reusable code,src/stress_transform.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Frozen SHA256 verified
+Reusable code,src/ui_query.py,P03_D18_final_v1,Project-generated asset; no explicit license recorded,Available; replay pending
+Frozen candidate asset,Output/experiment_spec.json,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/day12_component_config.json,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/pair_features.csv,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/cards.jsonl,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/model_dev.csv,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/baseline_edges.csv,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/split_ids.csv,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/sealed_manifest.json,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/day18_improvement_spec.json,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/day18_development_metrics.csv,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/day18_relation_comparison.csv,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/day18_two_hop_results.csv,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Frozen candidate asset,Output/day18_stress_regression.csv,aa04d6d90c7aae1795033df83edb7d09dd714b3f,Internal project use; source restrictions apply,Frozen SHA256 verified
+Dependency,numpy,2.4.6,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,pandas,3.1.1,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,scikit-learn,1.9.1,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,scipy,1.17.1,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,joblib,1.6.0,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,sentence-transformers,6.3.0,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,torch,2.15.0+cpu,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,transformers,5.25.1,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,jupyterlab,4.6.6,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Dependency,streamlit,1.68.0,Third-party package; upstream license applies,AVAILABLE; clean install pending
+Source reference,https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html,S01,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://www.isro.gov.in/ISRO_EN/chandrayaan3_science.html,S02,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/webb/,S04,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/hubble/,S05,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/mars-2020-perseverance/,S06,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://www.isro.gov.in/Aditya_L1.html,S07,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/webb/integrated-science-instrument-module-isim/,S08,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/webb/nircam/,S09,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/webb/mid-infrared-instrument-miri/,S10,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/webb/nirspec/,S11,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/webb/fine-guidance-sensor-near-infrared-imager-and-slitless-spectrograph-fgs-niriss/,S12,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/,S13,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Source reference,https://science.nasa.gov/mission/hubble/observatory/design/instruments/,S14,Official NASA/ISRO reference; redistribution not verified,Reference recorded
+Documentation or evaluation asset,README.md,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,requirements.txt,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,requirements-ui.txt,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,app.py,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,ui_smoke_test.py,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,Output/day18_final_candidate.json,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,Output/day18_final_summary.json,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,Output/day18_final_metrics.csv,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,Output/day18_final_retrieval_metrics.csv,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,Output/source_attribution.csv,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,Output/source_catalog.json,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,Output/source_manifest.csv,Day 18,Project documentation; source restrictions apply,Available
+Documentation or evaluation asset,Output/source_inventory.csv,Day 18,Project documentation; source restrictions apply,Available
+Execution command - Core installation,python -m pip install -r requirements.txt,Day 19,Project execution interface,Clean rehearsal pending
+Execution command - UI installation,python -m pip install -r requirements-ui.txt,Day 19,Project execution interface,Clean rehearsal pending
+Execution command - Launch UI,python -m streamlit run app.py,Day 19,Project execution interface,Clean rehearsal pending
+Execution command - UI smoke test,python ui_smoke_test.py,Day 19,Project execution interface,Clean rehearsal pending
+Execution command - Final candidate initialization,src/final_pipeline.py::initialize_final_pipeline,Day 19,Project execution interface,Clean rehearsal pending
+Execution command - Final candidate inference,src/final_pipeline.py::run_final_inference,Day 19,Project execution interface,Clean rehearsal pending
