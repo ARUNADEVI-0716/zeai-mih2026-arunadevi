@@ -9,7 +9,7 @@ import streamlit.components.v1 as components
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from run_inference import initialize_pipeline, run_inference
+from final_pipeline import initialize_final_pipeline, run_final_inference
 from ui_query import parse_ui_question, requires_review, graph_payload
 
 st.set_page_config(page_title="ASTRA-KG — Space Mission Knowledge Graph", page_icon="🌙", layout="wide")
@@ -30,12 +30,12 @@ iframe {display:block!important;width:100%!important;height:100dvh!important;bor
 
 @st.cache_resource
 def load_pipeline():
-    return initialize_pipeline(ROOT)
+    return initialize_final_pipeline(ROOT)
 
 try:
     pipeline = load_pipeline()
 except Exception as exc:
-    st.error("Unable to initialize the original model and graph. Check project files and fingerprints.")
+    st.error("Unable to initialize the final candidate model and graph. Check project files and fingerprints.")
     st.exception(exc)
     st.stop()
 
@@ -63,8 +63,7 @@ if isinstance(event, dict):
                         "evidence_ids": [], "error": str(exc)}
         else:
             try:
-                response = run_inference(record, pipeline["adjacency"],
-                                         pipeline["card_index"], pipeline["entity_names"])
+                response = run_final_inference(record, pipeline)
             except Exception as exc:
                 # No fallbacks or fabricated answers. Check the Streamlit terminal for details.
                 import traceback
