@@ -1,0 +1,3 @@
+record_id,scenario,expected_status,observed_status,expected_answer,observed_answer,status_match,answer_match,evidence_match,exact_match
+D19_DEMO001,normal_two_hop,supported_candidate,supported_candidate,ChaSTE,ChaSTE,True,True,True,True
+D19_DEMO002,missing_second_edge,insufficient_evidence,insufficient_evidence,Insufficient evidence,Insufficient evidence,True,True,True,True
