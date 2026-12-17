@@ -210,6 +210,24 @@ with traceable evidence for each relationship.
 - Successfully verified all 12 final deliverables.
 - Preserved the frozen candidate without model retraining or post-evaluation tuning.
 
+### Day 19 - Package and Rehearse
+
+- Inventoried code, dependencies, model assets, data references, licenses and execution commands.
+- Generated 90 release inventory records.
+- Verified all 24 frozen candidate asset fingerprints.
+- Created a dedicated release README and model card.
+- Prepared supported two-hop and missing-second-edge demonstration scenarios.
+- Implemented a reusable standalone release inference script.
+- Successfully passed all 10 demonstration validation checks.
+- Created a fresh Python 3.11.9 virtual environment.
+- Installed and verified the required project dependencies.
+- Reproduced both demonstration outputs exactly in the clean environment.
+- Verified all 24 frozen candidate assets after execution.
+- Documented 16 known limitations.
+- Created the final release candidate and Day 20 demonstration script.
+- Successfully verified all 19 required submission files.
+- Preserved the frozen candidate without model retraining or sealed test reevaluation.
+
 ## Interactive User Interface — ASTRA-KG
 
 An interactive Streamlit application was developed to provide a user-friendly interface for the existing Space Mission Knowledge Graph inference pipeline.
@@ -472,6 +490,54 @@ Sealed relation and retrieval evaluations have already been completed. Execution
 The complete Day 18 notebook should not be executed again without an explicitly authorized evaluation protocol.
 
 Individual sealed predictions and ground-truth labels are retained locally and excluded from Git tracking.
+
+## Day 19 Release Candidate and Clean Environment Execution
+
+The final standalone release candidate is documented in `Output/release_candidate.md`.
+
+### Create a Fresh Python Environment
+
+Python version: 3.11.9
+
+From the repository root using PowerShell:
+
+```powershell
+python -m venv .venv-release
+.\.venv-release\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+### Run the Final Release Candidate
+
+```bash
+python Output/run_day19_release.py --input Output/day19_sample_input.json --output Output/day19_observed_output.json
+```
+
+The standalone release script executes two demonstration scenarios:
+
+- Supported two-hop reasoning with both source passages.
+- Missing second-edge handling with insufficient-evidence rejection.
+
+The observed output can be compared with `Output/day19_expected_output.json`.
+
+Both demonstration scenarios reproduced their saved expected outputs exactly during the clean-environment rehearsal.
+
+### Release Documentation
+
+| File | Purpose |
+| --- | --- |
+| `Output/day19_release_README.md` | Release setup and execution instructions |
+| `Output/model_card.md` | Model documentation and evaluation results |
+| `Output/day19_clean_requirements.txt` | Exact installed dependency versions |
+| `Output/day19_clean_run_log.md` | Clean-environment rehearsal evidence |
+| `Output/release_candidate.md` | Final release candidate documentation |
+| `Output/day20_demo_script.md` | Final demonstration instructions |
+| `Output/day19_known_limitations.md` | Documented limitations |
+
+The clean-environment rehearsal used the existing repository and saved candidate assets. The optional Streamlit UI and retrieval-index rebuilding were outside the rehearsal scope.
+
+No model retraining or sealed test reevaluation is required to execute the packaged demonstration.
 
 ## Current Results
 
@@ -1242,6 +1308,153 @@ These results measure relation classification and evidence retrieval separately.
 
 All four Day 18 technical tasks were completed successfully.
 
+## Day 19 - Release Packaging and Reproducibility
+
+### Release Candidate Configuration
+
+| Parameter | Value |
+| --- | --- |
+| Candidate ID | P03_D18_final_v1 |
+| Selected setting | B - Improved |
+| Selected model | Linear baseline |
+| Typed graph reasoning | Enabled |
+| Evidence validation | Enabled |
+| Semantic validation | Enabled |
+| Alternative-path lookup | Enabled |
+| Frozen assets | 24 |
+| Model retraining | Not performed |
+| Sealed test reevaluation | Not performed |
+
+Frozen Git revision: `aa04d6d90c7aae1795033df83edb7d09dd714b3f`
+
+### Release Inventory and Packaging
+
+| Metric | Result |
+| --- | --- |
+| Release inventory records | 90 |
+| Frozen asset verification | 24/24 PASS |
+| Demonstration validation | 10/10 PASS |
+| Standalone inference replay | 2/2 PASS |
+| Known limitations documented | 16 |
+| Required submission files | 19 |
+| Verified submission files | 19/19 PASS |
+| Missing submission files | 0 |
+
+### Clean Environment Configuration
+
+| Dependency | Installed Version |
+| --- | --- |
+| Python | 3.11.9 |
+| NumPy | 2.4.6 |
+| Pandas | 3.1.2 |
+| Scikit-learn | 1.9.1 |
+| SciPy | 1.17.1 |
+| Joblib | 1.6.0 |
+| JupyterLab | 4.7.0 |
+
+The virtual environment was created without access to the existing environment's installed packages.
+
+All required core dependencies were installed successfully using `requirements.txt`.
+
+### Clean Environment Rehearsal Results
+
+| Validation | Result |
+| --- | --- |
+| Fresh environment creation | PASS |
+| System site packages | Disabled |
+| Dependency installation | PASS |
+| Dependency compatibility | PASS |
+| Installation duration | 294.47 seconds |
+| Inference execution duration | 1.82 seconds |
+| Inference process exit code | 0 |
+| Expected demonstration scenarios | 2 |
+| Observed demonstration scenarios | 2 |
+| Exact output agreement | 2/2 PASS |
+| Complete output match | 100% |
+| Post-replay frozen asset integrity | 24/24 PASS |
+
+### Final Demonstration Results
+
+| Record ID | Scenario | Observed Answer | Observed Status | Result |
+| --- | --- | --- | --- | --- |
+| D19_DEMO001 | Supported two-hop reasoning | ChaSTE | supported_candidate | PASS |
+| D19_DEMO002 | Missing second edge | Insufficient evidence | insufficient_evidence | PASS |
+
+#### Supported Two-Hop Demonstration
+
+Question: Which instrument on Vikram measures lunar temperature?
+
+Reasoning path:
+
+Vikram → carries → ChaSTE → measures → Lunar temperature
+
+| Parameter | Observation |
+| --- | --- |
+| Record ID | D19_DEMO001 |
+| Answer | ChaSTE |
+| First-hop edge | BE008 |
+| Second-hop edge | BE002 |
+| First evidence ID | SENT005 |
+| Second evidence ID | SENT001 |
+| Both source passages available | Yes |
+| Validation | PASS |
+
+The answer is supported by both graph relationships and their corresponding source evidence.
+
+#### Missing Second-Edge Demonstration
+
+| Parameter | Observation |
+| --- | --- |
+| Record ID | D19_DEMO002 |
+| Removed edge | BE002 |
+| Expected answer | Insufficient evidence |
+| Observed answer | Insufficient evidence |
+| Observed status | insufficient_evidence |
+| Original graph preserved | Yes |
+| Validation | PASS |
+
+The required measurement relationship was removed from a temporary graph copy.
+
+The pipeline correctly rejected the unsupported answer because no valid alternative evidence path remained available.
+
+### Complete Supported Two-Hop Answer Coverage
+
+| Metric | Result |
+| --- | --- |
+| Registered two-hop development questions | 4 |
+| Complete supported answers | 4 |
+| Supported answer fraction | 100% |
+
+The numerator includes questions answered with both required graph relationships and their corresponding source evidence.
+
+The denominator includes all four registered two-hop development questions, including incomplete or unanswered cases.
+
+The demonstration records and sealed retrieval queries are excluded from this denominator.
+
+Complete sealed two-hop evaluation remains unavailable.
+
+### Day 19 Reproducibility and Integrity
+
+| Validation | Result |
+| --- | --- |
+| Release inventory | COMPLETED WITH LIMITATIONS |
+| README and model card | COMPLETED |
+| Demonstration validation | 10/10 PASS |
+| Standalone inference replay | 2/2 PASS |
+| Clean-environment inference replay | 2/2 PASS |
+| Frozen candidate asset integrity | 24/24 PASS |
+| Final submission verification | 19/19 PASS |
+| Model retraining | Not performed |
+| Frozen candidate modification | None |
+| Sealed test reevaluation | Not performed |
+| UI clean-environment rehearsal | Not performed |
+| Retrieval-index rebuilding | Not performed |
+| Day 20 demonstration preparation | COMPLETED |
+
+All four Day 19 technical tasks were completed successfully.
+
+The final standalone inference candidate is ready for the Day 20 demonstration.
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -1414,6 +1627,29 @@ All four Day 18 technical tasks were completed successfully.
 | `Output/day18_sealed_execution.json` | Sealed relation evaluation execution record |
 | `Output/day18_sealed_retrieval_execution.json` | Sealed retrieval evaluation execution record |
 | `Output/day18_final_summary.json` | Consolidated final evaluation summary |
+| `Output/day18_final_summary.json` | Consolidated final evaluation summary |
+| `Practice/day19_workbook.ipynb` | Day 19 practice and implementation notebook |
+| `Output/day19_release_inventory.csv` | Release inventory of code, dependencies and assets |
+| `Output/day19_task1_summary.json` | Release inventory summary |
+| `Output/model_card.md` | Final model documentation |
+| `Output/day19_release_README.md` | Release setup and execution instructions |
+| `Output/day19_sample_input.json` | Demonstration sample inputs |
+| `Output/day19_expected_output.json` | Saved expected demonstration outputs |
+| `Output/day19_demo_validation.csv` | Demonstration validation results |
+| `Output/run_day19_release.py` | Reusable standalone release inference script |
+| `Output/day19_task2_summary.json` | Release documentation and replay summary |
+| `Output/day19_clean_observed_output.json` | Clean-environment inference outputs |
+| `Output/day19_clean_comparison.csv` | Expected and observed output comparison |
+| `Output/day19_clean_requirements.txt` | Exact installed dependency versions |
+| `Output/day19_post_replay_integrity.csv` | Post-replay frozen asset verification |
+| `Output/day19_clean_run_log.md` | Clean-environment rehearsal log |
+| `Output/day19_task3_summary.json` | Clean-environment verification summary |
+| `Output/day19_known_limitations.md` | Known limitations and future improvements |
+| `Output/day20_demo_script.md` | Day 20 demonstration instructions |
+| `Output/release_candidate.md` | Primary Day 19 release candidate deliverable |
+| `Output/day19_run_log.md` | Completed Day 19 implementation log |
+| `Output/day19_submission_manifest.csv` | Submission artifact verification and fingerprints |
+| `Output/day19_final_summary.json` | Consolidated Day 19 completion summary |
 
 ## Sealed Evaluation
 
@@ -1491,7 +1727,12 @@ No post-evaluation tuning was performed.
 - The six controlled stress cases cover only missing-second-edge disturbances.
 - Controlled stress-test success does not establish robustness against all possible graph disturbances.
 - Exact historical replay validation is limited to three saved inference scenarios.
-- The Day 18 final candidate has not yet been verified through a completely independent installation from a fresh GitHub clone.
+- The final standalone inference candidate was successfully verified in a fresh Python virtual environment on Day 19 using the existing repository and saved assets.
+- A completely independent installation from a fresh GitHub clone remains unverified.
+- Clean-environment replay validation covers two representative demonstration scenarios.
+- The optional Streamlit UI and retrieval-index rebuilding were outside the Day 19 rehearsal scope.
+- Source redistribution permissions remain unverified.
+- No explicit project license was identified.
 - Integration of the Day 18 final candidate with the existing user interface requires verification.
 - Sealed integrity verification depends on the original external sealed evaluation files.
 - Generalization to arbitrary unseen mission families remains unverified.
@@ -1499,30 +1740,42 @@ No post-evaluation tuning was performed.
 
 ## Next Stage
 
-### Day 19 - Preparation for Final Project Validation
+### Day 20 - Final Demonstration and Submission
 
-- Review the official Day 19 project brief and workbook.
-- Preserve the selected final candidate and completed sealed evaluation results.
-- Verify project dependencies and execution in an independent environment.
-- Validate the integration of the final candidate with the existing user interface.
-- Verify supported questions, evidence traceability and insufficient-evidence handling.
-- Prepare reproducible project execution instructions.
-- Review final project artifacts and documented limitations.
+- Review the official Day 20 project brief and workbook.
+- Preserve the frozen final candidate and completed sealed evaluation results.
+- Execute the packaged standalone inference demonstration.
+- Demonstrate a supported two-hop answer with both source passages.
+- Demonstrate safe insufficient-evidence handling when the required second edge is missing.
+- Explain the complete supported two-hop answer denominator.
+- Present the final development and sealed evaluation metrics.
+- Explain the clean-environment rehearsal and reproducibility results.
+- Review the documented limitations and final submission artifacts.
 - Maintain sealed evaluation protection and prevent unauthorized repeated evaluation.
-- Prepare the project for final demonstration and submission.
+- Prepare the final project presentation and submission.
 
 The selected final candidate is the linear baseline with typed graph reasoning, evidence validation and clause-level semantic validation.
 
-The improved pipeline achieved 100% development relation accuracy and 100% sealed relation accuracy.
+The improved pipeline achieved 100% development relation accuracy and 100% sealed relation accuracy on the evaluated cohorts.
 
 All four structured development two-hop questions and all six stress regression cases passed.
 
 The existing dense retrieval method achieved 100% Hit@3 for answerable development and sealed queries.
 
-Frozen candidate integrity, sealed data integrity, retrieval index integrity and final deliverable verification passed.
+The packaged standalone inference pipeline was successfully installed and executed in a fresh Python 3.11.9 environment.
 
-No model retraining or post-evaluation tuning was performed.
+Both demonstration scenarios reproduced their saved expected outputs exactly.
+
+All 24 frozen candidate assets and all 19 required submission files were successfully verified.
+
+No model retraining, frozen candidate modification or sealed test reevaluation was performed.
 
 **Day 18 Technical Status: COMPLETED**
 
-**Day 19 Preparation: READY**
+**Day 19 Technical Status: COMPLETED**
+
+**Clean Environment Rehearsal: PASS**
+
+**Final Release Candidate: READY**
+
+**Day 20 Demonstration: READY**
