@@ -374,6 +374,48 @@ All 24 registered frozen candidate assets matched their original SHA-256 fingerp
 
 The standalone supported two-hop and missing-second-edge demonstration outputs remained identical to the saved expected outputs.
 
+#### Fresh-Clone and Clean-Environment Verification
+
+The complete packaged inference pipeline and interactive
+ASTRA-KG application were independently rehearsed using
+a fresh GitHub clone and an isolated Python environment
+on 17 December 2026.
+
+Verified branch: `project-implementation`
+
+Verified Git revision: `7b5077f`
+
+| Validation | Result |
+|---|---|
+| Fresh GitHub repository clone | PASS |
+| Branch and revision verification | PASS |
+| Fresh Python 3.11.9 environment | PASS |
+| System site packages | Disabled |
+| Core dependency installation | PASS |
+| UI dependency installation | PASS |
+| Dependency compatibility | PASS |
+| Standalone inference replay | 2/2 PASS |
+| Expected output agreement | Exact match |
+| Automated UI backend tests | 12/12 PASS |
+| Manual browser verification | 6/6 PASS |
+| Frozen candidate asset integrity | 24/24 PASS |
+| Final repository working tree | Clean |
+| Model retraining | Not performed |
+| Sealed test reevaluation | Not performed |
+
+The packaged inference pipeline and interactive UI
+successfully executed using only the freshly cloned
+repository and newly installed dependencies.
+
+All 24 frozen candidate assets matched their original
+SHA-256 fingerprints exactly.
+
+No original repository files or frozen candidate assets
+were modified during verification.
+
+Retrieval-index rebuilding and sealed reevaluation
+were outside the scope of this rehearsal.
+
 #### Scope and Limitations
 
 - Live inference is restricted to the Chandrayaan-3 development graph.
@@ -383,7 +425,8 @@ The standalone supported two-hop and missing-second-edge demonstration outputs r
 - Defensive manual-review safeguards remain available for unexpected recurrence of the previously identified P104 error.
 - Mission images are AI-generated illustrations for visual presentation.
 - UI validation was performed using the existing Python environment.
-- Fresh-clone and clean-environment UI execution have not yet been verified.
+- Fresh-clone execution and clean-environment UI verification have been completed successfully.
+- Retrieval-index rebuilding was not included in the fresh-clone rehearsal.
 - The trained model, frozen candidate assets and sealed evaluation dataset remain unchanged.
 
 The user interface serves as a presentation and interaction layer over the frozen final inference pipeline without modifying the underlying model or reasoning logic.
@@ -1789,7 +1832,6 @@ No post-evaluation tuning was performed.
 - Source redistribution permissions remain unverified.
 - No explicit project license was identified.
 - Integration of the frozen final candidate with the existing user interface has been successfully verified through 12 automated backend tests and six manual UI checks.
-- Clean-environment UI execution remains unverified.
 - Sealed integrity verification depends on the original external sealed evaluation files.
 - Generalization to arbitrary unseen mission families remains unverified.
 - The reported 100% relation accuracy applies only to the evaluated development and sealed cohorts and does not establish unrestricted end-to-end question-answering accuracy.
@@ -1828,22 +1870,14 @@ All 24 frozen candidate assets and all 19 required submission files were success
 
 No model retraining, frozen candidate modification or sealed test reevaluation was performed.
 
-**Day 18 Technical Status:** COMPLETED
+**Fresh GitHub Clone Verification:** PASS
 
-**Day 19 Technical Status:** COMPLETED
+**Clean-Environment UI Execution:** PASS
 
-**Clean Environment Rehearsal:** PASS
+**Fresh-Clone Standalone Inference:** 2/2 PASS
 
-**Final Candidate UI Integration:** COMPLETED
+**Fresh-Clone UI Backend Validation:** 12/12 PASS
 
-**Automated UI Backend Validation:** 12/12 PASS
+**Fresh-Clone Manual UI Verification:** 6/6 PASS
 
-**Manual UI Verification:** 6/6 PASS
-
-**Post-Integration Release Replay:** 2/2 PASS
-
-**Frozen Candidate Asset Integrity:** 24/24 PASS
-
-**Final Release Candidate:** READY
-
-**Day 20 Demonstration:** READY
+**Post-Rehearsal Frozen Asset Integrity:** 24/24 PASS
