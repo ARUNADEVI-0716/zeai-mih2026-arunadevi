@@ -1,0 +1,16 @@
+{
+  "intern": "Arunadevi M",
+  "project_id": "P03",
+  "project_name": "Space Mission Knowledge Graph",
+  "candidate_id": "P03_D18_final_v1",
+  "release_tag": "P03-v1.0.0",
+  "archive_filename": "P03_Space_Mission_Knowledge_Graph_Final_Release.zip",
+  "required_files_passed": 33,
+  "required_files_total": 33,
+  "task1_status": "COMPLETE_WITH_DOCUMENTED_LIMITATIONS",
+  "task2_status": "PASS",
+  "task3_status": "PASS",
+  "model_retrained": false,
+  "sealed_evaluation_rerun": false,
+  "status": "READY_FOR_PACKAGING"
+}
