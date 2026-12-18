@@ -1,0 +1,11 @@
+check,passed
+execution_successful,True
+candidate_correct,True
+normal_status_correct,True
+normal_answer_correct,True
+both_hops_supported,True
+both_evidence_ids_available,True
+difficult_status_correct,True
+difficult_answer_correct,True
+no_unsupported_path_returned,True
+exact_output_match,True

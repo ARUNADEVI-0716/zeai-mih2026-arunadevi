@@ -1,0 +1,24 @@
+{
+  "project_id": "P03",
+  "day": 20,
+  "task": 2,
+  "candidate_id": "P03_D18_final_v1",
+  "normal_record_id": "D19_DEMO001",
+  "difficult_record_id": "D19_DEMO002",
+  "normal_answer": "ChaSTE",
+  "normal_evidence_ids": [
+    "SENT005",
+    "SENT001"
+  ],
+  "difficult_answer": "Insufficient evidence",
+  "removed_edge": "BE002",
+  "validation_passed": 10,
+  "validation_total": 10,
+  "exact_output_match": true,
+  "execution_seconds": 2.64,
+  "two_hop_numerator": 4,
+  "two_hop_denominator": 4,
+  "two_hop_fraction": 1.0,
+  "sealed_two_hop_evaluated": false,
+  "status": "PASS"
+}

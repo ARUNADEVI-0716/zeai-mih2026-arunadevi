@@ -1,0 +1,70 @@
+{
+  "candidate_id": "P03_D18_final_v1",
+  "results": [
+    {
+      "scenario": "normal_two_hop",
+      "output": {
+        "record_id": "D19_DEMO001",
+        "question": "Which instrument on Vikram measures lunar temperature?",
+        "status": "supported_candidate",
+        "answer": "ChaSTE",
+        "paths": [
+          {
+            "spacecraft_id": "SC_VIKRAM",
+            "instrument_id": "INS_CHASTE",
+            "observable_id": "OBS_LUNAR_TEMP",
+            "family_id": "F01",
+            "edge_1_id": "BE008",
+            "edge_2_id": "BE002",
+            "pair_1_id": "P013",
+            "pair_2_id": "P002",
+            "sentence_1_id": "SENT005",
+            "sentence_2_id": "SENT001",
+            "source_1_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+            "source_2_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+            "confidence_1": 0.9296072122121802,
+            "confidence_2": 0.7090835834098498,
+            "path_confidence": 0.7090835834098498,
+            "evidence": [
+              {
+                "hop": 1,
+                "edge_id": "BE008",
+                "pair_id": "P013",
+                "sentence_id": "SENT005",
+                "card_id": "C005",
+                "passage": "Lander payloads: Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature",
+                "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html"
+              },
+              {
+                "hop": 2,
+                "edge_id": "BE002",
+                "pair_id": "P002",
+                "sentence_id": "SENT001",
+                "card_id": "C001",
+                "passage": "Chandra’s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature",
+                "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html"
+              }
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "SENT005",
+          "SENT001"
+        ],
+        "error": null
+      }
+    },
+    {
+      "scenario": "missing_second_edge",
+      "output": {
+        "record_id": "D19_DEMO002",
+        "question": "Which instrument on Vikram measures lunar temperature?",
+        "status": "insufficient_evidence",
+        "answer": "Insufficient evidence",
+        "paths": [],
+        "evidence_ids": [],
+        "error": "Required graph edge is unavailable: OBS_LUNAR_TEMP"
+      }
+    }
+  ]
+}
