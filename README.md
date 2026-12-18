@@ -228,7 +228,28 @@ with traceable evidence for each relationship.
 - Successfully verified all 19 required submission files.
 - Preserved the frozen candidate without model retraining or sealed test reevaluation.
 
-## Interactive User Interface — ASTRA-KG
+### Day 20 - Demonstrate and Submit
+
+- Reviewed the original Day 6 acceptance criteria.
+- Verified all three acceptance cases at the backend level.
+- Documented limitations in the original natural-language question formats.
+- Demonstrated supported two-hop reasoning with both source passages.
+- Demonstrated safe rejection when the required second relationship was unavailable.
+- Successfully passed all 10 demonstration validation checks.
+- Verified complete supported answers for all four registered two-hop development questions.
+- Created a temporary project archive and executed the inference pipeline from a fresh folder.
+- Verified all 14 required execution files.
+- Reproduced both demonstration outputs exactly.
+- Verified all 24 frozen candidate asset fingerprints.
+- Successfully verified all 33 required final release files.
+- Created and validated the final project ZIP archive.
+- Reproduced both demonstration outputs from the final archive.
+- Created and pushed the release tag P03-v1.0.0.
+- Generated the final submission record and release verification evidence.
+- Successfully passed all 12 additional UI backend smoke tests.
+- Preserved the frozen candidate without model retraining or sealed test reevaluation.
+- Completed final release preparation and pushed the supporting artifacts to GitHub.
+- Prepared the verified project archive for final submission.
 
 ### Interactive User Interface — ASTRA-KG
 
@@ -326,6 +347,11 @@ python ui_smoke_test.py
 | **Total** | **12** | **0** |
 
 All 12 automated UI backend smoke tests passed.
+The UI backend smoke tests were executed again on 18 December 2026 after final release preparation.
+
+All 12 tests passed successfully, confirming that the application continues to use the frozen final candidate P03_D18_final_v1 with semantic validation enabled and 15 accepted graph edges.
+
+No additional UI implementation changes were required.
 
 #### Final Graph Configuration
 
@@ -636,6 +662,103 @@ Both demonstration scenarios reproduced their saved expected outputs exactly dur
 The clean-environment rehearsal used the existing repository and saved candidate assets. The optional Streamlit UI and retrieval-index rebuilding were outside the rehearsal scope.
 
 No model retraining or sealed test reevaluation is required to execute the packaged demonstration.
+
+## Day 20 Final Project Release
+
+The final Space Mission Knowledge Graph release was prepared and verified on 18 December 2026.
+
+### Release Information
+
+| Parameter | Value |
+| --- | --- |
+| Project ID | P03 |
+| Candidate ID | P03_D18_final_v1 |
+| Selected setting | B - Improved |
+| Selected model | Linear baseline |
+| Release tag | P03-v1.0.0 |
+| Release revision | 11f0de398c9164e569c18f999a8a54020c87246d |
+| Final release evidence commit | ceabe7f |
+| Python version | 3.11.9 |
+| Release verification | PASS |
+| Submission status | Ready for submission |
+
+### Final Project Archive
+
+The verified release archive is available at:
+
+`Output/P03_Space_Mission_Knowledge_Graph_Final_Release.zip`
+
+The archive contains the committed project source, saved model assets, preprocessing configuration, documentation, evaluation results and demonstration evidence.
+
+### Run the Packaged Project
+
+Extract the final ZIP archive and open the extracted project root.
+
+Create and activate a Python virtual environment using PowerShell:
+
+```powershell
+python -m venv .venv-release
+.\.venv-release\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+Execute the standalone demonstration:
+
+```bash
+python Output/run_day19_release.py --input Output/day19_sample_input.json --output Output/day19_observed_output.json
+```
+
+The observed outputs can be compared with:
+
+`Output/day19_expected_output.json`
+
+### Expected Demonstration Results
+
+| Record ID | Expected Answer | Expected Status |
+| --- | --- | --- |
+| D19_DEMO001 | ChaSTE | supported_candidate |
+| D19_DEMO002 | Insufficient evidence | insufficient_evidence |
+
+Both demonstration scenarios reproduced their expected outputs exactly during final archive verification.
+
+### Launch the Interactive UI
+
+Install the additional UI dependencies:
+
+```bash
+python -m pip install -r requirements-ui.txt
+```
+
+Launch the application:
+
+```bash
+python -m streamlit run app.py
+```
+
+Open http://localhost:8501 in a browser.
+
+### Verify the UI Backend
+
+```bash
+python ui_smoke_test.py
+```
+
+Expected result:
+
+```text
+UI backend smoke tests: 12/12 PASS
+```
+
+No model retraining or sealed test reevaluation is required to execute the final packaged project.
+
+### Release References
+
+- [Frozen Release P03-v1.0.0](https://github.com/MIIH2027/zeai-mih2026-arunadevi/tree/P03-v1.0.0)
+- [Final Project Archive](Output/P03_Space_Mission_Knowledge_Graph_Final_Release.zip)
+- [Final Submission Record](Output/day20_submission_record.md)
+- [Final Release Notes](Output/day20_final_release_notes.md)
+- [Model Card](Output/model_card.md)
 
 ## Current Results
 
@@ -1553,6 +1676,169 @@ All four Day 19 technical tasks were completed successfully.
 
 The final standalone inference candidate is ready for the Day 20 demonstration.
 
+## Day 20 - Final Demonstration and Release Verification
+
+### Acceptance Criteria Verification
+
+| Acceptance ID | Requirement | Observed Result | Status |
+| --- | --- | --- | --- |
+| AC01 | Identify the instrument measuring lunar temperature | ChaSTE | PASS_WITH_LIMITATION |
+| AC02 | Handle unavailable atmospheric pressure information | Insufficient evidence | PASS_WITH_LIMITATION |
+| AC03 | Reject an invalid relationship direction | Invalid reverse relationship rejected | PASS_WITH_LIMITATION |
+
+All three acceptance requirements were verified through structured backend inputs and graph-level validation.
+
+The original natural-language question formats were not directly accepted by the restricted question parser.
+
+These limitations were recorded in the acceptance evidence matrix.
+
+### Final Demonstration Results
+
+| Record ID | Scenario | Observed Answer | Result |
+| --- | --- | --- | --- |
+| D19_DEMO001 | Supported two-hop reasoning | ChaSTE | PASS |
+| D19_DEMO002 | Missing second edge | Insufficient evidence | PASS |
+
+#### Supported Two-Hop Demonstration
+
+| Parameter | Value |
+| --- | --- |
+| Question | Which instrument on Vikram measures lunar temperature? |
+| Answer | ChaSTE |
+| First-hop relationship | Vikram carries ChaSTE |
+| Second-hop relationship | ChaSTE measures lunar temperature |
+| First-hop edge | BE008 |
+| Second-hop edge | BE002 |
+| First-hop evidence | SENT005 |
+| Second-hop evidence | SENT001 |
+| Path confidence | 0.7091 |
+| Output status | supported_candidate |
+| Validation | PASS |
+
+Both graph relationships contain their corresponding supporting source passages.
+
+#### Missing Second-Edge Demonstration
+
+| Parameter | Value |
+| --- | --- |
+| Removed edge | BE002 |
+| Observed answer | Insufficient evidence |
+| Output status | insufficient_evidence |
+| Returned evidence paths | 0 |
+| Original graph modified | No |
+| Validation | PASS |
+
+The required second relationship was removed from a temporary graph copy.
+
+The pipeline correctly rejected the unsupported answer because no valid alternative evidence path remained available.
+
+### Complete Supported Two-Hop Answer Coverage
+
+| Metric | Result |
+| --- | --- |
+| Registered two-hop development questions | 4 |
+| Complete supported answers | 4 |
+| Complete supported answer fraction | 100% |
+| Demonstration validation | 10/10 PASS |
+| Demonstration execution time | 2.64 seconds |
+
+The numerator includes questions answered with both required graph relationships and their corresponding source evidence.
+
+The denominator includes all four registered two-hop development questions, including incomplete or unanswered cases.
+
+The demonstration scenarios and sealed retrieval queries are excluded from this denominator.
+
+### Fresh Folder Replay
+
+| Validation | Result |
+| --- | --- |
+| Temporary archive creation | PASS |
+| Archive entries | 349 |
+| Required execution files | 14/14 PASS |
+| Fresh folder extraction | PASS |
+| Standalone inference execution | PASS |
+| Execution time | 2.81 seconds |
+| Expected output agreement | Exact match |
+| Demonstration replay | 2/2 PASS |
+| Frozen candidate asset integrity | 24/24 PASS |
+| Packaging errors | None observed |
+
+The packaged project was extracted into a separate temporary folder and executed using the existing Python environment.
+
+This verification complements the fresh Python environment rehearsal performed on Day 19.
+
+### Final Archive Verification
+
+| Parameter | Value |
+| --- | --- |
+| Archive filename | P03_Space_Mission_Knowledge_Graph_Final_Release.zip |
+| Archive size | 2,762,322 bytes |
+| Archive entries | 358 |
+| Required release files | 33/33 PASS |
+| Missing required files | 0 |
+| Corrupted archive entries | 0 |
+| Archived revision verification | PASS |
+| Frozen asset integrity | 24/24 PASS |
+| Final archive replay | 2/2 PASS |
+| Expected output agreement | Exact match |
+| Release tag | P03-v1.0.0 |
+| Release tag revision verification | PASS |
+
+**Release revision:**
+
+`11f0de398c9164e569c18f999a8a54020c87246d`
+
+**Archive SHA-256:**
+
+`e1c017039bb59f82c4d350be44e6ec29b1356f8a7f216719fc17931a6532f01a`
+
+The release tag identifies the exact source revision used to generate the final archive.
+
+Final archive verification evidence and the submission record were committed separately to preserve the verified archive checksum.
+
+### Final Project Performance
+
+| Metric | Result |
+| --- | --- |
+| Development relation accuracy | 26/26 (100%) |
+| Development macro F1 | 1.000000 |
+| Sealed relation accuracy | 21/21 (100%) |
+| Sealed macro F1 | 0.666667 |
+| Sealed weighted F1 | 1.000000 |
+| Complete supported two-hop development answers | 4/4 (100%) |
+| Development dense retrieval Hit@3 | 100% |
+| Sealed dense retrieval Hit@3 | 100% |
+| Missing-second-edge regression | 6/6 PASS |
+| Final demonstration validation | 10/10 PASS |
+| Fresh folder replay | 2/2 PASS |
+| Final archive replay | 2/2 PASS |
+| Frozen candidate asset integrity | 24/24 PASS |
+| UI backend smoke tests | 12/12 PASS |
+
+The relation classification and retrieval metrics represent separate evaluation tasks.
+
+The reported results apply only to the evaluated cohorts and do not establish unrestricted end-to-end natural-language question-answering accuracy.
+
+### Day 20 Completion Status
+
+| Task | Status |
+| --- | --- |
+| Task 1 - Acceptance criteria verification | Completed with documented limitations |
+| Task 2 - Final demonstration | PASS |
+| Task 3 - Fresh folder replay | PASS |
+| Task 4 - Final release preparation | PASS |
+| Additional UI backend verification | 12/12 PASS |
+| Model retraining | Not performed |
+| Frozen candidate modification | None |
+| Sealed test reevaluation | Not performed |
+| Final release archive | Verified |
+| GitHub release tag | Pushed |
+| Final submission | Pending confirmation |
+
+All four assigned technical tasks were completed successfully.
+
+The final project archive is verified and ready for submission.
+
 ## Key Project Artifacts
 
 | Artifact | Purpose |
@@ -1748,6 +2034,27 @@ The final standalone inference candidate is ready for the Day 20 demonstration.
 | `Output/day19_run_log.md` | Completed Day 19 implementation log |
 | `Output/day19_submission_manifest.csv` | Submission artifact verification and fingerprints |
 | `Output/day19_final_summary.json` | Consolidated Day 19 completion summary |
+| `Output/day19_final_summary.json` | Consolidated Day 19 completion summary |
+| `Practice/day20_workbook.ipynb` | Day 20 practice and final release verification notebook |
+| `Output/day20_acceptance_evidence.csv` | Original acceptance criteria verification matrix |
+| `Output/day20_acceptance_details.json` | Detailed acceptance case observations |
+| `Output/day20_task1_summary.json` | Acceptance verification summary |
+| `Output/day20_demo_output.json` | Final demonstration inference outputs |
+| `Output/day20_demo_validation.csv` | Final demonstration validation results |
+| `Output/day20_task2_summary.json` | Final demonstration summary |
+| `Output/day20_package_checks.csv` | Fresh archive packaging verification |
+| `Output/day20_fresh_comparison.csv` | Expected and observed fresh folder outputs |
+| `Output/day20_fresh_integrity.csv` | Fresh folder frozen asset verification |
+| `Output/day20_fresh_observed.json` | Fresh folder inference outputs |
+| `Output/day20_fresh_run_log.md` | Fresh folder execution log |
+| `Output/day20_task3_summary.json` | Fresh folder replay summary |
+| `Output/day20_final_file_checks.csv` | Required final release file verification |
+| `Output/day20_release_preparation.json` | Final release preparation details |
+| `Output/day20_final_release_notes.md` | Final release documentation |
+| `Output/day20_final_replay_observed.json` | Final archive inference outputs |
+| `Output/day20_submission_record.md` | Release revision and submission record |
+| `Output/day20_task4_summary.json` | Final release verification summary |
+| `Output/P03_Space_Mission_Knowledge_Graph_Final_Release.zip` | Verified final project archive |
 
 ## Sealed Evaluation
 
@@ -1826,58 +2133,92 @@ No post-evaluation tuning was performed.
 - Controlled stress-test success does not establish robustness against all possible graph disturbances.
 - Exact historical replay validation is limited to three saved inference scenarios.
 - The final standalone inference candidate was successfully verified in a fresh Python virtual environment on Day 19 using the existing repository and saved assets.
-- A completely independent installation from a fresh GitHub clone remains unverified.
+- Fresh GitHub clone execution and clean-environment UI verification were successfully completed on 17 December 2026. Retrieval-index rebuilding was outside the verification scope.
 - Clean-environment replay validation covers two representative demonstration scenarios.
-- The optional Streamlit UI and retrieval-index rebuilding were outside the Day 19 rehearsal scope.
+- The standalone Day 19 rehearsal did not include UI execution. A separate fresh-clone rehearsal successfully verified the interactive UI. Retrieval-index rebuilding remains outside the rehearsal scope.
 - Source redistribution permissions remain unverified.
 - No explicit project license was identified.
 - Integration of the frozen final candidate with the existing user interface has been successfully verified through 12 automated backend tests and six manual UI checks.
 - Sealed integrity verification depends on the original external sealed evaluation files.
 - Generalization to arbitrary unseen mission families remains unverified.
 - The reported 100% relation accuracy applies only to the evaluated development and sealed cohorts and does not establish unrestricted end-to-end question-answering accuracy.
+- The original Day 6 natural-language acceptance questions were not directly supported by the restricted question parser.
+- Acceptance requirements were verified using structured backend inputs and graph-level validation.
+- Final archive replay validation covers two representative demonstration scenarios.
+- Day 20 fresh folder replay reused the existing Python environment.
+- Final archive replay focused on standalone inference rather than complete visual UI verification.
+- All 12 UI backend smoke tests passed after final release preparation.
 
-## Next Stage
+## Final Project Status
 
-### Day 20 - Final Demonstration and Submission
+The Space Mission Knowledge Graph project has completed all assigned technical implementation and final release preparation tasks from Day 6 to Day 20.
 
-- Review the official Day 20 project brief and workbook.
-- Preserve the frozen final candidate and completed sealed evaluation results.
-- Execute the packaged standalone inference demonstration.
-- Demonstrate the interactive ASTRA-KG application integrated with the frozen final inference candidate.
-- Present the corrected P104 relationship, evidence-backed answers and UI validation results.
-- Demonstrate a supported two-hop answer with both source passages.
-- Demonstrate safe insufficient-evidence handling when the required second edge is missing.
-- Explain the complete supported two-hop answer denominator.
-- Present the final development and sealed evaluation metrics.
-- Explain the clean-environment rehearsal and reproducibility results.
-- Review the documented limitations and final submission artifacts.
-- Maintain sealed evaluation protection and prevent unauthorized repeated evaluation.
-- Prepare the final project presentation and submission.
+### Final Implementation
 
-The selected final candidate is the linear baseline with typed graph reasoning, evidence validation and clause-level semantic validation.
+The selected final candidate is P03_D18_final_v1 using the linear baseline with:
 
-The improved pipeline achieved 100% development relation accuracy and 100% sealed relation accuracy on the evaluated cohorts.
+- Training-fitted feature preprocessing.
+- Typed graph reasoning.
+- Evidence validation.
+- Relation-aware clause-level semantic validation.
+- Alternative evidence-path recovery.
+- Insufficient-evidence handling.
+- Structured inference input and output.
+- Interactive Streamlit user interface.
 
-All four structured development two-hop questions and all six stress regression cases passed.
+### Final Achievements
 
-The existing dense retrieval method achieved 100% Hit@3 for answerable development and sealed queries.
+- Development relation accuracy: 100% (26/26).
+- Sealed relation accuracy: 100% (21/21).
+- Development macro F1: 1.000000.
+- Sealed macro F1: 0.666667.
+- Complete supported two-hop development answers: 4/4.
+- Development and sealed dense retrieval Hit@3: 100% for answerable queries.
+- Missing-second-edge stress regression: 6/6 PASS.
+- Final demonstration validation: 10/10 PASS.
+- Fresh GitHub clone verification: PASS.
+- Clean-environment standalone inference: 2/2 PASS.
+- Clean-environment UI execution: PASS.
+- Fresh-clone manual UI verification: 6/6 PASS.
+- Day 20 UI backend smoke tests: 12/12 PASS.
+- Fresh folder replay: 2/2 PASS.
+- Final archive replay: 2/2 PASS.
+- Frozen candidate asset integrity: 24/24 PASS.
+- Final required release files: 33/33 PASS.
 
-The packaged standalone inference pipeline was successfully installed and executed in a fresh Python 3.11.9 environment.
+### Final Release
 
-Both demonstration scenarios reproduced their saved expected outputs exactly.
+| Parameter | Value |
+| --- | --- |
+| Project ID | P03 |
+| Final candidate | P03_D18_final_v1 |
+| Selected setting | B - Improved |
+| Selected model | Linear baseline |
+| Release tag | P03-v1.0.0 |
+| Release revision | 11f0de398c9164e569c18f999a8a54020c87246d |
+| Final archive | P03_Space_Mission_Knowledge_Graph_Final_Release.zip |
+| Archive verification | PASS |
+| GitHub release preparation | Completed |
+| Technical implementation | Completed |
+| Submission status | Ready for submission |
 
-All 24 frozen candidate assets and all 19 required submission files were successfully verified.
+### Final Conclusion
 
-No model retraining, frozen candidate modification or sealed test reevaluation was performed.
+The final Space Mission Knowledge Graph combines machine learning-based relation extraction with evidence-backed graph reasoning to produce supported answers about spacecraft, instruments and scientific observables.
 
-**Fresh GitHub Clone Verification:** PASS
+The system successfully demonstrates complete two-hop reasoning and safe insufficient-evidence handling when required graph relationships are unavailable.
 
-**Clean-Environment UI Execution:** PASS
+The frozen candidate was successfully verified through standalone execution, fresh environment rehearsal, fresh folder replay, final archive replay and UI integration testing.
 
-**Fresh-Clone Standalone Inference:** 2/2 PASS
+All 24 frozen candidate assets remained unchanged.
 
-**Fresh-Clone UI Backend Validation:** 12/12 PASS
+No model retraining, post-evaluation tuning or sealed test reevaluation was performed during final release preparation.
 
-**Fresh-Clone Manual UI Verification:** 6/6 PASS
+The final project archive, release tag, execution instructions, evaluation results and supporting verification evidence are available in the project repository.
 
-**Post-Rehearsal Frozen Asset Integrity:** 24/24 PASS
+The project is technically complete within the documented scope and ready for final review and submission.
+
+**Final Release Status: VERIFIED AND READY FOR SUBMISSION**
+
+- Actual final submission location and date remain pending confirmation.
+
