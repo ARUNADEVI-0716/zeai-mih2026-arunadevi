@@ -1,0 +1,88 @@
+{
+  "candidate_id": "P03_D18_final_v1",
+  "original_question_results": [
+    {
+      "case_id": "AC01",
+      "question": "Which instrument on Chandrayaan-3 measures lunar temperature?",
+      "parser_status": "rejected",
+      "reason": "Unknown or ambiguous sc name: chandrayaan 3"
+    },
+    {
+      "case_id": "AC02",
+      "question": "Which instrument on Chandrayaan-3 measures atmospheric pressure?",
+      "parser_status": "rejected",
+      "reason": "Unknown or ambiguous sc name: chandrayaan 3"
+    },
+    {
+      "case_id": "AC03",
+      "question": "Does ChaSTE carry Chandrayaan-3?",
+      "parser_status": "rejected",
+      "reason": "Use 'What does [instrument] carried by [spacecraft] measure?' or 'Which instrument on [spacecraft] measures [observable]?'"
+    }
+  ],
+  "AC01_backend_response": {
+    "record_id": "AC01",
+    "question": "Which instrument on Vikram measures lunar temperature?",
+    "status": "supported_candidate",
+    "answer": "ChaSTE",
+    "paths": [
+      {
+        "spacecraft_id": "SC_VIKRAM",
+        "instrument_id": "INS_CHASTE",
+        "observable_id": "OBS_LUNAR_TEMP",
+        "family_id": "F01",
+        "edge_1_id": "BE008",
+        "edge_2_id": "BE002",
+        "pair_1_id": "P013",
+        "pair_2_id": "P002",
+        "sentence_1_id": "SENT005",
+        "sentence_2_id": "SENT001",
+        "source_1_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+        "source_2_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html",
+        "confidence_1": 0.9296072122121802,
+        "confidence_2": 0.7090835834098498,
+        "path_confidence": 0.7090835834098498,
+        "evidence": [
+          {
+            "hop": 1,
+            "edge_id": "BE008",
+            "pair_id": "P013",
+            "sentence_id": "SENT005",
+            "card_id": "C005",
+            "passage": "Lander payloads: Chandra\u2019s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature",
+            "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html"
+          },
+          {
+            "hop": 2,
+            "edge_id": "BE002",
+            "pair_id": "P002",
+            "sentence_id": "SENT001",
+            "card_id": "C001",
+            "passage": "Chandra\u2019s Surface Thermophysical Experiment (ChaSTE) to measure the thermal conductivity and temperature",
+            "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3_Details.html"
+          }
+        ]
+      }
+    ],
+    "evidence_ids": [
+      "SENT005",
+      "SENT001"
+    ],
+    "error": null
+  },
+  "AC02_backend_response": {
+    "record_id": "AC02",
+    "question": "Which instrument on Vikram measures atmospheric pressure?",
+    "status": "insufficient_evidence",
+    "answer": "Insufficient evidence",
+    "paths": [],
+    "evidence_ids": [],
+    "error": "Required graph edge is unavailable: OBS_ATMOSPHERIC_PRESSURE"
+  },
+  "AC03_direction_validation": {
+    "forward_edges": 1,
+    "reverse_edges": 0,
+    "reverse_type_valid": false,
+    "passed": true
+  }
+}

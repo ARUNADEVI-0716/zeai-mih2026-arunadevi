@@ -1,0 +1,14 @@
+{
+  "project_id": "P03",
+  "day": 20,
+  "task": 1,
+  "candidate_id": "P03_D18_final_v1",
+  "git_revision_at_verification": "2732727d38eb8d930e984ca0743bff7e76bb10f4",
+  "total_acceptance_cases": 3,
+  "backend_checks_passed": 3,
+  "original_questions_accepted": 0,
+  "documented_limitations": 3,
+  "model_retrained": false,
+  "frozen_candidate_modified": false,
+  "status": "COMPLETE_WITH_DOCUMENTED_LIMITATIONS"
+}
